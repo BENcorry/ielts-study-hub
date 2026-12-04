@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>雅思发音教程 · IELTS Pronunciation Lab</title>
+<style>
+:root{
+  --bg:#f5f7fc; --panel:#ffffff; --ink:#18202f; --muted:#6c778d; --line:#e2e7f1;
+  --accent:#2f6feb; --accent-soft:#e9f0ff; --chip:#f0f3f9; --ok:#128a5c; --warn:#b96a06;
+  --bad:#c0392b; --bad-soft:#fdecec; --ok-soft:#e7f6ee;
+  --shadow:0 1px 2px rgba(20,35,70,.05),0 8px 24px rgba(20,35,70,.06);
+}
+html[data-theme="dark"]{
+  --bg:#0f141d; --panel:#171e2a; --ink:#e7edf8; --muted:#98a5bb; --line:#2a3446;
+  --accent:#7aa5ff; --accent-soft:#1e2b45; --chip:#202a3b; --ok:#4ade80; --warn:#fbbf24;
+  --bad:#ff8a80; --bad-soft:#3a2222; --ok-soft:#16352a;
+  --shadow:0 1px 2px rgba(0,0,0,.2),0 8px 24px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+code{background:var(--chip);padding:1px 5px;border-radius:5px;font-size:12px}
+.ipa{font-family:"Charis SIL","Doulos SIL","Lucida Sans Unicode","Segoe UI",serif;font-size:14px;color:var(--accent);font-weight:600}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:14px;padding:12px 0;flex-wrap:wrap}
+.brand{font-weight:700;font-size:17px;white-space:nowrap}
+.brand small{display:block;font-weight:400;font-size:11px;color:var(--muted);letter-spacing:.6px}
+.hd .spacer{flex:1}
+.iconbtn{border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:7px 11px;cursor:pointer;font-size:12.5px;white-space:nowrap}
+.iconbtn:hover{border-color:var(--accent)}
+.iconbtn.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.navlink{border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);border-radius:9px;padding:7px 11px;font-size:12.5px;white-space:nowrap;font-weight:600;text-decoration:none}
+.navlink:hover{background:var(--accent);color:#fff}
+body.embed .navlink{display:none}
+.progline{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--muted);white-space:nowrap}
+.bar{width:110px;height:6px;background:var(--chip);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .25s}
+.toolbar{display:flex;gap:8px;align-items:center;padding:0 0 11px;flex-wrap:wrap}
+.search{flex:1;min-width:200px;border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:8px 12px;outline:none}
+.search:focus{border-color:var(--accent)}
+select.sel{border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:8px 10px;font-size:12.5px;outline:none}
+.timer{display:none;align-items:center;gap:10px;flex-wrap:wrap;background:var(--accent-soft);border-radius:10px;padding:9px 12px;margin:0 0 11px;font-size:13px}
+.timer.show{display:flex}
+.timer .clock{font-size:23px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:1px}
+.timer .lbl{color:var(--muted);font-size:12.5px}
+.grid{display:grid;grid-template-columns:258px 1fr;gap:22px;padding:20px 0 60px}
+aside{position:sticky;top:112px;align-self:start;max-height:calc(100vh - 134px);overflow:auto}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.sidetitle{font-size:11px;color:var(--muted);letter-spacing:1px;padding:14px 14px 6px;text-transform:uppercase}
+.nav{display:flex;width:100%;border:0;background:transparent;text-align:left;padding:8px 12px;cursor:pointer;gap:9px;align-items:center;border-radius:9px;font-size:13px}
+.nav:hover{background:var(--chip)}
+.nav.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.nav .n{width:26px;height:24px;border-radius:7px;display:grid;place-items:center;background:var(--chip);font-size:11px;font-weight:700;flex:none}
+.nav.on .n{background:var(--panel)}
+.nav .tick{margin-left:auto;font-size:11px;color:var(--ok);font-weight:700}
+.group{font-size:11px;color:var(--muted);padding:12px 14px 4px;letter-spacing:.5px}
+.hero{padding:18px 22px;margin-bottom:16px}
+.hero h1{margin:0 0 6px;font-size:22px}
+.hero p{margin:0;font-size:13px;color:var(--muted)}
+.pill{display:inline-block;font-size:11px;padding:2px 9px;border-radius:20px;background:var(--accent-soft);color:var(--accent);margin:0 6px 6px 0}
+.sec{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:18px 20px;margin-bottom:16px}
+.sec h2{margin:0 0 4px;font-size:21px}
+.sec .sub{font-size:12.5px;color:var(--muted);margin-bottom:14px}
+.lead{background:var(--accent-soft);border-radius:10px;padding:11px 14px;font-size:13.5px;margin-bottom:8px}
+.lead.w{background:var(--chip)}
+h3.blk{font-size:14px;margin:22px 0 9px;padding-left:9px;border-left:3px solid var(--accent)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--chip);font-weight:600;white-space:nowrap}
+td:first-child{white-space:nowrap;font-weight:500}
+.ex{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;display:flex;gap:10px;align-items:flex-start}
+.ex:hover{background:var(--chip)}
+.ex .l{flex:1;min-width:0}
+.ex .en{font-size:14.5px;line-height:1.6}
+.ex .zh{font-size:12.5px;color:var(--muted);margin-top:3px}
+.mini{border:1px solid var(--line);background:var(--panel);border-radius:7px;width:28px;height:26px;cursor:pointer;font-size:12px;line-height:1;display:grid;place-items:center;flex:none}
+.mini:hover{border-color:var(--accent);color:var(--accent)}
+.mini.wide{width:auto;padding:0 10px}
+.pit{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.pit .row{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13.5px}
+.pit .w{color:var(--bad)}
+.pit .r{color:var(--ok)}
+.pit .why{font-size:12.5px;color:var(--muted);margin-top:6px}
+.quiz{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:9px}
+.quiz .qh{font-size:13.5px;font-weight:600;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:7px 11px;margin:5px 0;cursor:pointer;font-size:13px}
+.opt:hover{border-color:var(--accent)}
+.opt.right{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.opt:disabled{cursor:default}
+.fb{font-size:12.5px;margin-top:8px;padding:9px 11px;border-radius:8px;background:var(--chip);display:none}
+.fb b{color:var(--ok)}
+.fb.no b{color:var(--bad)}
+.blankrow{display:flex;gap:8px}
+.blankrow input{flex:1;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:7px 11px;outline:none;font-size:13px}
+.blankrow input:focus{border-color:var(--accent)}
+.masterbar{display:flex;gap:10px;align-items:center;margin-top:22px;padding-top:16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.bigbtn{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:9px;padding:9px 16px;cursor:pointer;font-size:13px;font-weight:600}
+.bigbtn.ghost{background:transparent;color:var(--accent)}
+.mstat{font-size:12.5px;color:var(--muted)}
+.hit{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:13px;cursor:pointer}
+.hit:hover{border-color:var(--accent)}
+.hit span{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.pairgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:9px}
+.pair{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;background:var(--panel)}
+.pair .pw{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-bottom:4px}
+.pair .pw b{font-size:14px}
+.pair .pd{font-size:11.5px;color:var(--muted)}
+.empty{padding:40px;text-align:center;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:14px}
+footer{border-top:1px solid var(--line);background:var(--panel);padding:26px 0 46px;font-size:13px;color:var(--muted)}
+footer h4{color:var(--ink);font-size:14px;margin:0 0 8px}
+footer ul{margin:0 0 16px;padding-left:20px}
+footer li{margin-bottom:5px}
+.note{background:var(--accent-soft);border-radius:10px;padding:11px 14px;color:var(--ink);margin-bottom:14px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--panel);padding:9px 16px;border-radius:9px;font-size:13px;z-index:99;opacity:0;pointer-events:none;transition:opacity .25s}
+.toast.show{opacity:1}
+body.no-zh .zh{display:none}
+body.only-pit .blk-rules,body.only-pit .blk-ex,body.only-pit table,body.only-pit .lead,body.only-pit .ex,body.only-pit .pairgrid{display:none}
+@media(max-width:860px){
+  .grid{grid-template-columns:1fr;gap:14px}
+  aside{position:static;max-height:none;display:flex;gap:10px;overflow:auto}
+  aside .panel{flex:none;width:240px}
+  .hd{gap:8px}.progline{order:5;width:100%}.toolbar{padding-top:8px}
+  .pit .row{grid-template-columns:1fr}
+  .sec{padding:14px}
+}
+
+/* === 手机端布局优化（移动端优先补丁，置于所有规则之后） === */
+@media(max-width:760px){
+  html,body{overflow-x:hidden}
+  header{position:sticky;top:0}
+  .hd{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:6px;padding:7px 0}
+  .hd::-webkit-scrollbar{display:none}
+  .brand{flex:none;font-size:14px;max-width:42vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .brand small{display:none}
+  .hd .progline,.progline{display:none}
+  .iconbtn,.navlink,.sectab,.mini{flex:none;padding:6px 8px;font-size:11.5px}
+  .navlink{font-size:11.5px}
+  .spacer{display:none}
+  .toolbar{flex-wrap:wrap;gap:6px;padding-top:8px}
+  .search{flex:1 1 100%;min-width:0;width:100%;order:-1}
+  .timer{flex:1 1 100%;order:0;justify-content:flex-start;gap:7px;padding:7px 10px}
+  .timer .clock{font-size:18px}
+  select.sel,.tabbar select{flex:none;max-width:46vw}
+  .grid{grid-template-columns:1fr!important;gap:12px;padding:12px 0 48px}
+  aside{position:static!important;max-height:96px!important;overflow-x:auto!important;overflow-y:hidden!important;display:flex!important;gap:7px!important;align-items:flex-start;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  aside::-webkit-scrollbar{display:none}
+  aside .panel{flex:none!important;width:auto!important;min-width:132px;max-width:70vw;padding:6px 8px}
+  aside .sidetitle{padding:3px 6px 5px}
+  aside .nav{padding:5px 7px;font-size:11.5px;white-space:nowrap}
+  aside .nav .n{width:20px;height:19px;font-size:10px}
+  .card,.hero,.sec{padding:13px 15px!important;border-radius:11px}
+  .card h2{font-size:15.5px}
+  .card h3{font-size:13.5px}
+  .passage,.script,.model{font-size:13.5px;line-height:1.78;overflow-wrap:anywhere;word-break:break-word;white-space:pre-wrap}
+  .stem,.q .stem{font-size:13.2px;overflow-wrap:anywhere}
+  .opts{font-size:12.5px}
+  .ans{font-size:12.8px;padding:9px 11px}
+  .acts{gap:5px}
+  .chart,table{border-collapse:collapse;width:100%;display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .chart th,.chart td,table th,table td{white-space:nowrap;padding:6px 8px;font-size:12px}
+  .wordgrid,.pairgrid,.bankgrid,.chiprow{grid-template-columns:1fr!important}
+  .sectabs{gap:5px}
+  .sub{gap:6px;padding:9px 0}
+  .sub .pill{font-size:11px}
+  .toast{bottom:14px;font-size:12px}
+  /* 防止表格/长内容撑开网格，避免手机端显示不全 */
+  .grid>*,main,aside,.panel,.card,.sec,.hero{min-width:0!important;max-width:100%!important}
+  table,.chart{max-width:100%!important}
+  .passage,.script,.model,.stem,.q .stem{overflow-wrap:anywhere!important;word-break:break-word!important}
+}
+
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="hd">
+   <div class="brand">雅思发音教程<small>IELTS PRONUNCIATION LAB · 12 讲 + 4 附录</small></div>
+   <div class="spacer"></div>
+   <a class="navlink" target="_top" href="index.html#pron">返回总览 ↑</a>
+   <button class="iconbtn" id="zhBtn">隐藏中文</button>
+   <button class="iconbtn" id="pitBtn">只看易错</button>
+   <button class="iconbtn" id="timerBtn">Part 2 计时</button>
+   <button class="iconbtn" id="themeBtn">深色</button>
+   <div class="progline"><span id="prog">0 / 16 已掌握</span><span class="bar"><i id="progbar"></i></span><span id="qstat"></span></div>
+  </div>
+  <div class="timer" id="timerbox">
+   <strong>口语 Part 2 计时</strong>
+   <button class="iconbtn" data-t="60">1 分钟准备</button>
+   <button class="iconbtn" data-t="120">2 分钟连续说</button>
+   <button class="iconbtn" id="timerStop">停止</button>
+   <span class="clock" id="clock">00:00</span>
+   <span class="lbl" id="timerLbl">官方规则：1 分钟准备（可做笔记）+ 连续说 2 分钟 <code>[S5 §Part 2 – Long turn]</code></span>
+  </div>
+  <div class="toolbar">
+   <input class="search" id="q" placeholder="搜索音素 / 规则 / 例词，例如 schwa、θ、连读、thirty、词重音">
+   <select class="sel" id="voiceSel" title="朗读口音"><option value="en-GB">英音 en-GB</option><option value="en-US">美音 en-US</option><option value="en-AU">澳音 en-AU</option></select>
+   <button class="iconbtn" id="randBtn">随机抽测</button>
+   <button class="iconbtn" id="resetBtn">重置进度</button>
+  </div>
+ </div>
+</header>
+
+<div class="wrap grid">
+ <aside><div class="panel"><div class="sidetitle">课程目录</div><div id="nav"></div></div></aside>
+ <main>
+  <div id="hero"></div>
+  <div id="content"></div>
+ </main>
+</div>
+
+<footer>
+ <div class="wrap">
+  <div class="note"><strong>三 Tab 站点：</strong>本页是「发音教程」标签页；总览页 <code>index.html</code> 另有「语法通关」与「对话背诵」两个标签。三页进度各自独立存于浏览器本地，但同域同源，之前在同一链接下产生的勾选记录仍会保留。<br><strong>原创声明：</strong>本教程由本学习工作区原创编写，<strong>不是官方真题、不是官方评分细则，也不是官方发音评分描述</strong>。材料登记为 <code>S11</code>。官方文档只登记了口语四项标准的名称（含 <em>Pronunciation</em>）；<strong>官方 band descriptors 的具体等级描述尚未登记</strong>，故本页不作任何「band 6 / 7 发音要求」的断言。音标体系、训练步骤、易错归因与练习判定标准均属「通识/推断」。</div>
+  <h4>范围依据（官方来源，均已登记于 sources/SOURCES.md）</h4>
+  <ul>
+   <li>口语四项评分标准含 <em>Pronunciation</em>、<em>Fluency and coherence</em>、<em>Lexical resource</em>、<em>Grammatical range and accuracy</em>；Part 1 为熟悉话题，Part 2 给 1 分钟准备并需连续说 2 分钟，Part 3 为更抽象深入的讨论 <code>[S5 §Marking]</code> <code>[S5 §Part 2 – Long turn]</code> <code>[S5 §Parts 1–3]</code>。</li>
+   <li>听力共 4 部分 40 题，录音只播放一次，题目顺序与录音信息顺序一致；填空/补全类题目常有字数限制，日期、价格、时间、姓名拼写属高频定位信息 <code>[S2 §Summary]</code> <code>[S2 §Types of question]</code> <code>[S2 §Question type 4]</code>。</li>
+   <li>写作四项标准含 <em>Grammatical range and accuracy</em>；Task 1 至少 150 词、Task 2 至少 250 词 <code>[S4 §Marking]</code> <code>[S4 §Academic Writing – Task 1/2]</code>。发音训练不直接作用于写作，但听写与音节意识会反馈到拼写 <strong>（通识/推断）</strong>。</li>
+   <li>总分取四科平均并按尾数进位；本计划采用配额 B（听 6.5 / 读 7.0 / 写 5.5 / 说 6.0，四科和 ≥ 25.0） <code>[S6 §Overall band score]</code> <code>[S8 用户陈述]</code>。</li>
+   <li>2026 年中起全面机考，考查构念与成绩解释不变 <code>[S7 §Updates to IELTS test delivery]</code>；口语仍为 Part 1–3 形式，本页计时器按官方两段式设计。</li>
+   <li><code>S9</code> 原创对话背诵网页（66 场景）、<code>S10</code> 原创语法通关网页（15 讲 + 4 附录）与本页并列，可在总览页切换。</li>
+  </ul>
+  <h4>怎么用（对应 12 知识点中的「口语 Part 1–3 应答与连贯」「听力：场景词汇与语音辨识」）</h4>
+  <ul>
+   <li>顺序：点小喇叭听 → 跟读并录音 → 看易错对照自纠 → 即练判分 → 勾选「已掌握」。每讲 3 题，全对再升级。</li>
+   <li>朗读使用浏览器内置英文语音合成（TTS），可在工具条切换英音 / 美音 / 澳音；<strong>若系统没有对应语音包，会回退到默认英文语音</strong>，音色不代表真人考官。听辨题也依赖 TTS，无语音包时可改为看音标作答。</li>
+   <li>「Part 2 计时」按官方 1 分钟准备 + 2 分钟连续说设计；建议同时用手机录音，回听时对照附录 D 清单。</li>
+   <li>附录 B 的最小对立对可逐组点读自测；附录 C 的数字/姓名速查对应听力 Part 1 填空 <code>[S2]</code>。</li>
+   <li>「已掌握」与答题记录存浏览器 localStorage，换设备或清缓存不跟随；<strong>与工作区题库的 <code>due</code> 队列是两套独立机制</strong>，本页勾选不构成掌握度升级证据。</li>
+   <li>每日配方（对齐每日 1–2 h 总时长，属规划推断）：15 分钟发音 = 2 分钟音素热身 + 5 分钟跟读 <code>S9</code> 场景 + 5 分钟录音自查 + 3 分钟本页即练。</li>
+  </ul>
+  <h4>来源清单</h4>
+  <ul>
+   <li><code>S2</code> <a href="https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-listening" target="_blank" rel="noopener">IELTS Academic: Listening test format</a></li>
+   <li><code>S4</code> <a href="https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-writing" target="_blank" rel="noopener">IELTS Academic: Writing test format</a></li>
+   <li><code>S5</code> <a href="https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-speaking" target="_blank" rel="noopener">IELTS Academic: Speaking test format</a></li>
+   <li><code>S6</code> <a href="https://ielts.org/scores" target="_blank" rel="noopener">IELTS scoring in detail</a> · <code>S7</code> <a href="https://ielts.org/news-and-insights/updates-to-ielts-test-delivery" target="_blank" rel="noopener">Updates to IELTS test delivery</a></li>
+   <li><code>S9</code> 对话背诵 · <code>S10</code> 语法通关 · <code>S11</code> 本页发音教程（均为原创学习材料）</li>
+  </ul>
+ </div>
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============ 附录专用数据 ============ */
+/* IPA 44 音素：[符号, 类别, 例词, 中文提示, 常见中式读法问题] */
+const IPA = [
+ ["/iː/","长单元音","sheep, meet, seat","舌位高、嘴角展开、持续时间明显长","常读成短 /ɪ/，sheep 听成 ship"],
+ ["/ɪ/","短单元音","ship, sit, live","短促、舌位略低且放松","拉长成 /iː/，或读成汉语「衣」"],
+ ["/e/","短单元音","bed, head, said","开口中等，唇形扁平","与 /æ/ 混淆，bed 读成 bad"],
+ ["/æ/","短单元音","cat, bad, man","下巴明显打开、嘴角向两侧","开口不足，读成 /e/ 或汉语「安」"],
+ ["/ɑː/","长单元音","car, father, hard","口大开、舌后、长音，英音不卷舌","加卷舌 /r/，或读成 /ʌ/"],
+ ["/ɒ/","短单元音","hot, box, clock","短促圆唇、舌后低","读成 /ɔː/ 或汉语「奥」"],
+ ["/ɔː/","长单元音","thought, law, warm","圆唇、舌后、长音","与 /ɒ/ 不分，或加卷舌"],
+ ["/ʊ/","短单元音","book, full, put","短促圆唇、放松","读成 /uː/，full 听成 fool"],
+ ["/uː/","长单元音","food, fool, blue","双唇收圆突出、长音","读成汉语「乌」且过短"],
+ ["/ʌ/","短单元音","cup, bus, come","口半开、不圆唇、短促","读成 /ɑː/ 或汉语「啊」"],
+ ["/ɜː/","长单元音","bird, work, learn","舌中部、不圆唇、长音；英音无卷舌","加明显卷舌 /r/"],
+ ["/ə/","schwa","about, sofa, the","最弱、最短、完全放松，非重读音节默认音","把每个元音都读全，导致节奏僵硬"],
+ ["/eɪ/","双元音","face, day, eight","从 /e/ 滑向 /ɪ/","读成单元音 /e/ 或汉语「诶」"],
+ ["/aɪ/","双元音","price, my, time","从 /a/ 滑向 /ɪ/，滑动要完整","读成汉语「爱」且无滑动"],
+ ["/ɔɪ/","双元音","choice, boy, noise","从 /ɔ/ 滑向 /ɪ/","两截分读"],
+ ["/aʊ/","双元音","mouth, now, town","从 /a/ 滑向 /ʊ/","读成汉语「奥」"],
+ ["/əʊ/","双元音","goat, no, home","从 /ə/ 滑向 /ʊ/；美音常记 /oʊ/","读成汉语「欧」"],
+ ["/ɪə/","双元音","here, idea, near","从 /ɪ/ 滑向 /ə/","读成 /iː/ + 卷舌"],
+ ["/eə/","双元音","hair, care, where","从 /e/ 滑向 /ə/","与 /ɪə/ 混淆"],
+ ["/ʊə/","双元音","tour, sure, poor","从 /ʊ/ 滑向 /ə/；现代英音常并入 /ɔː/","强行加卷舌"],
+ ["/p/","清辅音","pen, map, top","双唇爆破，词首送气","词尾不除阻或吞掉"],
+ ["/b/","浊辅音","bed, job, book","声带振动，不送气","与 /p/ 不区分，词尾清化"],
+ ["/t/","清辅音","tea, sit, letter","舌尖抵齿龈爆破；美音浊化常成闪音","词尾吞音，或加 /ə/ 读成 /tə/"],
+ ["/d/","浊辅音","dog, bad, day","声带振动","词尾吞音"],
+ ["/k/","清辅音","cat, back, school","舌后抵软腭","词尾吞音或加元音"],
+ ["/g/","浊辅音","go, big, girl","声带振动","与 /k/ 不区分"],
+ ["/f/","清辅音","five, leaf, photo","上齿轻触下唇，气流摩擦","与 /h/ 或 /θ/ 混淆"],
+ ["/v/","浊辅音","very, leave, seven","同 /f/ 但声带振动","读成 /w/，vest 听成 west"],
+ ["/θ/","清辅音","think, three, both","舌尖轻触上齿缘，气流从缝隙摩擦","读成 /s/（sink）、/f/（free）或 /t/"],
+ ["/ð/","浊辅音","this, mother, the","同 /θ/ 但声带振动","读成 /z/ 或 /d/"],
+ ["/s/","清辅音","see, bus, city","舌尖近齿龈，窄缝摩擦","与 /θ/ 混淆"],
+ ["/z/","浊辅音","zoo, is, busy","声带振动","词尾清化成 /s/"],
+ ["/ʃ/","清辅音","she, ship, nation","舌面近硬腭，双唇略突出","读成汉语「西」或 /s/"],
+ ["/ʒ/","浊辅音","measure, vision, usual","同 /ʃ/ 但声带振动","读成 /dʒ/ 或 /z/"],
+ ["/tʃ/","清塞擦音","chair, watch, question","/t/ + /ʃ/ 合并","读成汉语「吃」"],
+ ["/dʒ/","浊塞擦音","job, age, bridge","/d/ + /ʒ/ 合并","读成 /z/ 或 /j/"],
+ ["/h/","清辅音","hat, house, behind","声门轻微摩擦，不振动","读成汉语「喝」，摩擦过重"],
+ ["/m/","鼻音","man, come, summer","双唇闭合，气流走鼻腔","词尾不闭合"],
+ ["/n/","鼻音","no, ten, night","舌尖抵齿龈，气流走鼻腔","与 /ŋ/ 或 /l/ 混淆"],
+ ["/ŋ/","鼻音","sing, long, thank","舌后抵软腭，无舌尖动作","读成 /n/ 或额外加 /g/"],
+ ["/l/","舌边音","light, well, bottle","clear l 在元音前；dark l 在词尾/辅音前","词尾 /l/ 吞掉或读成 /o/"],
+ ["/r/","近音","red, right, around","英音舌尖不卷、不触上颚；元音前才发音","过度卷舌；词尾强行加 /r/"],
+ ["/w/","半元音","we, west, away","双唇收圆后迅速滑开","与 /v/ 混淆"],
+ ["/j/","半元音","yes, you, beyond","舌面近硬腭，类似汉语「衣」但更短","读成 /dʒ/ 或汉语「耶」"]
+];
+
+/* 最小对立对：[词 A, 词 B, 音素对比, 辨音要点] */
+const PAIRS = [
+ ["ship","sheep","/ɪ/ vs /iː/","短促放松 vs 长而紧；元音长度是唯一线索"],
+ ["live","leave","/ɪ/ vs /iː/","live 作动词读 /lɪv/，leave 读 /liːv/"],
+ ["sit","seat","/ɪ/ vs /iː/","seat 的元音明显更长"],
+ ["fill","feel","/ɪ/ vs /iː/","不要靠拼写字母数量判断"],
+ ["full","fool","/ʊ/ vs /uː/","full 短而松，fool 长且唇更圆"],
+ ["pull","pool","/ʊ/ vs /uː/","pool 有滑动感"],
+ ["bed","bad","/e/ vs /æ/","bad 下巴打开更大"],
+ ["men","man","/e/ vs /æ/","复数与单数同时靠元音区分"],
+ ["head","had","/e/ vs /æ/","had 开口更大"],
+ ["cat","cart","/æ/ vs /ɑː/","英音 cart 不卷舌，只靠长度和舌位"],
+ ["hat","heart","/æ/ vs /ɑː/","heart 长且舌后"],
+ ["not","nought","/ɒ/ vs /ɔː/","圆唇程度与长度同时变化"],
+ ["spot","sport","/ɒ/ vs /ɔː/","sport 更长、唇更圆"],
+ ["cup","carp","/ʌ/ vs /ɑː/","短促非圆唇 vs 长音"],
+ ["come","calm","/ʌ/ vs /ɑː/","calm 的 l 不发音"],
+ ["work","walk","/ɜː/ vs /ɔː/","work 不圆唇，walk 圆唇"],
+ ["bird","board","/ɜː/ vs /ɔː/","舌位中 vs 后"],
+ ["thin","sin","/θ/ vs /s/","thin 舌尖要碰到上齿"],
+ ["think","sink","/θ/ vs /s/","听力里极易混淆的一对"],
+ ["three","tree","/θr/ vs /tr/","three 先摩擦后卷近音"],
+ ["three","free","/θ/ vs /f/","free 是上齿咬下唇"],
+ ["theme","seem","/θ/ vs /s/","词首摩擦位置不同"],
+ ["bath","bus","/θ/ vs /s/","词尾 /θ/ 也要送气"],
+ ["then","den","/ð/ vs /d/","then 有持续摩擦，den 是爆破"],
+ ["breathe","breed","/ð/ vs /d/","breathe 尾音摩擦且元音更长"],
+ ["clothe","close","/ð/ vs /z/","clothe 舌尖在齿间"],
+ ["light","right","/l/ vs /r/","light 舌尖抵齿龈，right 舌尖不接触"],
+ ["lock","rock","/l/ vs /r/","词首对立最清晰"],
+ ["collect","correct","/l/ vs /r/","非重读音节里也要区分"],
+ ["vest","west","/v/ vs /w/","vest 上齿碰下唇，west 双唇收圆"],
+ ["vine","wine","/v/ vs /w/","wine 起始无摩擦"],
+ ["very","wary","/v/ vs /w/","very 有持续振动"],
+ ["night","light","/n/ vs /l/","鼻音 vs 舌边音"],
+ ["no","low","/n/ vs /l/","气流出口不同"],
+ ["sin","sing","/n/ vs /ŋ/","sing 舌尖不抬"],
+ ["thin","thing","/n/ vs /ŋ/","thing 尾音舌后"],
+ ["ban","bang","/n/ vs /ŋ/","词尾不要额外加 /g/"],
+ ["rice","rise","/s/ vs /z/","词尾清浊影响前面元音长度"],
+ ["price","prize","/s/ vs /z/","prize 元音更长"],
+ ["leaf","leave","/f/ vs /v/","声带是否振动"],
+ ["cheap","jeep","/tʃ/ vs /dʒ/","清浊塞擦音"],
+ ["choke","joke","/tʃ/ vs /dʒ/","joke 起始带声"],
+ ["share","chair","/ʃ/ vs /tʃ/","chair 有 /t/ 的爆破起始"],
+ ["wash","watch","/ʃ/ vs /tʃ/","watch 收尾更短促"],
+ ["pleasure","pressure","/ʒ/ vs /ʃ/","pleasure 浊，pressure 清"],
+ ["bad","bat","/d/ vs /t/","浊辅音前元音更长"],
+ ["cart","card","/t/ vs /d/","词尾清浊别吞音"],
+ ["thirteen","thirty","重音 + 元音","-teen 重音在后且元音长；-ty 重音在前、元音短"],
+ ["fourteen","forty","/ɔː/ + 重音","forty 的 o 读 /ɔː/，无 /iːn/"]
+];
+
+/* 数字 / 日期 / 姓名速查：[类别, 易混点, 例子, 训练提示] */
+const NUMS = [
+ ["-teen vs -ty","13/30、14/40、15/50、16/60、17/70、18/80、19/90","thirteen /ˈθɜːˈtiːn/ vs thirty /ˈθɜːti/","-teen 重音落在后音节且元音长；-ty 重音在前、尾音短弱。听力只播一次，必须一次听准 [S2 §Summary]"],
+ ["0 的读法","zero / oh / nought / nil","Room 305 → three oh five","电话号码与房间号常读 oh；比分读 nil；英式可用 nought（通识，非官方规则）"],
+ ["双数","double / triple","077… → oh double seven","字母与数字混合时先确认是 letter 还是 number（通识）"],
+ ["年份","两位一组","1996 → nineteen ninety-six；2026 → twenty twenty-six","2000 年后常读 two thousand and X（通识）"],
+ ["日期","序数词 + 月份","14 June → the fourteenth of June","书写 June 14 与朗读顺序不同；填空注意字数限制 [S2 §Question type 4]"],
+ ["时间","past / to / quarter","9:45 → a quarter to ten","a.m./p.m. 与 24 小时制可能同时出现（通识）"],
+ ["价格","英镑 / 便士 / 小数","£12.50 → twelve pounds fifty","海景房每晚加 12 镑这类信息见 S9 酒店场景"],
+ ["小数与百分数","point / percent","10% → ten percent；3.5 → three point five","图表描述 Task 1 常用 [S4 §Academic Writing – Task 1]"],
+ ["姓名拼写","易混字母","M / N、S / F、B / D / P / T、G / J","Part 1 常逐字母拼读；S9 对话页含姓名拼写场景 [S2 §Types of question]"],
+ ["地名与专有名词","重音与非直觉拼写","Birmingham、Edinburgh、Leicester","不要按拼读规则猜，按听到的音节数记录（通识）"],
+ ["电话号码","分组与停顿","020 7946 0321","分组处常有短停顿，是意群线索 [P10]"],
+ ["邮编","字母 + 数字混合","SW1A 1AA","英式邮编含字母，听写时先标数字位（通识）"]
+];
+
+/* 中式发音诊断：[现象, 例词, 修正建议] */
+const DIAG = [
+ ["把 /θ/ 读成 /s/","think → sink","舌尖轻触上齿缘，让气流从缝隙持续摩擦"],
+ ["把 /θ/ 读成 /f/","three → free","/f/ 是上齿咬下唇；/θ/ 是舌尖对上齿"],
+ ["把 /ð/ 读成 /d/","this → dis","保持摩擦，不要做成爆破"],
+ ["/v/ 与 /w/ 不分","very → wery","/v/ 必须上齿触下唇且振动"],
+ ["词尾加元音","book → book-uh","除阻要轻，不额外加 schwa"],
+ ["吞掉词尾辅音","last → las","词尾 /t/ /d/ /k/ 要做出口型与除阻"],
+ ["/l/ 与 /r/ 混淆","light → right","/l/ 舌尖抵齿龈；/r/ 舌尖不接触任何位置"],
+ ["/n/ 与 /ŋ/ 不分","sing → sin","/ŋ/ 舌后抵软腭，舌尖保持不动"],
+ ["/ŋ/ 后加 /g/","sing → sing-guh","鼻腔音结束后直接收，不爆破"],
+ ["长短元音不分","sheep / ship","用最小对立对录音对比长度"],
+ ["/æ/ 开口不足","bad → bed","下巴主动下放，嘴角横向拉开"],
+ ["schwa 缺失","about → a-BOUT","非重读音节统一弱化为 /ə/"],
+ ["每个词都重读","I WANT TO GO TO THE PARK","功能词弱读，只重读实词"],
+ ["过度卷舌","car → carrr","英音除元音前外不发 /r/"],
+ ["逐词等距朗读","I / went / to / the / station","按意群连读，重音间距趋于均匀"],
+ ["语调全程上扬","陈述句尾也升","陈述与特殊疑问句用降调收"],
+ ["停顿落在词组中间","in the / middle of","意群边界才停顿"],
+ ["/h/ 摩擦过重","hat → 喝特","/h/ 只是轻微送气"],
+ ["复数 -s 一律读 /s/","dogs → dog-s","浊音后读 /z/，/s/ /z/ /ʃ/ 等后读 /ɪz/"],
+ ["过去 -ed 一律读 /ɪd/","worked → work-id","清辅音后 /t/，浊辅音/元音后 /d/，/t/ /d/ 后 /ɪd/"],
+ ["词重音错位","PHOtograph → phoTOgraph","查词典音标，重音算进单词记忆"],
+ ["把 -tion 读成全重","IN-for-MA-tion","-tion 前一音节重读，后面弱化"],
+ ["数字 -teen 重音在前","THIR-teen","-teen 重音在后，这是辨音关键"],
+ ["双元音无滑动","go → 够","从前一个元音滑到后一个，不读成单元音"],
+ ["用汉字标音","thank you → 三克油","改用 IPA + 录音对比，避免母语音系替代"]
+];
+
+/* ============ 章节正文 ============ */
+const DATA = [
+{
+ id:"p01", n:"01", tag:"基础", title:"发音在雅思里的位置与自查方法",
+ goal:"建立可执行的自查闭环，明确哪些结论有官方依据、哪些只是训练推断。",
+ why:"口语四项评分标准之一是 Pronunciation [S5 §Marking]；听力录音只播放一次、题目顺序与录音信息顺序一致 [S2 §Summary]；口语 Part 2 为 1 分钟准备 + 连续说 2 分钟 [S5 §Part 2 – Long turn]。",
+ rules:[
+  ["官方已登记","口语四项标准含 Pronunciation / Fluency and coherence / Lexical resource / Grammatical range and accuracy","查词典音标与官方页 [S5 §Marking]"],
+  ["官方未登记","band descriptors 的具体等级描述尚未登记进本工作区","本页不作任何 band 6 / 7 发音要求断言"],
+  ["听力的直接关联","录音只播一次、题序与信息序一致；数字/日期/姓名拼写是高频填空信息","听不准就没有第二次机会 [S2 §Summary]"],
+  ["口语的直接关联","Part 2 给 1 分钟准备并需连续说 2 分钟，Part 3 更抽象","节奏与停顿比单个音素更影响整体表现（推断）"],
+  ["目标不是无口音","目标是稳定可理解：音素可辨、重音正确、意群清晰","口音本身不等于错误（通识/推断）"],
+  ["三层顺序","音段（音素）→ 超音段（重音/节奏/语调）→ 语篇（连贯与停顿）","先补最短板，别只纠单音（推断）"],
+  ["自查闭环","录音 → 转写自己实际说的 → 与文本/音标比对 → 标注错因 → 隔天重录","无外部批改时的替代方案，属推断"]
+ ],
+ ex:[
+  ["Could you tell me how to get to the station?","你能告诉我怎么去车站吗？｜整句按意群读：Could you tell me / how to get to / the station? 功能词弱读。"],
+  ["I'd like to book a room for three nights.","我想订一间房住三晚。｜I'd like to 连读弱化，three nights 是信息焦点需重读。"],
+  ["The number rose from 13 to 30 per cent.","数字从 13% 升到 30%。｜thirteen / thirty 靠重音与元音长度区分，听力只播一次 [S2 §Summary]。"],
+  ["Well, I suppose it depends on where you live.","嗯，我想这取决于你住哪儿。｜Well / I suppose 是缓冲突用语，语调可降升表保留（推断）。"]
+ ],
+ pit:[
+  ["只背单词拼写，从不查音标","背拼写 + 音标 + 重音位置，三者一起记","读音未进入记忆，听力里听到也认不出（推断）"],
+  ["把全部时间花在纠 /θ/ 上","先做一次录音自查，按错因频率排序再练","单个音素对整体可理解度的贡献有限（推断）"],
+  ["用中文节奏读英文，每字等重","按意群切分，实词重读、功能词弱读","英语是重音计时语言（通识/推断），等距朗读会显得生硬"]
+ ],
+ quiz:[
+  {t:"c",q:"关于官方评分，下列哪项是本工作区已登记的事实？",o:["band 7 要求几乎没有口音","口语四项评分标准之一是 Pronunciation","发音错误会直接扣总分 0.5"],a:1,e:"官方页面登记了四项标准名称，其中含 Pronunciation [S5 §Marking]。band descriptors 的具体等级描述未登记，其余两项均无官方依据，属臆测。"},
+  {t:"c",q:"听力录音只播放一次、且题目顺序与录音信息顺序一致，这对发音训练最直接的要求是？",o:["数字与姓名拼写必须一次听准","只需练英式元音","可以等第二遍再核对"],a:0,e:"录音只播一次、题序与信息序一致 [S2 §Summary]；因此 -teen/-ty、字母拼写这类一次性信息要专项练，见 P08 与附录 C。"},
+  {t:"b",q:"口语 Part 2 的官方两段式时长是：___ 分钟准备 + 连续说 ___ 分钟。只填两个数字，用 / 分隔。",a:["1/2","1 / 2","1，2","1,2"],e:"1 分钟准备（可做笔记）+ 需连续说 2 分钟，Part 2 共 3–4 分钟 [S5 §Part 2 – Long turn]。本页计时器按此设计。"}
+ ]
+},
+{
+ id:"p02", n:"02", tag:"基础", title:"IPA 与 44 音素总览",
+ goal:"看到音标能读、听到词能定位音素；知道 IPA 与英语拼写不是一一对应。",
+ why:"听力填空要求把声音转成拼写 [S2 §Question type 4]；口语四项标准含 Pronunciation [S5 §Marking]。音标是自查与查词典的共同语言。",
+ rules:[
+  ["总数","标准英音常按 20 元音 + 24 辅音 = 44 音素记忆","分类口径不同会有微调（通识）"],
+  ["元音 20","12 单元音（含 /ə/）+ 8 双元音","长音符号 ː 只表示长度对比"],
+  ["辅音 24","6 爆破 + 9 摩擦 + 2 塞擦 + 3 鼻音 + 4 其他（/l/ /r/ /w/ /j/）","清浊成对是最易失分处"],
+  ["拼写 ≠ 读音","ough 在 though / thought / through / rough 中读音不同","一律查音标，不按字母猜（通识）"],
+  ["同音与静音","write / right 同音；island 的 s、debt 的 b 不发音","听写时以音节数为准（通识）"],
+  ["英音 / 美音","/ɒ/ 与 /ɑː/、词尾 r、/t/ 浊化等存在差异","混用不影响可懂度，但同一段话要保持一致（推断）"],
+  ["字母名 ≠ 音素","/w/ 的音不是 double-u；/j/ 不是 jay","拼读姓名时用字母名，标音时用音素"]
+ ],
+ ex:[
+  ["The letter a is pronounced differently in cat, father and about.","字母 a 在 cat /æ/、father /ɑː/、about /ə/ 中读音不同。｜拼写相同不等于音素相同。"],
+  ["I thought the theme was about three main causes.","我原以为主题是关于三个主要原因。｜thought /θɔːt/、theme /θiːm/、three /θriː/ 都含 /θ/。"],
+  ["She sells seashells, but this one is a leisure activity.","她卖贝壳，但这只是消遣。｜/ʃ/ /s/ /ʒ/ 三种摩擦音同现。"],
+  ["Record the record before you leave.","离开前把唱片录下来。｜REcord(名词) vs reCORD(动词)，重音随词性变，见 P09。"]
+ ],
+ pit:[
+  ["按字母猜读音，把 though 读成 /θɒɡ/","查音标：though /ðəʊ/","ough 有多种读音，属不规则拼写（通识）"],
+  ["把长音符号 ː 当成另一个音","/iː/ 只是 /ɪ/ 的长紧对应，不是加了一个音","长音符号表示时长与舌位差异"],
+  ["把音标与字母名混用，拼读时说 /dʒeɪ/ 代替字母 J","口头拼写用字母名，音标只用于标音","两套系统用途不同（推断）"]
+ ],
+ quiz:[
+  {t:"c",q:"标准英音常按 20 元音 + 24 辅音记忆，其中 20 元音 = ？",o:["12 单元音 + 8 双元音","10 单元音 + 10 双元音","全部都是单元音"],a:0,e:"12 个单元音（/iː/ /ɪ/ /e/ /æ/ /ɑː/ /ɒ/ /ɔː/ /ʊ/ /uː/ /ʌ/ /ɜː/ /ə/）+ 8 个双元音。完整表见附录 A。"},
+  {t:"c",q:"下列哪一组三个词都含 /θ/？",o:["this, that, those","think, three, both","she, ship, nation"],a:1,e:"think /θɪŋk/、three /θriː/、both /bəʊθ/ 均为清齿擦音 /θ/；this/that/those 是浊 /ð/；she/ship/nation 是 /ʃ/。"},
+  {t:"b",q:"写出「非重读音节里最弱、最短、完全放松」的那个音素的 IPA 符号（含斜杠）。",a:["/ə/","ə","schwa"],e:"/ə/，叫 schwa。about /əˈbaʊt/、sofa /ˈsəʊfə/、the /ðə/ 都含它；它是英语节奏的关键，见 P07。"}
+ ],
+ extra:"ipa"
+},
+{
+ id:"p03", n:"03", tag:"音段", title:"元音：长短对立、松紧与 schwa",
+ goal:"把 6 组高危长短元音读成可区分的两类；掌握非重读音节的 /ə/。",
+ why:"长短与松紧对立直接决定最小对立对能否听辨；录音只播一次 [S2 §Summary]，一次听错无法补救。",
+ rules:[
+  ["/iː/ vs /ɪ/","sheep / ship、leave / live：长紧 vs 短松","长度 + 舌位同时变，不只变长度"],
+  ["/uː/ vs /ʊ/","fool / full、pool / pull","双唇收圆程度与长度都不同"],
+  ["/ɑː/ vs /æ/","cart / cat、heart / hat；英音 /ɑː/ 不卷舌","下巴开度与舌位前后不同"],
+  ["/ɔː/ vs /ɒ/","sport / spot、nought / not","圆唇 + 长度；美音口径不同（通识）"],
+  ["/ʌ/ vs /ɑː/","cup / carp、come / calm","/ʌ/ 短且不圆唇"],
+  ["/ɜː/ vs /ə/","bird / about 的弱读；英音 /ɜː/ 不卷舌","重读长音 vs 非重读弱音"],
+  ["元音长度受后接辅音影响","bead 的 /iː/ 比 beat 略长；bad 比 bat 略长","浊辅音前元音较长（通识）"],
+  ["schwa 是默认音","非重读音节的字母 a/e/o/u 多数弱化为 /ə/","about、sofa、today、support"]
+ ],
+ ex:[
+  ["The ship leaves at six, and the sheep are in the field.","船六点开，羊在田里。｜ship /ʃɪp/ 与 sheep /ʃiːp/、leaves /liːvz/ 与 live /lɪv/ 同句对照。"],
+  ["It's not a full bottle; it's a fool who filled it.","这不是满瓶；装满它的是个傻瓜。｜full /fʊl/ vs fool /fuːl/。"],
+  ["I'd like a cup of tea and a glass of water.","我想要一杯茶和一杯水。｜a /ə/、of /əv/、and /ən/ 全部弱化。"],
+  ["The baker put the book back on the shelf.","面包师把书放回架上。｜put /pʊt/、book /bʊk/ 都是短 /ʊ/。"]
+ ],
+ pit:[
+  ["把 sheep 读成 ship","拉长 /iː/ 并绷紧嘴角，再录一遍对比","长短对立是词义对立（推断）"],
+  ["把 /ə/ 读成完整字母音，to-day 读成 /tuː deɪ/","非重读音节一律弱化：today /təˈdeɪ/","功能词不弱化会破坏节奏"],
+  ["靠拼写判断是否长音，认为 live 有两个元音所以长","live /lɪv/ 短，leave /liːv/ 长","以音标为准，不以字母数为准"]
+ ],
+ quiz:[
+  {t:"l",q:"听辨：点播放，选出你听到的词。注意元音长短。",say:"ship",o:["ship","sheep"],a:0,e:"ship /ʃɪp/ 为短松 /ɪ/；sheep /ʃiːp/ 为长紧 /iː/。若 TTS 不可用，按音标判断：含 /ɪ/ 的是 ship。"},
+  {t:"c",q:"哪一组的最小对立主要靠 /ʊ/ 与 /uː/ 区分？",o:["bad / bard","full / fool","bed / bad"],a:1,e:"full /fʊl/ 与 fool /fuːl/ 是 /ʊ/–/uː/ 对立；bad/bard 是 /æ/–/ɑː/，bed/bad 是 /e/–/æ/。见附录 B。"},
+  {t:"b",q:"写出 about 第一个音节的元音音素（含斜杠）。",a:["/ə/","ə","schwa"],e:"/ə/（schwa）。非重读音节默认弱化为 /ə/，是英语节奏的基础，详见 P07。"}
+ ]
+},
+{
+ id:"p04", n:"04", tag:"音段", title:"齿擦音 /θ/ /ð/ 与 /s/ /z/ /f/ /d/",
+ goal:"把舌尖送到上齿，稳定区分清浊齿擦音与替代音。",
+ why:"这是中文母语者最高频的音段问题（通识/推断）；听力填空中的数字与姓名也常含这些音，且录音只播一次 [S2 §Summary]。",
+ rules:[
+  ["/θ/ 的做法","舌尖轻触上齿缘，气流从缝隙持续摩擦，声带不振动","think, three, both, month"],
+  ["/ð/ 的做法","口型同 /θ/，声带振动","this, the, mother, breathe"],
+  ["常见替代 1","/θ/ → /s/：think → sink","舌尖没出来，气流在齿龈后"],
+  ["常见替代 2","/θ/ → /f/：three → free","用唇齿代替了舌尖齿"],
+  ["常见替代 3","/ð/ → /d/ 或 /z/：this → dis / zis","摩擦做成了爆破"],
+  ["the 的两种读法","辅音前 /ðə/，元音前 /ðiː/（强调时也用 /ðiː/）","the book / the apple（通识）"],
+  ["词尾与复数","/θ/ 在词尾仍要摩擦：bath, both；months /mʌnθs/ 辅音簇较难","不要吞掉（推断）"],
+  ["辨音策略","听到摩擦位置靠前 + 持续气流 → /θ/；短促嘶声 → /s/","结合词义与上下文验证（推断）"]
+ ],
+ ex:[
+  ["I think the third theme is the most interesting.","我觉得第三个主题最有趣。｜think /θ/、the /ð/、third /θ/、theme /θ/。"],
+  ["Both of my brothers are thinner than me.","我两个兄弟都比我瘦。｜both /θ/、brothers /ð/、thinner /θ/。"],
+  ["This is the house that they bought last month.","这就是他们上个月买的房子。｜this/that/they 都是 /ð/，month 结尾是 /θ/。"],
+  ["Three free trees stand near the theatre.","三棵免费的树立在剧院旁。｜three /θr/、free /fr/、trees /tr/ 三连对照。"]
+ ],
+ pit:[
+  ["I sink so. → I think so.","舌尖要碰到上齿，保持摩擦","/s/ 与 /θ/ 的对立会改变词义"],
+  ["Free people → Three people.","three 先做 /θ/ 再接 /r/","数字 3 在听力里高频 [P08]"],
+  ["Dis one → This one.","/ð/ 是持续摩擦，不是 /d/ 爆破","功能词高频，错误会累积成整体口音感（推断）"]
+ ],
+ quiz:[
+  {t:"c",q:"发 /θ/ 时舌尖应该在哪里？",o:["抵住上齿龈不放出气流","轻触上齿缘，让气流从缝隙摩擦","上齿咬住下唇"],a:1,e:"舌尖轻触上齿缘、气流持续摩擦且声带不振动。上齿咬下唇是 /f/，抵齿龈爆破是 /t/。"},
+  {t:"l",q:"听辨：点播放，选出你听到的词。",say:"three",o:["three","free","tree"],a:0,e:"three /θriː/ 起始为齿擦音 /θ/；free /friː/ 为唇齿 /f/；tree /triː/ 为齿龈爆破 /t/。三者是经典三向对立。"},
+  {t:"b",q:"the 在元音前（如 the apple）通常读什么？写出音标（含斜杠）。",a:["/ðiː/","ðiː","/ði/","ði"],e:"/ðiː/；辅音前读 /ðə/（the book）。属通识读音规则，非官方评分材料。"}
+ ]
+},
+{
+ id:"p05", n:"05", tag:"音段", title:"/l/ /r/ /n/ /v/ /w/ 与尾辅音",
+ goal:"区分四组高危辅音；做到词尾辅音既不吞也不加音。",
+ why:"词尾辅音影响复数 -s、过去 -ed 与数字听写；听力只播一次 [S2 §Summary]，尾音丢失会造成答案错误。",
+ rules:[
+  ["/l/ clear vs dark","元音前 clear l（light）；词尾/辅音前 dark l（well, bottle）","dark l 舌后部同时抬起（通识）"],
+  ["/r/ 英音做法","舌尖不卷、不触碰上颚；只在元音前发音","car /kɑː/ 不带 r，far away 才有连接 r [P06]"],
+  ["/v/ vs /w/","/v/ 上齿触下唇 + 振动；/w/ 双唇收圆无摩擦","vest / west、vine / wine"],
+  ["/n/ vs /ŋ/","/n/ 舌尖抵齿龈；/ŋ/ 舌后抵软腭、舌尖不动","sin / sing、thin / thing"],
+  ["尾辅音两条禁令","不吞（last → las）、不加元音（book → book-uh）","除阻要轻，但不能省略口型（推断）"],
+  ["复数 -s 三读","清辅音后 /s/（cats）、浊辅音/元音后 /z/（dogs）、/s/ /z/ /ʃ/ /tʃ/ /dʒ/ 后 /ɪz/（buses）","拼写到读音的常规规则（通识）"],
+  ["过去 -ed 三读","清后 /t/（worked）、浊/元音后 /d/（played）、/t/ /d/ 后 /ɪd/（wanted）","同上（通识）"],
+  ["辅音簇","months /mʌnθs/、texts /teksts/、asked /ɑːskt/","可分解慢练再提速，不要整体吞掉（推断）"]
+ ],
+ ex:[
+  ["The light on the right is brighter.","右边的灯更亮。｜light /l/ 与 right /r/ 在同一句中对照。"],
+  ["Very well, we'll leave the west vest here.","很好，我们把那件西边买的背心留这儿。｜very /v/、well /w/、west /w/、vest /v/。"],
+  ["I sing in the morning and run in the evening.","我早上唱歌，晚上跑步。｜sing /ŋ/、morning /ŋ/、run /n/。"],
+  ["She worked, played and wanted three different jobs.","她做过、玩过、还想要三份不同的工作。｜-ed 的 /t/ /d/ /ɪd/ 三读同现。"]
+ ],
+ pit:[
+  ["light → right","/l/ 舌尖必须抵齿龈；/r/ 舌尖不接触","这是影响词义的对立"],
+  ["vest → west","/v/ 要有上齿触下唇的摩擦","/w/ 起始双唇收圆、无摩擦"],
+  ["book → book-uh / las → last","词尾辅音做出口型与轻除阻，但不加元音","加音会多出一个音节，吞音会丢掉语法信息（推断）"]
+ ],
+ quiz:[
+  {t:"c",q:"worked / played / wanted 三个 -ed 的读音依次是？",o:["/t/ /d/ /ɪd/","/ɪd/ /t/ /d/","/d/ /ɪd/ /t/"],a:0,e:"清辅音 /k/ 后读 /t/；浊辅音 /eɪ/ 后读 /d/；词干以 /t/ 结尾时读 /ɪd/。属通识拼读规则。"},
+  {t:"l",q:"听辨：点播放，选出你听到的词。",say:"vest",o:["vest","west"],a:0,e:"vest /vest/ 起始为上齿触下唇的 /v/；west /west/ 起始为双唇半元音 /w/。若 TTS 不可用，按口型描述判断。"},
+  {t:"b",q:"英式发音里 car 的词尾通常有没有 /r/ 音？只填「有」或「没有」。",a:["没有","无","no","没有r","没有 /r/"],e:"没有。英音中 /r/ 只在后接元音时发音（far away 的连接 r 见 P06）；美音则多保留卷舌。这是口音差异，不是对错（通识）。"}
+ ]
+},
+{
+ id:"p06", n:"06", tag:"超音段", title:"连读 linking：辅元、元元与连接 r",
+ goal:"把同一意群内的词顺起来，而不是逐词蹦；同时知道哪里不能连。",
+ why:"口语 Fluency and coherence 是四项标准之一 [S5 §Marking]；听力中连读会让熟悉的词变得陌生，而录音只播一次 [S2 §Summary]。",
+ rules:[
+  ["辅 + 元","前词以辅音结尾、后词以元音开头，辅音滑到后词","turn‿up、pick‿it‿up、an‿hour"],
+  ["元 + 元：/j/","前词以 /iː/ /ɪ/ /eɪ/ /aɪ/ /ɔɪ/ 收尾，加轻微 /j/","I‿am、he‿asked、say‿it"],
+  ["元 + 元：/w/","前词以 /uː/ /ʊ/ /əʊ/ /aʊ/ 收尾，加轻微 /w/","go‿on、do‿it、how‿are you"],
+  ["连接 r","拼写有 r 但英音不发音时，后接元音则读出 /r/","far‿away、for‿a moment、there‿is"],
+  ["侵入 r","部分英音会在 /ə/ 结尾后插入 /r/（law‿and order、idea‿of）","属常见口音现象，非必须模仿（通识）"],
+  ["不改写拼写","连读只是语流现象，书写与填空仍按原词","听力填空要写完整单词 [S2 §Question type 4]"],
+  ["意群边界不连读","停顿/标点/换气处要断开","We wanted to leave, / but the train was delayed"],
+  ["连读 ≠ 吞音","连的是过渡，不是把辅音删掉","pick it up 的 /k/ /t/ /p/ 都要做出口型（推断）"]
+ ],
+ ex:[
+  ["Turn it off and pick it up later.","关掉它，晚点再拿起来。｜Turn‿it‿off / pick‿it‿up。"],
+  ["I asked him about it an hour ago.","我一小时前问过他这件事。｜I‿asked / about‿it / an‿hour。"],
+  ["Go on, there's far more to see over there.","继续走，那边还有更多可看的。｜Go‿on（/w/）、there's / far 的连接 r。"],
+  ["We wanted to leave, but the last bus had gone.","我们本想走，但末班车已经开了。｜逗号处断开，不连读。"]
+ ],
+ pit:[
+  ["逐词读：I / went / to / a / station","I went to‿a station，同一意群内顺接","等距朗读破坏节奏（推断）"],
+  ["跨意群强行连读，把停顿吃掉","先划意群再连读，边界要停","停顿本身承载信息结构 [P10]"],
+  ["把连读当成吞音，pick it up 读成 pick-up","保留每个辅音口型，只让过渡更顺","吞音会丢失语法信息（推断）"]
+ ],
+ quiz:[
+  {t:"c",q:"go on 两词之间最自然的过渡音是？",o:["/j/","/w/","/r/"],a:1,e:"go 以 /əʊ/ 收尾，元元相连时加轻微 /w/ 滑音；/j/ 出现在 I am、he asked 这类前词以 /ɪ/ /iː/ 收尾的情况；/r/ 用于 far away 这类连接 r。"},
+  {t:"c",q:"far away 里读出的 /r/ 属于哪一类？",o:["拼写错误造成的加音","连接 r（linking r）","必须吞掉的音"],a:1,e:"英音中 far 词尾 r 本不发音，但后接元音时读出 /r/ 作连接，属常规连读现象（通识）。美音则本就保留 /r/。"},
+  {t:"b",q:"填空：连读只发生在同一 ___ 内，边界处要停顿。只填两个字。",a:["意群","词组","短语"],e:"意群。先切意群再连读，停顿承载信息结构，见 P10。"}
+ ]
+},
+{
+ id:"p07", n:"07", tag:"超音段", title:"弱读、省音与 schwa：英语节奏的开关",
+ goal:"把功能词读成弱读式，让实词自然突出；知道强读用于强调。",
+ why:"英语重音计时的节奏来自功能词弱化（通识/推断）；口语四项标准含 Fluency and coherence [S5 §Marking]。",
+ rules:[
+  ["弱读式清单","to /tə/、for /fə/、of /əv/、and /ən/、at /ət/、as /əz/、but /bət/、them /ðəm/、can /kən/","查词典的弱读标注（通识）"],
+  ["schwa 是核心","弱读元音几乎都归到 /ə/ 或 /ɪ/","about、today、support"],
+  ["强读的三处","句末、强调、对比时用强读式","I said THE book, not A book"],
+  ["h-dropping","快速口语中代词 h 常脱落：tell him → tell 'im、asked her","只用于听辨与口语 fluent 语流，不用于正式书面（通识）"],
+  ["/t/ /d/ 省音","辅音簇中可弱化：next day、old man、last week","不能吞到影响语法信息（推断）"],
+  ["弱读 ≠ 不读","功能词仍在，只是元音弱化、时长缩短","整段只重读实词会显得断续"],
+  ["书面别照搬","gonna / wanna / 'cos 是口语形式，写作与填空题不写","Task 2 属正式学术语体 [S4 §Academic Writing – Task 2]"],
+  ["can 的陷阱","can /kən/ 弱读 vs can't /kɑːnt/ 强读且元音长","听力里靠元音与 /t/ 线索判断（推断）"]
+ ],
+ ex:[
+  ["I'd like a cup of tea and a piece of cake.","我想要一杯茶和一块蛋糕。｜a /ə/、of /əv/、and /ən/。"],
+  ["We can come at six, but we can't stay long.","我们六点能来，但不能久留。｜can 弱读、can't 强读且长。"],
+  ["She asked him to wait for a moment.","她让他稍等一下。｜asked him 快速语流可听成 ask't 'im；to /tə/、for /fə/。"],
+  ["What are you going to do about it?","你打算怎么处理？｜going to 在快速口语可听成 gonna，但书写必须写 going to。"]
+ ],
+ pit:[
+  ["每个词都重读：I / WANT / TO / GO","功能词弱化，只重读 WANT / GO","等重重读会让重音间距失衡（推断）"],
+  ["把弱读式写进作文：I wanna go","书面写 I want to go","口语缩略不等于书面语体 [S4 §Academic Writing – Task 2]"],
+  ["把 can 与 can't 听混","can't 元音更长、常有 /t/ 除阻；结合上下文再验证","否定信息会改变整句含义，听力只播一次 [S2 §Summary]"]
+ ],
+ quiz:[
+  {t:"c",q:"下列哪个是 and 的常见弱读式？",o:["/ænd/ 全重读","/ən/ 或 /ənd/","/eɪnd/"],a:1,e:"and 在非重读位置常弱化为 /ən/ 或 /ənd/；/ænd/ 是强读式，用于强调或句末（通识）。"},
+  {t:"c",q:"关于 gonna / wanna，下面哪项说法正确？",o:["可写进 Task 2 议论文","只是快速口语的听辨形式，书面仍写 going to / want to","是官方推荐缩写"],a:1,e:"它们是口语语流现象；Task 2 属正式学术写作 [S4 §Academic Writing – Task 2]，书面必须用完整形式。属通识推断，非官方评分说明。"},
+  {t:"b",q:"写出 cup of tea 中 of 的常见弱读音标（含斜杠）。",a:["/əv/","əv","/ə/","ə"],e:"/əv/（也可进一步弱化为 /ə/）。功能词弱化是英语节奏的开关，详见附录 D 自查清单。"}
+ ]
+},
+{
+ id:"p08", n:"08", tag:"超音段", title:"同化、音变与数字辨音 -teen / -ty",
+ goal:"认出快速语流里被改造的音；把 13/30 一类数字一次听准。",
+ why:"录音只播一次且题目顺序与信息顺序一致 [S2 §Summary]；日期、价格、数量是听力 Part 1 填空的高频定位信息 [S2 §Types of question]。",
+ rules:[
+  ["/t/ + /j/ → /tʃ/","don't you /dəʊntʃu/、won't you","同化让两个音合并为一个"],
+  ["/d/ + /j/ → /dʒ/","did you /dɪdʒu/、would you","口语高频"],
+  ["/s/ + /j/ → /ʃ/","miss you、this year","同上"],
+  ["/z/ + /j/ → /ʒ/","as yet、does your","较少见但可辨（通识）"],
+  ["鼻音同化","in bed → /ɪm bed/、ten pounds → /tem paʊndz/","鼻音随后续辅音发音部位变化"],
+  ["-teen vs -ty：重音","thirTEEN / THIRty；-teen 重音在后","这是最关键线索（通识）"],
+  ["-teen vs -ty：元音","-teen 尾音 /iːn/ 长且紧；-ty 尾音 /ti/ 短弱","13/30、14/40、15/50、16/60、17/70、18/80、19/90"],
+  ["数字听写策略","先记数字位再核单位；注意 0 读 oh / zero / nought","房间号、电话、价格（通识）"],
+  ["字母易混","M/N、S/F、B/D/P/T、G/J","姓名拼写需逐字母确认（通识）"]
+ ],
+ ex:[
+  ["Did you say thirteen or thirty?","你说的是十三还是三十？｜Did you 可同化为 /dɪdʒu/；thirteen 重音在后。"],
+  ["Don't you think the fare is fourteen pounds?","你不觉得车费是十四镑吗？｜Don't you → /dəʊntʃu/。"],
+  ["We stayed in Birmingham for ten nights.","我们在伯明翰住了十晚。｜in Birmingham 鼻音同化为 /ɪm/。"],
+  ["The room is three oh five, not three fifty.","房间是 305，不是 350。｜0 常读 oh；-ty 与数字组合要听清重音。"]
+ ],
+ pit:[
+  ["把 Did you 逐词慢慢读，听不出真实语流","练 /dɪdʒu/ 的合并形式，再回听原句","同化是自然语速的产物（通识）"],
+  ["把 thirty 听成 thirteen","抓重音在前 + 尾音短弱","价格与日期一旦听错无法回查 [S2 §Summary]"],
+  ["把字母 M 听成 N、S 听成 F","按常见易混组做听写；必要时按音节复述确认","Part 1 姓名拼写高频（通识）"]
+ ],
+ quiz:[
+  {t:"c",q:"did you 在自然快速语流中常同化成什么？",o:["/dɪd juː/ 逐词","/dɪdʒu/","/dɪtʃu/"],a:1,e:"/d/ + /j/ → /dʒ/，故 did you 常听成 /dɪdʒu/；/t/ + /j/ → /tʃ/ 对应 don't you。属通识音变规律。"},
+  {t:"c",q:"区分 thirteen 与 thirty，最可靠的线索是？",o:["拼写长度","重音位置 + 尾元音长短","说话人语速"],a:1,e:"-teen 重音在后且尾音 /iːn/ 长；-ty 重音在前、尾音 /ti/ 短弱。录音只播一次，需一次听准 [S2 §Summary]。"},
+  {t:"b",q:"房间号 305 里的 0 在口语中常读成哪个词？只填一个英文单词。",a:["oh","o","zero","nought"],e:"常读 oh（three oh five）。zero / nought / nil 也表示 0，但房间号、电话号码更常用 oh；属通识，非官方规则，详见附录 C。"}
+ ]
+},
+{
+ id:"p09", n:"09", tag:"超音段", title:"词重音：音节、模式与词性转移",
+ goal:"把重音当作单词的一部分记忆，避免重音错位造成听辨与可懂度问题。",
+ why:"重音错位会同时影响口语可理解性与听力识别（通识/推断）；口语四项标准含 Pronunciation [S5 §Marking]。",
+ rules:[
+  ["重音是词的一部分","记单词时同步记音标与重音位置，不只记拼写","record 名词/动词重音不同"],
+  ["常见后缀规律","-tion / -sion / -ity / -ical 前一音节重读","information、decision、ability、photographical"],
+  ["词族重音转移","PHOtograph / phoTOgraphy / photoGRAPHic","同一词族重音随后缀移动（通识）"],
+  ["双音节名动规律","许多双音节词名词重音在前、动词在后：REcord / reCORD、PREsent / preSENT","有例外，需查词典（通识）"],
+  ["复合名词","重音多在前：BLACKbird、GREENhouse、POST office","与形容词+名词短语区分（通识）"],
+  ["非重读音节弱化","重音之外的元音常变 /ə/，音节数可能被压缩","interesting /ˈɪntrəstɪŋ/、chocolate"],
+  ["专有名词","地名、人名常不符合拼读直觉，按听到的音节记","Birmingham、Leicester、Edinburgh（通识）"],
+  ["拼写题","Part 1 常逐字母拼读姓名，字母名与音素要分清","见 P02 与附录 C"]
+ ],
+ ex:[
+  ["I'd like to record the record and present the present.","我想录下这张唱片，并展示这份礼物。｜REcord / reCORD、PREsent / preSENT。"],
+  ["The photograph was used in a photography class.","这张照片用在摄影课上。｜PHOtograph / phoTOgraphy。"],
+  ["We need more information about the accommodation.","我们需要更多住宿信息。｜inforMAtion / accommoDAtion。"],
+  ["She booked a room at the Green House hotel.","她在 Green House 酒店订了房。｜专有名词重音按实际读法，别按拼读猜。"]
+ ],
+ pit:[
+  ["photoGRAPHy 读成 PHOtography","查音标：/fəˈtɒɡrəfi/ 重音在第二音节","词族重音转移有规律但要逐词确认"],
+  ["把每个音节读得一样长一样重","重读音节拉长、提高、清晰；其余弱化","等长等重会掩盖词重音（推断）"],
+  ["按拼写猜地名读音","按听到的音节数与重音记录","专有名词常不遵守常规拼读（通识）"]
+ ],
+ quiz:[
+  {t:"c",q:"photograph / photography / photographic 的重音模式依次最接近？",o:["第 1 / 第 2 / 第 3 音节","第 2 / 第 2 / 第 2 音节","全都第 1 音节"],a:0,e:"PHOtograph（第 1）、phoTOgraphy（第 2）、photoGRAPHic（第 3）。词族重音随后缀转移，属通识规律，具体以词典音标为准。"},
+  {t:"c",q:"information 的重音最可能落在哪个音节？",o:["in-","-ma-","-tion"],a:1,e:"inforMAtion。-tion 前一音节重读是常见规律；-tion 本身弱读为 /ʃən/（通识）。"},
+  {t:"b",q:"写出「记单词时必须和拼写一起记的两项」中的一项：重音位置或 ___。只填两个字。",a:["音标","读音","发音"],e:"音标（或读音）。重音与音标属于词形的一部分，只背拼写会导致听力里认不出已背过的词（推断）。"}
+ ]
+},
+{
+ id:"p10", n:"10", tag:"超音段", title:"句重音、意群与节奏：从单词到语流",
+ goal:"按意群组织输出，用重音承载信息焦点；Part 2 两分钟不靠逐词硬撑。",
+ why:"口语四项标准含 Fluency and coherence [S5 §Marking]；Part 2 需连续说 2 分钟 [S5 §Part 2 – Long turn]，节奏与停顿直接决定能否撑满且不失连贯（推断）。",
+ rules:[
+  ["实词 vs 功能词","名词/动词/形容词/副词重读；冠词/介词/代词/助动词弱读","I WANTED to GO to the STATION"],
+  ["信息焦点","新信息、被纠正或被对比的成分重读","I wanted the BLUE one, not the RED one"],
+  ["对比重音","重音可落在通常弱读的词上以表达对照","I said TO the station, not FROM it"],
+  ["意群 chunking","按语义单位切：主语短语 / 谓语短语 / 状语短语","Last summer / I travelled with my cousin / to the north coast"],
+  ["停顿位置","只在意群边界停；组内连读，边界断开","逗号与从句边界是天然断点"],
+  ["重音计时","英语重音间距趋于均匀，重音之间的弱读音节会被压缩","属通识/推断，不追求绝对等距"],
+  ["填充 vs 停顿","用短停顿或缓冲突语（well / I suppose）优于连续 er","连贯不等于零停顿（推断）"],
+  ["Part 2 结构","1 分钟准备写 4 个关键词，2 分钟按 4 个意群展开","时间与结构依据 [S5 §Part 2 – Long turn]，展开方式为推断"]
+ ],
+ ex:[
+  ["Last summer / I went to the coast / with two friends / and we stayed for a week.","去年夏天我和两个朋友去了海边，待了一周。｜按斜杠切意群朗读。"],
+  ["I wanted the BLUE one, / not the RED one.","我要的是蓝色那个，不是红色那个。｜对比重音落在颜色词。"],
+  ["Well, / I suppose it depends / on how much time you have.","嗯，我想这取决于你有多少时间。｜缓冲突语 + 两个意群。"],
+  ["The place I'd most like to visit / is a small town / near the mountains.","我最想去的地方是山边的一个小镇。｜Part 2 开场可拆成三个意群。"]
+ ],
+ pit:[
+  ["每词等重、每词等距","先划意群，组内连读、组间停顿","等距朗读听起来像念单词表（推断）"],
+  ["停顿落在词组中间：in the / middle of the night","in the middle / of the night","停顿破坏语义组块，影响可懂度"],
+  ["用连续 er 填满两分钟","用关键词 + 停顿组织内容；准备阶段写 4 个关键词","结构比填充词更能维持连贯（推断）"]
+ ],
+ quiz:[
+  {t:"c",q:"I wanted the BLUE one, not the RED one. 里 BLUE / RED 的重读属于？",o:["语法重音","对比/信息焦点重音","随机重音"],a:1,e:"重音落在被对比的信息焦点上，即使该词类通常不重读。这是信息结构驱动的句重音（通识/推断）。"},
+  {t:"c",q:"按意群朗读时，下面哪种切分更合理？",o:["Last / summer I / went to the / coast","Last summer / I went to the coast / with two friends","Last summer I went / to the coast with / two friends"],a:1,e:"按语义单位切分：时间状语 / 主谓宾 / 伴随状语。组内连读、组间停顿，见 P06 与 P10。"},
+  {t:"b",q:"Part 2 的 1 分钟准备阶段，建议写下几个关键词来支撑 2 分钟输出？只填一个数字。",a:["4","四","4个","四个"],e:"4 个。1 分钟准备 + 连续说 2 分钟是官方规则 [S5 §Part 2 – Long turn]；写 4 个关键词、按 4 个意群展开属本材料的训练推断，非官方建议。"}
+ ]
+},
+{
+ id:"p11", n:"11", tag:"超音段", title:"语调：降调、升调、降升调与态度",
+ goal:"用句末语调区分确定、疑问、未完结与保留；避免全程上扬。",
+ why:"语调承载信息结构与态度，影响口语 Fluency and coherence 的整体表现 [S5 §Marking]；具体等级描述未登记，不作 band 断言（推断）。",
+ rules:[
+  ["降调 ↘","陈述句、特殊疑问句、确定与完结","I live in Chengdu. / Where do you work?"],
+  ["升调 ↗","一般疑问句、列表非末项、话未说完","Do you like it? / I bought tea, coffee, and cake"],
+  ["降升 ↘↗","保留、不确定、委婉、部分同意","It's useful, in a way. / I suppose so"],
+  ["列表语调","前面各项升、最后一项降，表示列举结束","We need paper, pens, and a notebook"],
+  ["态度线索","同样的词用不同语调可显得确定、犹豫或反问","属通识/推断，需结合语境"],
+  ["避免 upspeak","陈述句句末一律上扬会显得不确定","录音自查时专门标出句末走向（推断）"],
+  ["Part 3 应用","先给明确观点（降调），再补限定条件（可降升）","It depends… / In most cases…（训练推断）"],
+  ["与停顿配合","语调边界通常落在意群边界","见 P10"]
+ ],
+ ex:[
+  ["↘ I've lived here for almost ten years.","我在这里住了快十年。｜确定陈述，句末下降。"],
+  ["↗ Do you have any plans for the weekend?","你周末有安排吗？｜一般疑问句，句末上扬。"],
+  ["↘↗ It's convenient, in a way.","某种程度上是挺方便的。｜降升表示保留。"],
+  ["We visited three cities:↗ Leeds,↗ York,↘ and Bath.","我们去了三座城市。｜列表前两项升，末项降表结束。"]
+ ],
+ pit:[
+  ["所有句子都用升调收尾","陈述与特殊疑问句用降调，升调留给疑问与未完结","句末走向是自查清单的必查项（推断）"],
+  ["列表每一项都升调，听不出结束","末项改降调","列举结束需要语调信号（通识）"],
+  ["把降升调读成单纯升调","先降后升、带保留语气","降升与升调承载不同态度（推断）"]
+ ],
+ quiz:[
+  {t:"c",q:"Which of the following usually ends with a falling intonation?（哪类通常句末降调？）",o:["一般疑问句 Do you…?","特殊疑问句 Where do you…?","列表的非末项"],a:1,e:"特殊疑问句与确定陈述通常用降调；一般疑问句与列表非末项多用升调。属通识语调规律，非官方评分描述。"},
+  {t:"c",q:"It's convenient, in a way. 若想表达「有所保留」，最适合的语调是？",o:["全程升调","降升调","平调"],a:1,e:"降升调常承载保留、部分同意或委婉；本材料把它作为训练推断，不作官方评分断言。"},
+  {t:"b",q:"列表「tea, coffee, and cake」中，最后一项通常用升调还是降调？只填两个字。",a:["降调","降"],e:"降调，表示列举结束；前面各项用升调。属通识语调惯例。"}
+ ]
+},
+{
+ id:"p12", n:"12", tag:"应用", title:"综合训练流程与四科迁移",
+ goal:"把前面 11 讲变成每天 15 分钟可执行的动作，并接到听、说、写、读四项。",
+ why:"口语 Part 1–3 形式与时长 [S5 §Parts 1–3]、听力只播一次 [S2 §Summary]、写作 Task 1/2 字数 [S4]、阅读长难句 [S3] 共同决定训练迁移方向。",
+ rules:[
+  ["影子跟读 5 步","① 看文本听 1 遍 ② 逐句暂停跟读 ③ 同步跟读 ④ 脱稿复述 ⑤ 录音比对","shadowing 属通识训练法，非官方建议"],
+  ["录音自查 3 步","录 60 秒 → 逐句转写自己实际说的 → 与原文/音标逐项对照","无外部批改时的替代方案（推断）"],
+  ["错因分类","音素 / 词重音 / 连读弱读 / 节奏停顿 / 语调，五类打标","按频率最高的 1 类优先练"],
+  ["听写闭环","用 S9 对话页的数字/日期/姓名场景做听写，核对拼写与字数限制","[S2 §Question type 4]"],
+  ["Part 1","熟悉话题短答：清晰重音 + 自然降调，不追求长句","[S5 §Part 1 – Introduction and interview]"],
+  ["Part 2","1 分钟写 4 个关键词 + 2 分钟按意群展开；用本页计时器","[S5 §Part 2 – Long turn]"],
+  ["Part 3","抽象讨论：观点句降调收束，限定条件用 hedging 与降升","[S5 §Part 3 – Two-way discussion]；hedging 见 S10 G04"],
+  ["阅读与写作的间接迁移","音节意识有助拼写；意群切分有助长难句定位","属通识/推断，[S3 §Summary] [S4 §Marking]"],
+  ["每日 15 分钟配方","2′ 音素热身 + 5′ 跟读 S9 场景 + 5′ 录音自查 + 3′ 本页即练","对齐每日 1–2 h 总时长 [S0 用户陈述]，属规划推断"],
+  ["别追求无口音","把有限时间投到高频错因与稳定度上","目标是可理解与稳定（推断）"]
+ ],
+ ex:[
+  ["I usually get up around seven and study in the morning.","我通常七点左右起床，上午学习。｜Part 1 短答：两个意群 + 句末降调。"],
+  ["The place I'd like to describe is a small café near my college.","我想描述的是学校附近的一家小咖啡馆。｜Part 2 开场，按意群切分。"],
+  ["It's likely to help, although the effect may vary between cities.","这可能有帮助，不过效果因城市而异。｜Part 3 的 hedging + 降升保留，见 S10 G04。"],
+  ["Fourteen pounds fifty, payable by the fourteenth of June.","十四镑五十便士，六月十四日前支付。｜数字听写同时考 -teen 与日期读法。"]
+ ],
+ pit:[
+  ["只做本页选择题，从不录音","每周至少 3 次录音 + 转写","朗读与自发口语是两种不同能力（推断）"],
+  ["把 2 小时全给发音","每日 15 分钟，其余按 20 周计划分给四科","配额 B 的硬约束是四科和 ≥ 25.0 [S6 §Overall band score]"],
+  ["用 TTS 音色当作评分参照","TTS 只用于输入与对比，自查靠录音转写","浏览器语音包不是考官，也不代表官方标准（推断）"]
+ ],
+ quiz:[
+  {t:"c",q:"影子跟读（shadowing）在本教程里的定位是？",o:["官方指定的备考方法","一种通识训练法，属本材料的规划推断","band 7 的硬性要求"],a:1,e:"官方页面未给出发音训练方法；shadowing 是通识练习法，本教程把它标为「通识/推断」，不作官方或 band 级断言。"},
+  {t:"c",q:"录音自查时，最关键的第二步是？",o:["把音量调大","逐句转写自己实际说出的内容，再与原文比对","换一个更贵的麦克风"],a:1,e:"转写能暴露「以为自己说了」与「实际说了」的差距（推断）；按音素/重音/连读/节奏/语调五类打标后优先练最高频错因。"},
+  {t:"b",q:"按本教程的每日配方，发音训练建议占多少分钟？只填数字。",a:["15","十五","15分钟","15 分钟"],e:"15 分钟：2′ 音素热身 + 5′ 跟读 S9 场景 + 5′ 录音自查 + 3′ 即练。属对齐每日 1–2 h 的规划推断 [S0 用户陈述]，非官方建议。"}
+ ]
+},
+{
+ id:"a01", n:"A1", tag:"附录", title:"附录 A · 44 音素全表（可点读）",
+ goal:"按类别查音素、例词与常见中式读法问题。",
+ why:"附录 A 与 P02 配套；音标体系与易错归因为通识/推断，非官方评分材料。",
+ rules:[["用法","点每行的朗读按钮听例词；对照「常见中式读法问题」自查","共 44 条"],["分类","长/短单元音、双元音、清/浊辅音、鼻音、其他","按标准英音口径（通识）"]],
+ ex:[],pit:[],quiz:[
+  {t:"c",q:"下列哪一组全部是双元音？",o:["/iː/ /ɪ/ /e/ /æ/","/eɪ/ /aɪ/ /ɔɪ/ /aʊ/","/p/ /b/ /t/ /d/"],a:1,e:"/eɪ/ /aɪ/ /ɔɪ/ /aʊ/ 是 8 个双元音中的 4 个；第一组是单元音，第三组是爆破辅音。"},
+  {t:"b",q:"写出 /θ/ 对应的浊音音素（含斜杠）。",a:["/ð/","ð"],e:"/ð/。/θ/ 与 /ð/ 口型相同，区别是声带是否振动：think /θ/ vs this /ð/，见 P04。"}
+ ],
+ extra:"ipa"
+},
+{
+ id:"a02", n:"A2", tag:"附录", title:"附录 B · 最小对立对 49 组（可点读自测）",
+ goal:"逐组点读两个词，录音对比；这是音素辨音最省时的练习。",
+ why:"录音只播一次 [S2 §Summary]，最小对立对训练的是「一次听准」的能力；训练法属通识/推断。",
+ rules:[["练法","先点 A 再点 B，然后自己读一遍并录音；隔天换顺序复测","避免只靠视觉记忆"],["覆盖","长短元音、/θ/ /s/ /f/、/l/ /r/、/v/ /w/、/n/ /ŋ/、清浊辅音、-teen/-ty","与 P03–P08 对应"]],
+ ex:[],pit:[],quiz:[
+  {t:"c",q:"下列哪一组是 /l/ 与 /r/ 的最小对立对？",o:["ship / sheep","light / right","vest / west"],a:1,e:"light /laɪt/ 与 right /raɪt/ 只差 /l/ 与 /r/；ship/sheep 差元音长短，vest/west 差 /v/ 与 /w/。"},
+  {t:"b",q:"写出 thirteen 与 thirty 这一对立中最关键的两个辨音线索之一（两个字或四个字）。",a:["重音","元音","尾音","长短","重音位置","元音长短"],e:"重音位置（-teen 在后、-ty 在前）与尾元音长短（/iːn/ vs /i/）。听力只播一次，这两条线索最可靠 [S2 §Summary]。"}
+ ],
+ extra:"pairs"
+},
+{
+ id:"a03", n:"A3", tag:"附录", title:"附录 C · 数字 / 日期 / 姓名 + 中式发音诊断",
+ goal:"把听力 Part 1 的高频定位信息与 25 条常见中式发音问题做成速查表。",
+ why:"日期、价格、时间、姓名拼写是听力填空高频信息 [S2 §Types of question]；诊断表为通识归因，非官方评分描述。",
+ rules:[["数字表","-teen/-ty、0 的读法、年份、日期、时间、价格、邮编","见下表"],["诊断表","25 条现象 → 例词 → 修正建议","按自己录音中出现频率排序"]],
+ ex:[],pit:[],quiz:[
+  {t:"c",q:"电话号码中的 0 最常读成？",o:["nought","oh","nil"],a:1,e:"房间号、电话号码、航班号里的 0 常读 oh；nought 多见于英式数学读法，nil 用于比分。属通识，非官方规则。"},
+  {t:"c",q:"听写姓名时，哪组字母最容易互相听混？",o:["A / H / K","M / N 与 S / F","O / Q / U"],a:1,e:"M/N、S/F、B/D/P/T、G/J 是常见易混组；姓名拼写需按字母确认（通识），见附录 C 与 S9 对话场景。"}
+ ],
+ extra:"nums"
+},
+{
+ id:"a04", n:"A4", tag:"附录", title:"附录 D · 录音自查清单与每日训练表",
+ goal:"每次录音后按清单逐项打勾；把发音训练嵌进 20 周计划。",
+ why:"自查清单属本材料的规划推断；时间结构依据 [S5 §Part 2 – Long turn] 与 [S0 用户陈述] 的每日 1–2 h。",
+ rules:[
+  ["1 音素","/θ/ /ð/、/v/ /w/、/l/ /r/、长短元音是否可辨","□"],
+  ["2 词尾","尾辅音有没有吞或加 /ə/；-s / -ed 三读是否正确","□"],
+  ["3 词重音","3 个多音节词的重音是否查过音标","□"],
+  ["4 弱读","功能词是否弱化，有没有每词等重","□"],
+  ["5 连读","同一意群内是否顺接；边界是否断开","□"],
+  ["6 节奏","重音间距是否大致均匀，有没有逐词蹦","□"],
+  ["7 停顿","停顿是否落在意群边界，有没有连续 er","□"],
+  ["8 语调","陈述句是否降调收；有没有全程上扬","□"],
+  ["9 数字","-teen/-ty、日期、价格是否一次读准","□"],
+  ["10 可懂度","把录音放给不懂英语文本的人听，能否抓到关键词","□"],
+  ["11 复测","同一段隔天重录，比较错因数量是否下降","□"],
+  ["12 配比","发音 ≤ 15 分钟/天，其余时间按 20 周计划分给四科","□"]
+ ],
+ ex:[
+  ["每日 15 分钟 = 2′ 音素热身 + 5′ 跟读 S9 场景 + 5′ 录音自查 + 3′ 本页即练","对齐每日 1–2 h 总时长 [S0 用户陈述]，属规划推断。"],
+  ["每周 3 次录音，每次 60 秒，按上面 12 项打标","无外部批改时的替代方案（推断）；有批改时应优先用外部反馈。"],
+  ["W15 起每周整套模考后，只回听口语与听力错因相关的片段","与 20 周计划的模考阶段衔接（推断）。"]
+ ],
+ pit:[
+  ["自查只听「顺不顺」，不逐项打标","按 12 项逐项标记，统计高频错因","主观流畅感与可懂度不一致（推断）"],
+  ["一次录 10 分钟再整体回听","每次 60 秒，短段更容易逐句转写","短段反馈密度更高（推断）"]
+ ],
+ quiz:[
+  {t:"c",q:"自查清单里「陈述句是否降调收」属于哪一项？",o:["音素","语调","词重音"],a:1,e:"属第 8 项语调；陈述与特殊疑问句用降调，避免全程上扬，见 P11。"},
+  {t:"b",q:"按本教程建议，发音训练每天不超过多少分钟？只填数字。",a:["15","十五"],e:"15 分钟。备考主线仍是四科配额 B（四科和 ≥ 25.0）[S6 §Overall band score]，发音只是每日固定小额投入，属规划推断。"}
+ ],
+ extra:"diag"
+}
+];
+
+/* ============ 状态与工具 ============ */
+const KEY="ielts-pronunciation-lab-v1";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+let st={cur:"p01",mode:"chapter",theme:"light",zh:true,pitOnly:false,done:new Set(),ans:{},voice:"en-GB"};
+try{
+  const raw=JSON.parse(localStorage.getItem(KEY)||"{}");
+  if(raw.theme)st.theme=raw.theme;
+  if(raw.voice)st.voice=raw.voice;
+  if(Array.isArray(raw.done))st.done=new Set(raw.done);
+  if(raw.ans&&typeof raw.ans==="object")st.ans=raw.ans;
+  if(raw.cur&&DATA.some(c=>c.id===raw.cur))st.cur=raw.cur;
+}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({theme:st.theme,voice:st.voice,done:[...st.done],ans:st.ans,cur:st.cur}));}catch(e){}}
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),1700);}
+function norm(s){return String(s).trim().toLowerCase().replace(/\s+/g," ").replace(/[。，、！？]/g,"");}
+const RETRY_BTN=' <button class="retry" data-retry style="margin-left:8px;border:1px solid var(--line);background:var(--panel);color:var(--accent);border-radius:6px;padding:2px 8px;font-size:12px;cursor:pointer">↻ 重做本题</button>';
+const cur=()=>DATA.find(c=>c.id===st.cur)||DATA[0];
+
+/* 朗读：浏览器内置 TTS */
+let VOICES=[];
+function loadVoices(){try{VOICES=window.speechSynthesis?speechSynthesis.getVoices()||[]:[];}catch(e){VOICES=[];}}
+loadVoices();
+if(window.speechSynthesis&&"onvoiceschanged" in speechSynthesis){speechSynthesis.onvoiceschanged=loadVoices;}
+function speak(text){
+  if(!window.speechSynthesis){toast("当前浏览器不支持语音朗读，请按音标自行判断");return;}
+  try{
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(String(text));
+    u.rate=0.88;u.pitch=1;
+    if(window.IELTS_pickVoice)window.IELTS_pickVoice(u);else u.lang=st.voice||"en-GB";
+    speechSynthesis.speak(u);
+  }catch(e){toast("朗读不可用，请按音标自行判断");}
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-say]");
+  if(b){speak(b.getAttribute("data-say"));e.preventDefault();}
+});
+
+/* 导航 */
+function nav(){
+  const tags=["基础","音段","超音段","应用","附录"];
+  let h="";
+  tags.forEach(t=>{
+    const list=DATA.filter(c=>c.tag===t);
+    if(!list.length)return;
+    h+='<div class="group">'+t+'</div>';
+    list.forEach(c=>{h+='<button class="nav'+(st.mode==="chapter"&&st.cur===c.id?" on":"")+'" data-id="'+c.id+'"><span class="n">'+c.n+'</span><span>'+esc(c.title)+'</span>'+(st.done.has(c.id)?'<span class="tick">✓</span>':'')+'</button>';});
+  });
+  $("#nav").innerHTML=h;
+  $("#nav").querySelectorAll(".nav").forEach(b=>b.onclick=()=>{st.cur=b.dataset.id;st.mode="chapter";$("#q").value="";save();render();window.scrollTo({top:0,behavior:"smooth"});});
+}
+function hero(){
+  $("#hero").innerHTML='<div class="hero panel"><h1>雅思发音教程</h1><p>12 讲 + 4 附录 · 44 音素全表 · 49 组最小对立对 · 25 条中式发音诊断 · 可点读 · 可判分 · Part 2 计时</p><div style="margin-top:10px"><span class="pill">口语 Pronunciation [S5 §Marking]</span><span class="pill">听力只播一次 [S2 §Summary]</span><span class="pill">原创 S11 · 非官方真题</span><span class="pill">进度存浏览器本地</span></div></div>';
+}
+function prog(){
+  const d=st.done.size,t=DATA.length;
+  $("#prog").textContent=d+" / "+t+" 已掌握";
+  $("#progbar").style.width=(d/t*100)+"%";
+  let total=0,ok=0;
+  Object.keys(st.ans).forEach(k=>{if(k.indexOf("tmp-")===0)return;total++;if(st.ans[k])ok++;});
+  $("#qstat").textContent=total?("答题 "+ok+"/"+total):"";
+}
+
+/* 表格与区块 */
+function rulesHTML(c){
+  if(!c.rules.length)return "";
+  return '<h3 class="blk blk-rules">规则表</h3><table><thead><tr><th>要点</th><th>说明</th><th>例子 / 标记</th></tr></thead><tbody>'+
+    c.rules.map(r=>'<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td></tr>').join("")+'</tbody></table>';
+}
+function exHTML(c){
+  if(!c.ex.length)return "";
+  return '<h3 class="blk blk-ex">例句（点右侧按钮朗读）</h3>'+c.ex.map(e=>
+    '<div class="ex"><div class="l"><div class="en">'+esc(e[0])+'</div><div class="zh">'+esc(e[1])+'</div></div><button class="mini" data-say="'+esc(e[0].replace(/[↗↘]/g,"").split("｜")[0])+'" title="朗读">▶</button></div>').join("");
+}
+function pitHTML(c){
+  if(!c.pit.length)return "";
+  return '<h3 class="blk">易错对照</h3>'+c.pit.map(p=>
+    '<div class="pit"><div class="row"><div class="w">✗ '+esc(p[0])+'</div><div class="r">✓ '+esc(p[1])+'</div></div><div class="why">'+esc(p[2])+'</div></div>').join("");
+}
+function ipaHTML(){
+  const groups=[["长单元音","长"],["短单元音","短"],["双元音","双"],["清辅音","清"],["浊辅音","浊"],["鼻音","鼻"],["其他","他"]];
+  return '<h3 class="blk">44 音素全表</h3><table><thead><tr><th>音素</th><th>类别</th><th>例词</th><th>发音提示</th><th>常见中式读法问题</th><th>听</th></tr></thead><tbody>'+
+   IPA.map(r=>'<tr><td><span class="ipa">'+esc(r[0])+'</span></td><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td><td>'+esc(r[3])+'</td><td>'+esc(r[4])+'</td><td><button class="mini" data-say="'+esc(r[2].split(",")[0])+'">▶</button></td></tr>').join("")+
+   '</tbody></table><div class="lead w" style="margin-top:10px">分类口径：20 元音（12 单元音含 /ə/ + 8 双元音）+ 24 辅音。英音 / 美音在 /ɒ/、词尾 r、/t/ 浊化等方面存在差异，属口音差异而非对错（通识/推断）。</div>';
+}
+function pairsHTML(){
+  return '<h3 class="blk">最小对立对 · '+PAIRS.length+' 组</h3><div class="pairgrid">'+PAIRS.map(p=>
+   '<div class="pair"><div class="pw"><b>'+esc(p[0])+'</b><button class="mini" data-say="'+esc(p[0])+'">▶</button><span style="color:var(--muted)">vs</span><b>'+esc(p[1])+'</b><button class="mini" data-say="'+esc(p[1])+'">▶</button></div><div class="pd"><span class="ipa">'+esc(p[2])+'</span> · '+esc(p[3])+'</div></div>').join("")+'</div>';
+}
+function numsHTML(){
+  return '<h3 class="blk">数字 / 日期 / 姓名速查</h3><table><thead><tr><th>类别</th><th>易混点</th><th>例子</th><th>训练提示</th></tr></thead><tbody>'+
+   NUMS.map(r=>'<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td><td>'+esc(r[3])+'</td></tr>').join("")+'</tbody></table>'+
+   '<h3 class="blk">中式发音诊断 · '+DIAG.length+' 条</h3><table><thead><tr><th>现象</th><th>例词</th><th>修正建议</th></tr></thead><tbody>'+
+   DIAG.map(r=>'<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td></tr>').join("")+'</tbody></table>'+
+   '<div class="lead w" style="margin-top:10px">诊断表是本工作区归纳的通识归因，不是官方评分描述；请按自己录音里出现的频率排序，不要逐条平均用力（推断）。</div>';
+}
+function diagHTML(){
+  return '<h3 class="blk">常见中式发音问题速览</h3><table><thead><tr><th>现象</th><th>例词</th><th>修正建议</th></tr></thead><tbody>'+
+   DIAG.slice(0,12).map(r=>'<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td></tr>').join("")+'</tbody></table>'+
+   '<div class="lead w" style="margin-top:10px">完整 25 条见附录 C。上方 12 项自查清单请配合「Part 2 计时」与每周 3 次录音使用。</div>';
+}
+function extraHTML(c){
+  if(c.extra==="ipa")return ipaHTML();
+  if(c.extra==="pairs")return pairsHTML();
+  if(c.extra==="nums")return numsHTML();
+  if(c.extra==="diag")return diagHTML();
+  return "";
+}
+
+/* 练习 */
+function quizHTML(items){
+  return items.map((it,i)=>{
+    const q=it.q,pre=it.prefix||("Q"+(i+1)+"."),key=it.key;
+    let body="";
+    if(q.t==="c"||q.t==="l"){
+      body=(q.t==="l"?'<button class="mini wide" data-say="'+esc(q.say)+'" style="margin-bottom:8px">▶ 播放</button><br>':"")+
+        q.o.map((o,j)=>'<button class="opt" data-i="'+j+'">'+String.fromCharCode(65+j)+'. '+esc(o)+'</button>').join("");
+    }else{
+      body='<div class="blankrow"><input placeholder="输入答案后回车或点检查"><button class="iconbtn" data-check>检查</button></div>';
+    }
+    const got=st.ans[key];
+    return '<div class="quiz" data-key="'+esc(key)+'"><div class="qh">'+pre+' '+esc(q.q)+'</div>'+body+'<div class="fb"></div></div>';
+  }).join("");
+}
+function bindQuiz(root,items){
+  root.querySelectorAll(".quiz").forEach((box,idx)=>{
+    const it=items[idx],q=it.q,fb=box.querySelector(".fb");
+    function grade(ok,detail){
+      fb.style.display="block";fb.className="fb"+(ok?"":" no");
+      fb.innerHTML="<b>"+(ok?"正确":"不正确")+"</b> · "+esc(q.e)+(detail?' <span style="color:var(--muted)">参考答案：'+esc(detail)+"</span>":"")+RETRY_BTN;
+      if(!it.ephemeral){st.ans[it.key]=ok;save();prog();}
+    }
+    if(q.t==="c"||q.t==="l"){
+      box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+        const i=+b.dataset.i;
+        box.querySelectorAll(".opt").forEach((x,j)=>{x.disabled=true;if(j===q.a)x.classList.add("right");else if(j===i)x.classList.add("wrong");});
+        grade(i===q.a,"");
+      });
+    }else{
+      const inp=box.querySelector("input");
+      const check=()=>{const v=norm(inp.value);if(!v){toast("先填答案");return;}grade(q.a.some(a=>norm(a)===v),q.a.join(" / "));inp.disabled=true;};
+      box.querySelector("[data-check]").onclick=check;
+      inp.onkeydown=e=>{if(e.key==="Enter")check();};
+    }
+    const prev=it.ephemeral?undefined:st.ans[it.key];
+    if(prev!==undefined){
+      fb.style.display="block";fb.className="fb"+(prev?"":" no");
+      fb.innerHTML="<b>已作答 · "+(prev?"正确":"上次答错")+"</b> · "+esc(q.e)+RETRY_BTN;
+      if(q.t==="c"||q.t==="l")box.querySelectorAll(".opt").forEach((x,j)=>{x.disabled=true;if(j===q.a)x.classList.add("right");});
+      else{const ip=box.querySelector("input");if(ip)ip.disabled=true;}
+    }
+  });
+}
+function chapterQuizHTML(c){
+  return c.quiz.map((q,i)=>({q,key:c.id+"-"+i,prefix:"Q"+(i+1)+"."}));
+}
+function renderChapter(){
+  const c=cur();
+  const items=chapterQuizHTML(c);
+  let h='<div class="sec"><h2>'+esc(c.n)+' · '+esc(c.title)+'</h2><div class="sub">'+esc(c.goal)+'</div>'+
+   '<div class="lead"><strong>为什么考：</strong>'+esc(c.why)+'</div>'+
+   rulesHTML(c)+extraHTML(c)+exHTML(c)+pitHTML(c)+
+   (items.length?'<h3 class="blk">即练 · '+items.length+' 题</h3><div id="quizbox">'+quizHTML(items)+'</div>':"")+
+   '<div class="masterbar"><button class="bigbtn ghost" id="doneBtn">'+(st.done.has(c.id)?"✓ 已掌握（点击取消）":"标记本讲已掌握")+'</button><span class="mstat">建议：全部答对 + 能跟读本讲例句后再勾选；本页勾选不计入工作区掌握度 gate。</span></div></div>';
+  $("#content").innerHTML=h;
+  if(items.length)bindQuiz($("#quizbox"),items);
+  $("#doneBtn").onclick=()=>{if(st.done.has(c.id))st.done.delete(c.id);else st.done.add(c.id);save();render();toast(st.done.has(c.id)?"已标记掌握":"已取消标记");};
+}
+function renderSearch(v){
+  const low=v.toLowerCase(),hits=[];
+  DATA.forEach(c=>{
+    const pool=[c.title,c.goal,c.why,...c.rules.flat(),...c.ex.flat(),...c.pit.flat(),...c.quiz.map(q=>q.q+" "+q.e)].join(" ").toLowerCase();
+    if(pool.includes(low))hits.push({c,txt:c.title});
+  });
+  IPA.forEach(r=>{if(r.join(" ").toLowerCase().includes(low))hits.push({c:DATA.find(x=>x.id==="a01"),txt:"音素 "+r[0]+" · "+r[2]});});
+  PAIRS.forEach(p=>{if(p.join(" ").toLowerCase().includes(low))hits.push({c:DATA.find(x=>x.id==="a02"),txt:"对立对 "+p[0]+" / "+p[1]});});
+  DIAG.forEach(r=>{if(r.join(" ").toLowerCase().includes(low))hits.push({c:DATA.find(x=>x.id==="a03"),txt:"诊断 "+r[0]});});
+  const seen=new Set(),uniq=hits.filter(h=>{const k=h.c.id+"|"+h.txt;if(seen.has(k))return false;seen.add(k);return true;});
+  $("#content").innerHTML='<div class="sec"><h2>搜索：'+esc(v)+'</h2><div class="sub">命中 '+uniq.length+' 条；点击跳转对应章节</div>'+
+   (uniq.length?uniq.map(h=>'<div class="hit" data-go="'+h.c.id+'"><strong>'+esc(h.c.n)+' · '+esc(h.c.title)+'</strong><span>'+esc(h.txt)+'</span></div>').join(""):'<div class="empty">没有命中。可试试：schwa、theta、连读、词重音、thirty、/v/</div>')+'</div>';
+  $("#content").querySelectorAll("[data-go]").forEach(d=>d.onclick=()=>{st.cur=d.dataset.go;st.mode="chapter";$("#q").value="";save();render();});
+}
+function renderRandom(){
+  const pool=[];
+  DATA.forEach(c=>c.quiz.forEach((q,i)=>pool.push({q,key:"rand-"+c.id+"-"+i})));
+  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
+  const pick=pool.slice(0,8);
+  const items=pick.map((p,i)=>({q:p.q,key:"tmp-"+i+"-"+p.key,prefix:"R"+(i+1)+".",ephemeral:true}));
+  $("#content").innerHTML='<div class="sec"><h2>随机抽测 · 8 题</h2><div class="sub">跨讲召回；本次不写入进度。听辨题请点播放按钮。</div><div id="quizbox">'+quizHTML(items)+'</div><div class="masterbar"><button class="bigbtn ghost" id="againBtn">换一组</button><span class="mstat">来源题号已隐去，做完再对照章节。</span></div></div>';
+  bindQuiz($("#quizbox"),items);
+  $("#againBtn").onclick=renderRandom;
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* Part 2 计时器 */
+let T={sec:0,id:null};
+function fmt(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");}
+function tick(){
+  $("#clock").textContent=fmt(T.sec);
+  if(T.sec<=0){clearInterval(T.id);T.id=null;$("#timerLbl").textContent="时间到 · 回听录音并对照附录 D 清单";toast("时间到");return;}
+  T.sec--;
+}
+function startTimer(n,label){
+  if(T.id)clearInterval(T.id);
+  T.sec=n;$("#clock").textContent=fmt(n);
+  $("#timerLbl").textContent=label+" · 建议同时录音，回听时按附录 D 逐项打标";
+  T.id=setInterval(tick,1000);
+}
+document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>startTimer(+b.dataset.t,b.textContent.trim()));
+$("#timerStop").onclick=()=>{if(T.id)clearInterval(T.id);T.id=null;T.sec=0;$("#clock").textContent="00:00";$("#timerLbl").textContent="已停止 · 官方规则：1 分钟准备 + 连续说 2 分钟 [S5 §Part 2 – Long turn]";};
+$("#timerBtn").onclick=()=>{$("#timerbox").classList.toggle("show");$("#timerBtn").classList.toggle("on");};
+
+/* 主渲染 */
+function render(){
+  document.documentElement.setAttribute("data-theme",st.theme);
+  $("#themeBtn").textContent=st.theme==="dark"?"浅色":"深色";
+  document.body.classList.toggle("no-zh",!st.zh);
+  document.body.classList.toggle("only-pit",st.pitOnly);
+  $("#zhBtn").classList.toggle("on",!st.zh);
+  $("#pitBtn").classList.toggle("on",st.pitOnly);
+  $("#voiceSel").value=st.voice;
+  nav();hero();prog();
+  if(st.mode==="random")renderRandom();
+  else if(st.mode==="search")renderSearch($("#q").value.trim());
+  else renderChapter();
+}
+$("#themeBtn").onclick=()=>window.IELTS_setTheme(st.theme==="dark"?"light":"dark",false);
+$("#zhBtn").onclick=()=>{st.zh=!st.zh;render();};
+$("#pitBtn").onclick=()=>{st.pitOnly=!st.pitOnly;render();toast(st.pitOnly?"只看易错与练习":"显示全部内容");};
+$("#randBtn").onclick=()=>{st.mode="random";$("#q").value="";render();};
+$("#resetBtn").onclick=()=>{if(!confirm("清空本页已掌握标记与答题记录？不影响工作区题库复习队列。"))return;st.done=new Set();st.ans={};save();render();toast("进度已重置");};
+$("#voiceSel").onchange=()=>window.IELTS_setVoice($("#voiceSel").value);
+let _qt=null;
+$("#q").oninput=()=>{clearTimeout(_qt);_qt=setTimeout(()=>{const v=$("#q").value.trim();if(v){st.mode="search";renderSearch(v);nav();}else{st.mode="chapter";render();}},120);};
+render();
+
+
+/* ===== 交互协同层：主题 / 朗读口音 / 搜索 / 重做（2026-11-13 优化） ===== */
+(function(){
+ var p=new URLSearchParams(location.search);
+ var sc=p.get("sharecode");
+ var q=sc?"?sharecode="+encodeURIComponent(sc):"";
+ document.querySelectorAll("a.navlink").forEach(function(a){
+  var h=a.getAttribute("href"),i=h.indexOf("#");
+  a.href=i<0?h+q:h.slice(0,i)+q+h.slice(i);
+ });
+ var embed=p.get("embed")==="1";
+ if(embed)document.body.classList.add("embed");
+
+ /* 清理早期版本随机抽测误写入的临时答题记录 */
+ if(st.ans){
+  var dirty=false;
+  Object.keys(st.ans).forEach(function(k){if(k.indexOf("tmp-")===0){delete st.ans[k];dirty=true;}});
+  if(dirty){try{save();}catch(e){}}
+ }
+
+ /* 朗读口音：三个标签统一，由总览页广播 */
+ var V=p.get("voice");
+ if(!V||!/^en-(GB|US|AU)$/.test(V)){try{V=localStorage.getItem("ielts-hub-voice")||"en-GB";}catch(e){V="en-GB";}}
+ if(!/^en-(GB|US|AU)$/.test(V))V="en-GB";
+ window.IELTS_VOICE=V;window.IELTS_VOICES=[];
+ if(st.voice!==undefined)st.voice=V;
+ var vsel0=document.querySelector("#voiceSel");if(vsel0)vsel0.value=V;
+ function loadV(){try{window.IELTS_VOICES=(window.speechSynthesis&&speechSynthesis.getVoices())||[];}catch(e){window.IELTS_VOICES=[];}}
+ loadV();
+ if(window.speechSynthesis&&"addEventListener" in speechSynthesis)speechSynthesis.addEventListener("voiceschanged",loadV);
+ window.IELTS_pickVoice=function(u){
+  var v=window.IELTS_VOICE||"en-GB";u.lang=v;
+  var all=window.IELTS_VOICES||[],low=v.toLowerCase(),hit=null,i;
+  for(i=0;i<all.length;i++){if(all[i].lang&&all[i].lang.replace("_","-").toLowerCase().indexOf(low)===0){hit=all[i];break;}}
+  if(!hit)for(i=0;i<all.length;i++){if(all[i].lang&&all[i].lang.toLowerCase().indexOf("en")===0){hit=all[i];break;}}
+  if(hit)u.voice=hit;
+ };
+ function setVoice(v,silent){
+  if(!/^en-(GB|US|AU)$/.test(v))return;
+  window.IELTS_VOICE=v;
+  try{localStorage.setItem("ielts-hub-voice",v);}catch(e){}
+  if(st.voice!==undefined)st.voice=v;
+  var sel=document.querySelector("#voiceSel");if(sel)sel.value=v;
+  if(!silent){
+   if(embed&&window.parent!==window)try{window.parent.postMessage({type:"ielts-voice-request",voice:v},"*");}catch(e){}
+   try{toast("朗读口音已设为 "+v);}catch(e){}
+  }
+ }
+
+ /* 主题：子页改动同步总览，总览广播同步子页；按钮文案始终一致 */
+ function setTheme(v,fromHub){
+  if(v!=="dark"&&v!=="light")return;
+  st.theme=v;
+  document.documentElement.setAttribute("data-theme",v);
+  var b=document.querySelector("#themeBtn");if(b)b.textContent=v==="dark"?"浅色":"深色";
+  try{save();}catch(e){}
+  if(!fromHub&&embed&&window.parent!==window){
+   try{window.parent.postMessage({type:"ielts-theme-request",theme:v},"*");}catch(e){}
+  }
+ }
+ window.IELTS_setTheme=setTheme;
+
+ window.IELTS_setTheme=setTheme;
+ window.IELTS_setVoice=setVoice;
+ /* 「重做本题」：清除该题记录并重新渲染当前视图 */
+ document.addEventListener("click",function(e){
+  var b=e.target.closest&&e.target.closest("[data-retry]");
+  if(!b)return;
+  e.stopImmediatePropagation();e.preventDefault();
+  var box=b.closest(".quiz"),key=box&&box.dataset.key;
+  if(key&&st.ans){delete st.ans[key];try{save();}catch(err){}}
+  try{render();}catch(err){location.reload();}
+ });
+
+ window.addEventListener("message",function(e){
+  var d=e.data;
+  if(!d||typeof d!=="object")return;
+  if(d.type==="ielts-theme")setTheme(d.theme,true);
+  else if(d.type==="ielts-voice")setVoice(d.voice,true);
+  else if(d.type==="ielts-stop-speech"){try{speechSynthesis.cancel();}catch(err){}}
+  else if(d.type==="ielts-focus-search"){var i=document.querySelector("#q");if(i){i.focus();i.select();}}
+ });
+ document.addEventListener("keydown",function(e){
+  var t=(e.target&&e.target.tagName||"").toLowerCase();
+  if(e.key==="Escape"){
+   if(t==="input"){
+    e.target.value="";
+    if(st.q!==undefined)st.q="";
+    e.target.dispatchEvent(new Event("input",{bubbles:true}));
+    e.target.blur();
+   }else{try{speechSynthesis.cancel();}catch(err){}}
+   return;
+  }
+  if(["input","textarea","select"].indexOf(t)>=0)return;
+  if(e.key==="/"){e.preventDefault();var i=document.querySelector("#q");if(i)i.focus();return;}
+  if(e.key.toLowerCase()==="t"&&embed&&window.parent!==window){
+   try{window.parent.postMessage({type:"ielts-theme-request",theme:st.theme==="dark"?"light":"dark"},"*");}catch(err){}
+  }
+ });
+ setTheme(st.theme||"light",true);
+})();
+</script>
+</body>
+</html>

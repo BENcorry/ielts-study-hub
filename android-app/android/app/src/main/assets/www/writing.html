@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>写作题型策略 · 雅思备考工作台</title>
+<style>
+:root{
+  --bg:#f5f7fc; --panel:#ffffff; --ink:#18202f; --muted:#6c778d; --line:#e2e7f1;
+  --accent:#2f6feb; --accent-soft:#e9f0ff; --chip:#f0f3f9; --ok:#128a5c; --warn:#b96a06;
+  --bad:#c0392b; --bad-soft:#fdecec; --ok-soft:#e7f6ee;
+  --shadow:0 1px 2px rgba(20,35,70,.05),0 8px 24px rgba(20,35,70,.06);
+}
+html[data-theme="dark"]{
+  --bg:#0f141d; --panel:#171e2a; --ink:#e7edf8; --muted:#98a5bb; --line:#2a3446;
+  --accent:#7aa5ff; --accent-soft:#1e2b45; --chip:#202a3b; --ok:#4ade80; --warn:#fbbf24;
+  --bad:#ff8a80; --bad-soft:#3a2222; --ok-soft:#16352a;
+  --shadow:0 1px 2px rgba(0,0,0,.2),0 8px 24px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+code{background:var(--chip);padding:1px 5px;border-radius:5px;font-size:12px}
+.ipa{font-family:"Charis SIL","Doulos SIL","Lucida Sans Unicode","Segoe UI",serif;font-size:14px;color:var(--accent);font-weight:600}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:14px;padding:12px 0;flex-wrap:wrap}
+.brand{font-weight:700;font-size:17px;white-space:nowrap}
+.brand small{display:block;font-weight:400;font-size:11px;color:var(--muted);letter-spacing:.6px}
+.hd .spacer{flex:1}
+.iconbtn{border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:7px 11px;cursor:pointer;font-size:12.5px;white-space:nowrap}
+.iconbtn:hover{border-color:var(--accent)}
+.iconbtn.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.navlink{border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);border-radius:9px;padding:7px 11px;font-size:12.5px;white-space:nowrap;font-weight:600;text-decoration:none}
+.navlink:hover{background:var(--accent);color:#fff}
+body.embed .navlink{display:none}
+.progline{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--muted);white-space:nowrap}
+.bar{width:110px;height:6px;background:var(--chip);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .25s}
+.toolbar{display:flex;gap:8px;align-items:center;padding:0 0 11px;flex-wrap:wrap}
+.search{flex:1;min-width:200px;border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:8px 12px;outline:none}
+.search:focus{border-color:var(--accent)}
+select.sel{border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:8px 10px;font-size:12.5px;outline:none}
+.timer{display:none;align-items:center;gap:10px;flex-wrap:wrap;background:var(--accent-soft);border-radius:10px;padding:9px 12px;margin:0 0 11px;font-size:13px}
+.timer.show{display:flex}
+.timer .clock{font-size:23px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:1px}
+.timer .lbl{color:var(--muted);font-size:12.5px}
+.grid{display:grid;grid-template-columns:258px 1fr;gap:22px;padding:20px 0 60px}
+aside{position:sticky;top:112px;align-self:start;max-height:calc(100vh - 134px);overflow:auto}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.sidetitle{font-size:11px;color:var(--muted);letter-spacing:1px;padding:14px 14px 6px;text-transform:uppercase}
+.nav{display:flex;width:100%;border:0;background:transparent;text-align:left;padding:8px 12px;cursor:pointer;gap:9px;align-items:center;border-radius:9px;font-size:13px}
+.nav:hover{background:var(--chip)}
+.nav.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.nav .n{width:26px;height:24px;border-radius:7px;display:grid;place-items:center;background:var(--chip);font-size:11px;font-weight:700;flex:none}
+.nav.on .n{background:var(--panel)}
+.nav .tick{margin-left:auto;font-size:11px;color:var(--ok);font-weight:700}
+.group{font-size:11px;color:var(--muted);padding:12px 14px 4px;letter-spacing:.5px}
+.hero{padding:18px 22px;margin-bottom:16px}
+.hero h1{margin:0 0 6px;font-size:22px}
+.hero p{margin:0;font-size:13px;color:var(--muted)}
+.pill{display:inline-block;font-size:11px;padding:2px 9px;border-radius:20px;background:var(--accent-soft);color:var(--accent);margin:0 6px 6px 0}
+.sec{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:18px 20px;margin-bottom:16px}
+.sec h2{margin:0 0 4px;font-size:21px}
+.sec .sub{font-size:12.5px;color:var(--muted);margin-bottom:14px}
+.lead{background:var(--accent-soft);border-radius:10px;padding:11px 14px;font-size:13.5px;margin-bottom:8px}
+.lead.w{background:var(--chip)}
+h3.blk{font-size:14px;margin:22px 0 9px;padding-left:9px;border-left:3px solid var(--accent)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--chip);font-weight:600;white-space:nowrap}
+td:first-child{white-space:nowrap;font-weight:500}
+.ex{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;display:flex;gap:10px;align-items:flex-start}
+.ex:hover{background:var(--chip)}
+.ex .l{flex:1;min-width:0}
+.ex .en{font-size:14.5px;line-height:1.6}
+.ex .zh{font-size:12.5px;color:var(--muted);margin-top:3px}
+.mini{border:1px solid var(--line);background:var(--panel);border-radius:7px;width:28px;height:26px;cursor:pointer;font-size:12px;line-height:1;display:grid;place-items:center;flex:none}
+.mini:hover{border-color:var(--accent);color:var(--accent)}
+.mini.wide{width:auto;padding:0 10px}
+.pit{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.pit .row{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13.5px}
+.pit .w{color:var(--bad)}
+.pit .r{color:var(--ok)}
+.pit .why{font-size:12.5px;color:var(--muted);margin-top:6px}
+.quiz{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:9px}
+.quiz .qh{font-size:13.5px;font-weight:600;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:7px 11px;margin:5px 0;cursor:pointer;font-size:13px}
+.opt:hover{border-color:var(--accent)}
+.opt.right{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.opt:disabled{cursor:default}
+.fb{font-size:12.5px;margin-top:8px;padding:9px 11px;border-radius:8px;background:var(--chip);display:none}
+.fb b{color:var(--ok)}
+.fb.no b{color:var(--bad)}
+.blankrow{display:flex;gap:8px}
+.blankrow input{flex:1;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:7px 11px;outline:none;font-size:13px}
+.blankrow input:focus{border-color:var(--accent)}
+.masterbar{display:flex;gap:10px;align-items:center;margin-top:22px;padding-top:16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.bigbtn{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:9px;padding:9px 16px;cursor:pointer;font-size:13px;font-weight:600}
+.bigbtn.ghost{background:transparent;color:var(--accent)}
+.mstat{font-size:12.5px;color:var(--muted)}
+.hit{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:13px;cursor:pointer}
+.hit:hover{border-color:var(--accent)}
+.hit span{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.pairgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:9px}
+.pair{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;background:var(--panel)}
+.pair .pw{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-bottom:4px}
+.pair .pw b{font-size:14px}
+.pair .pd{font-size:11.5px;color:var(--muted)}
+.empty{padding:40px;text-align:center;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:14px}
+footer{border-top:1px solid var(--line);background:var(--panel);padding:26px 0 46px;font-size:13px;color:var(--muted)}
+footer h4{color:var(--ink);font-size:14px;margin:0 0 8px}
+footer ul{margin:0 0 16px;padding-left:20px}
+footer li{margin-bottom:5px}
+.note{background:var(--accent-soft);border-radius:10px;padding:11px 14px;color:var(--ink);margin-bottom:14px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--panel);padding:9px 16px;border-radius:9px;font-size:13px;z-index:99;opacity:0;pointer-events:none;transition:opacity .25s}
+.toast.show{opacity:1}
+body.no-zh .zh{display:none}
+body.only-pit .blk-rules,body.only-pit .blk-ex,body.only-pit table,body.only-pit .lead,body.only-pit .ex,body.only-pit .pairgrid{display:none}
+@media(max-width:860px){
+  .grid{grid-template-columns:1fr;gap:14px}
+  aside{position:static;max-height:none;display:flex;gap:10px;overflow:auto}
+  aside .panel{flex:none;width:240px}
+  .hd{gap:8px}.progline{order:5;width:100%}.toolbar{padding-top:8px}
+  .pit .row{grid-template-columns:1fr}
+  .sec{padding:14px}
+}
+
+.wordgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:9px}
+.wordcard{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--panel);cursor:pointer}
+.wordcard:hover{border-color:var(--accent)}
+.wordcard.done{border-color:var(--ok);background:var(--ok-soft)}
+.wordcard .w{font-size:15px;font-weight:600}
+.wordcard .p{font-size:11px;color:var(--muted);margin-left:6px}
+.wordcard .z{font-size:12.5px;color:var(--muted);margin-top:4px}
+.wordcard .more{display:none;font-size:12px;margin-top:7px;border-top:1px solid var(--line);padding-top:7px}
+.wordcard.open .more{display:block}
+.wordcard .more b{color:var(--accent)}
+.chiprow{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chipbtn{border:1px solid var(--line);background:var(--panel);border-radius:20px;padding:5px 11px;cursor:pointer;font-size:12px}
+.chipbtn:hover{border-color:var(--accent)}
+.chipbtn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.statrow{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px;font-size:12.5px;color:var(--muted)}
+.statrow b{color:var(--ink);font-size:15px}
+.score{font-size:28px;font-weight:700}
+.score.ok{color:var(--ok)}.score.no{color:var(--bad)}
+.examq{border:1px solid var(--line);border-radius:10px;padding:11px 13px;margin-bottom:9px}
+.examq .t{font-size:13.5px;font-weight:600;margin-bottom:7px}
+.examq .o{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:6px 10px;margin:4px 0;font-size:13px;cursor:pointer}
+.examq .o.sel{background:var(--accent-soft);border-color:var(--accent)}
+.examq .o.right{background:var(--ok-soft);border-color:var(--ok)}
+.examq .o.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.caseline{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:13px}
+.caseline .src{background:var(--chip);border-radius:7px;padding:7px 10px;margin-bottom:6px}
+.caseline .ans{font-size:12px;color:var(--muted);margin-top:6px}
+.clockbox{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--accent-soft);border-radius:12px;padding:14px 18px;margin-bottom:14px}
+.clockbox .clock{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:1px}
+.clockbox .seg{font-size:13px;color:var(--muted)}
+.segbar{display:flex;gap:6px;margin:10px 0}
+.segbar i{flex:1;height:8px;border-radius:6px;background:var(--chip)}
+.segbar i.on{background:var(--accent)}
+.segbar i.past{background:var(--ok)}
+.minirow{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.tagbad{color:var(--bad)}.tagok{color:var(--ok)}
+
+/* === 手机端布局优化（移动端优先补丁，置于所有规则之后） === */
+@media(max-width:760px){
+  html,body{overflow-x:hidden}
+  header{position:sticky;top:0}
+  .hd{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:6px;padding:7px 0}
+  .hd::-webkit-scrollbar{display:none}
+  .brand{flex:none;font-size:14px;max-width:42vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .brand small{display:none}
+  .hd .progline,.progline{display:none}
+  .iconbtn,.navlink,.sectab,.mini{flex:none;padding:6px 8px;font-size:11.5px}
+  .navlink{font-size:11.5px}
+  .spacer{display:none}
+  .toolbar{flex-wrap:wrap;gap:6px;padding-top:8px}
+  .search{flex:1 1 100%;min-width:0;width:100%;order:-1}
+  .timer{flex:1 1 100%;order:0;justify-content:flex-start;gap:7px;padding:7px 10px}
+  .timer .clock{font-size:18px}
+  select.sel,.tabbar select{flex:none;max-width:46vw}
+  .grid{grid-template-columns:1fr!important;gap:12px;padding:12px 0 48px}
+  aside{position:static!important;max-height:96px!important;overflow-x:auto!important;overflow-y:hidden!important;display:flex!important;gap:7px!important;align-items:flex-start;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  aside::-webkit-scrollbar{display:none}
+  aside .panel{flex:none!important;width:auto!important;min-width:132px;max-width:70vw;padding:6px 8px}
+  aside .sidetitle{padding:3px 6px 5px}
+  aside .nav{padding:5px 7px;font-size:11.5px;white-space:nowrap}
+  aside .nav .n{width:20px;height:19px;font-size:10px}
+  .card,.hero,.sec{padding:13px 15px!important;border-radius:11px}
+  .card h2{font-size:15.5px}
+  .card h3{font-size:13.5px}
+  .passage,.script,.model{font-size:13.5px;line-height:1.78;overflow-wrap:anywhere;word-break:break-word;white-space:pre-wrap}
+  .stem,.q .stem{font-size:13.2px;overflow-wrap:anywhere}
+  .opts{font-size:12.5px}
+  .ans{font-size:12.8px;padding:9px 11px}
+  .acts{gap:5px}
+  .chart,table{border-collapse:collapse;width:100%;display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .chart th,.chart td,table th,table td{white-space:nowrap;padding:6px 8px;font-size:12px}
+  .wordgrid,.pairgrid,.bankgrid,.chiprow{grid-template-columns:1fr!important}
+  .sectabs{gap:5px}
+  .sub{gap:6px;padding:9px 0}
+  .sub .pill{font-size:11px}
+  .toast{bottom:14px;font-size:12px}
+  /* 防止表格/长内容撑开网格，避免手机端显示不全 */
+  .grid>*,main,aside,.panel,.card,.sec,.hero{min-width:0!important;max-width:100%!important}
+  table,.chart{max-width:100%!important}
+  .passage,.script,.model,.stem,.q .stem{overflow-wrap:anywhere!important;word-break:break-word!important}
+}
+
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+ <div class="hd">
+  <div class="brand">写作题型策略<small>IELTS WRITING STRATEGY · S16 · 12 讲</small></div>
+  <div class="spacer"></div>
+  <div class="progline">已掌握 <span id="progTxt">0 / 16 讲</span><span class="bar"><i id="progBar"></i></span></div>
+  <a class="navlink" target="_top" href="index.html#writing">返回总览 ↑</a>
+  <button class="iconbtn" id="zhBtn">隐藏中文</button>
+  <button class="iconbtn" id="pitBtn">只看易错</button>
+  <button class="iconbtn" id="randBtn">随机抽测</button>
+  <button class="iconbtn" id="resetBtn">重置</button>
+  <button class="iconbtn" id="themeBtn">深色</button>
+ </div>
+ <div class="toolbar">
+  <input class="search" id="q" placeholder="搜索词、规则、题型、例句…（/ 聚焦，Esc 清空）">
+  <select class="sel" id="voiceSel" aria-label="朗读口音">
+   <option value="en-GB">英音 en-GB</option><option value="en-US">美音 en-US</option><option value="en-AU">澳音 en-AU</option>
+  </select>
+  <div id="extraBar" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+ </div>
+</div></header>
+<div class="wrap"><div class="grid">
+ <aside class="panel"><div class="sidetitle">章节目录</div><div id="nav"></div></aside>
+ <main><div id="hero" class="hero panel"></div><div id="content"></div></main>
+</div></div>
+<div class="toast" id="toast"></div>
+<footer><div class="wrap">
+ 
+<div class="note"><strong>九 Tab 站点：</strong>本页是「写作题型策略」标签页；总览 <code>index.html</code> 另有发音、语法、对话、词汇、阅读、听力、口语、每周试题标签。各页进度独立存于浏览器本地。</div>
+<h4>原创声明与边界</h4>
+<ul>
+ <li>本页全部规则、结构模板、例句与练习题由本学习工作区<strong>原创编写</strong>；<strong>不是官方真题、不是官方范文、不是官方评分细则</strong>。范文片段均为自拟，不来自任何真实考题。</li>
+ <li>官方依据：Task 1 ≥150 词约 20 分钟、Task 2 ≥250 词约 40 分钟 <code>[S4 §Academic Writing]</code>；Task 2 权重为 Task 1 两倍、四项评分标准名称 <code>[S4 §Marking]</code>；2026 年中起全面机考、部分市场可选纸笔 <code>[S7]</code>。</li>
+ <li>四段式、PEEL、五类题型归纳、自检清单、20/40 时间分配均为<strong>备考策略推断（通识/推断）</strong>，不是官方建议。<strong>官方 band descriptors 的具体等级描述尚未登记</strong>，本页不作任何 band 级断言。</li>
+ <li><strong>无真题集与官方评分细则 PDF</strong>，本页不能替代 W15–W20 的完整计时模考。进度存浏览器本地，<strong>与工作区题库 due 队列是两套独立机制</strong>。</li>
+</ul>
+<h4>官方页面 · 完整来源</h4>
+<ul>
+ <li><a href="https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-writing" target="_blank" rel="noopener">S4 · Writing test format</a> · <a href="https://ielts.org/scores" target="_blank" rel="noopener">S6 · IELTS scoring in detail</a></li>
+ <li><a href="https://ielts.org/news-and-insights/updates-to-ielts-test-delivery" target="_blank" rel="noopener">S7 · Updates to test delivery</a></li>
+</ul>
+
+</div></footer>
+
+<script>
+const DATA=[{"id":"W01","n":1,"tag":"判据与结构","title":"考试结构与四项评分标准","goal":"说出写作硬约束，理解四项标准名称与 Task 2 双倍权重。","why":"官方：Task 1 ≥150 词 + Task 2 ≥250 词、共 60 分钟、Task 2 贡献更大；两项分别按四项标准评分，官方页面公布标准名称 `[S4 §Academic Writing / §Marking]`。官方 band descriptors 的具体等级描述未登记，本页不作 band 级断言。","rules":[["时间与字数","Task 1 建议 20 分钟 ≥150 词，Task 2 建议 40 分钟 ≥250 词；字数不足会扣分 `[S4 §Academic Writing]`","150 / 250 是官方最低字数要求"],["四项标准","Task 1 按 Task Achievement、Coherence and Cohesion、Lexical Resource、Grammatical Range and Accuracy 评；Task 2 用同样四项但 Task Achievement 换为 Argument 相关 `[S4 §Marking]`","四项名称引自官方，具体等级描述未登记"],["Task 2 权重","Task 2 分数对总分影响大于 Task 1，官方评分中 Task 2 权重加倍 `[S4 §Marking]`","时间应向 Task 2 倾斜（20/40 为策略建议）"],["机考变化","2026 年中起雅思全面机考，部分市场写作可选纸笔 `[S7]`","打字速度纳入备考"]],"ex":[["You should spend about 20 minutes on Task 1 and 40 minutes on Task 2.","官方建议 Task 1 约 20 分钟、Task 2 约 40 分钟 `[S4 §Academic Writing]`。"],["Task 2 contributes twice as much as Task 1 to the Writing score.","Task 2 对写作分贡献是 Task 1 的两倍 `[S4 §Marking]`。"]],"pit":[["把时间平均分配给两篇","按 20/40 倾斜 Task 2（策略推断）","Task 2 权重加倍 `[S4 §Marking]`"],["只追字数不看四项标准","字数达标后按四项标准逐项自查","评分是四维而非仅字数（通识/推断）"]],"quiz":[{"t":"c","q":"Academic Writing 两篇的最低字数与建议时间组合正确的是？","o":["Task1 150词/20分，Task2 250词/40分","Task1 250词/40分，Task2 150词/20分","两篇都 200 词/30 分","Task1 150词/40分，Task2 250词/20分"],"a":0,"e":"官方：Task 1 ≥150 词约 20 分钟、Task 2 ≥250 词约 40 分钟 `[S4 §Academic Writing]`。"},{"t":"c","q":"关于 Task 2 权重，正确的是？","o":["与 Task 1 相同","是 Task 1 的两倍","是 Task 1 的一半","不计入总分"],"a":1,"e":"Task 2 权重为 Task 1 两倍 `[S4 §Marking]`。"}],"extra":"bands"},{"id":"W02","n":2,"tag":"Task 1 图形","title":"Task 1 总结构：四段式与 overview","goal":"用固定骨架把图表信息写全、写准。","why":"Task 1 要求概括图表主要特征并作相关比较 `[S4 §Academic Writing]`；稳定结构能兼顾 Task Achievement 与 Coherence。","rules":[["第 1 段 · 改写题目","用自己的话重写图表说明，不照抄原句，点明图表类型、时间/地点与单位","The chart shows → The bar chart compares"],["第 2 段 · overview","写 1–2 句最重要的整体趋势（最高/最低、总体升降、最大差异），不列细节","overall, the largest increase was in …"],["第 3–4 段 · 细节","按逻辑分组展开关键数据与比较，找最大差异与显著拐点，不必写全每个数","A rose sharply whereas B fell slightly"],["字数控制","150 词以上，通常 160–190 词；不写个人观点或原因","Task 1 是描述，不是议论文（通识/推断）"]],"ex":[["Overall, the proportion rose steadily over the period, ending at a record high.","整体比例稳步上升并以纪录高位收尾；典型 overview 句。"],["The figure for A was more than twice that of B in 2010.","A 的数值在 2010 年是 B 的两倍多；比较句。"]],"pit":[["开头照抄题目原句","改写词汇与语序，保留图表类型与时间","照抄不计入有效改写（通识/推断）"],["把 overview 写成逐点罗列","只写整体趋势与最大差异，细节放下两段","overview 要概括而非枚举（通识/推断）"]],"quiz":[{"t":"c","q":"Task 1 的 overview 段应主要写什么？","o":["每个数据点","整体趋势与最大差异","作者观点","结尾总结"],"a":1,"e":"overview 写整体趋势与最显著特征（通识/推断）。"},{"t":"b","q":"Task 1 最低字数要求是多少？（填数字）","a":["150"],"e":"官方最低 150 词 `[S4 §Academic Writing]`。"}],"extra":"structure"},{"id":"W03","n":3,"tag":"Task 1 图形","title":"柱状图与折线图：趋势与比较","goal":"抓住趋势词与比较对象，避免逐条报数。","why":"柱状图与折线图是 Task 1 常见动态图 `[S4 §Academic Writing]`；写作重点是趋势与组间比较，不是数据朗读。","rules":[["动态图","跨时间变化用趋势动词 + 副词：rise/rose, increase, fall, fluctuate + sharply/slightly/gradually","sales rose sharply between 2010 and 2012"],["静态柱状","同一时点多组比较用倍数/排序/对比：twice as high as, the highest, compared with","A was the highest, followed by B"],["关键点","抓起点、终点、峰值、谷底、交叉点；其余数据可省略","peaked at 60% in 2015"],["时态","过去年份用过去时；含将来预测用 will / is projected to","数据年份决定时态（通识/推断）"]],"ex":[["Exports climbed from 20% to 45%, peaking in 2018.","出口从 20% 升至 45%，2018 年见顶；趋势 + 峰值句。"],["Coal use fell steadily, while solar power saw a dramatic rise.","煤电稳步下降、太阳能剧增；对比结构。"]],"pit":[["把每个柱子的数字都写一遍","分组比较，选最大差异与拐点","逐条报数不是概括（通识/推断）"],["趋势词用错方向","先用箭头标升降再落笔","方向错会直接破坏 Task Achievement（通识/推断）"]],"quiz":[{"t":"c","q":"描述 2010→2020 从 20% 升到 45%，哪个动词最贴切？","o":["fell","climbed","fluctuated","levelled off"],"a":1,"e":"从低到高用 climbed/rose（通识/推断）。"},{"t":"c","q":"while 在对比句中主要表示？","o":["原因","对比/转折","举例","递进"],"a":1,"e":"while 引出对比（通识/推断）。"}]},{"id":"W04","n":4,"tag":"Task 1 图形","title":"饼图与表格：占比与最大差异","goal":"把百分比与表格数据转成有意义的比较。","why":"饼图强调构成占比，表格信息密集；二者都要求挑主要特征比较 `[S4 §Academic Writing]`。","rules":[["饼图","用占比分摊与倍数：accounted for / made up x%, the largest share, twice as much as","A accounted for 42%, the largest share"],["表格","先横向找最大/最小，再纵向找变化；合并同类，不全抄","the highest figure was recorded in …"],["占比表达","注意 % 与 proportion/percentage 搭配，避免重复 percent %","a percentage of 30% ✗ / 30% ✓"],["关键比较","找最大差距与相近项，写 2–3 组比较即可","A 与 B 接近，C 显著更低"]],"ex":[["Healthcare accounted for the largest share of spending at 38%.","医疗占支出最大份额 38%；饼图常用句。"],["The figure for transport was only half that of education.","交通数值仅为教育的一半；倍数比较。"]],"pit":[["饼图写成趋势描述","饼图多为静态构成，写占比与比较","静态图用趋势动词会失准（通识/推断）"],["表格逐格抄写","按行列找极值、倍数与相似项","表格信息密集，必须筛选（通识/推断）"]],"quiz":[{"t":"c","q":"静态饼图最不适合使用哪类词？","o":["accounted for","the largest share","rose sharply","made up x%"],"a":2,"e":"静态构成图不宜用动态趋势词 rose sharply（通识/推断）。"},{"t":"c","q":"“A 是 B 的两倍”正确表达是？","o":["A is two times than B","A is twice as high as B","A is twice higher than B","A is the double of B"],"a":1,"e":"twice as ... as 为标准倍数结构（通识/推断）。"}]},{"id":"W05","n":5,"tag":"Task 1 图形","title":"流程与地图：顺序与空间","goal":"用顺序词与方位词组织非数据图。","why":"流程图与地图是 Task 1 的特殊图形，要求描述阶段顺序或空间变化 `[S4 §Academic Writing]`。","rules":[["流程图","按阶段先后用 first / then / subsequently / finally；注意被动语态","the mixture is heated before it is filtered"],["地图变化","用方位与变化动词：to the north of, was replaced by, expanded, was converted into","the park was replaced by a car park"],["自然/人工","流程图区分自然过程与人工步骤，人工多用被动","the crops are harvested"],["整体句","overview 写阶段总数或整体空间变化，不漏掉最显著改动","overall, the area was transformed from rural to urban"]],"ex":[["The waste is first sorted and then recycled.","废弃物先分类再回收；流程图顺序 + 被动。"],["The railway station was converted into a shopping centre.","火车站被改造成购物中心；地图变化句。"]],"pit":[["流程图用主动随意换主语","人工流程多用被动，保持客观","Task 1 描述流程偏好被动（通识/推断）"],["地图题只写“有变化”","指明在哪里、变成什么、参照物是什么","空间变化要具体（通识/推断）"]],"quiz":[{"t":"c","q":"描述人工流程图，最合适的语态是？","o":["主动语态","被动语态","虚拟语气","疑问语气"],"a":1,"e":"人工流程常用被动语态（通识/推断）。"},{"t":"c","q":"“was replaced by”用于描述？","o":["数量上升","某物被另一物取代","原因","举例"],"a":1,"e":"be replaced by 表示被取代（通识/推断）。"}]},{"id":"W06","n":6,"tag":"Task 2 题型","title":"Task 2 总结构：立场与四段式","goal":"搭好议论文骨架，确保全文回答同一个问题。","why":"Task 2 要求就给定话题提出观点并论证，评分看论证质量与结构 `[S4 §Academic Writing / §Marking]`；四项标准名称官方公布，具体等级描述未登记。","rules":[["审题定型","判断题型（opinion / discussion / adv-dis / two-part / direct）与任务数量，决定立场与段落数","discuss both views + your opinion 要写两观点 + 自己立场"],["四段式","开头表明立场 → 两个主体段各一主论点 + 支撑 → 结尾回扣立场","每段一个中心，主题句先行"],["立场明确","全文立场一致，段间不互相矛盾","避免开头赞成、结尾又反对"],["例证支撑","每个论点配解释 + 具体例证，避免空泛断言","for example / such as 引出实例"]],"ex":[["I believe the benefits outweigh the drawbacks for two main reasons.","我认为利大于弊，理由有二；明确立场句。"],["This essay will discuss both views before giving my own opinion.","本文将讨论两种观点再给出己见；discussion 类开头。"]],"pit":[["主体段堆砌多个论点","一段一中心，两个主体段分别论证","多论点导致论证浅（通识/推断）"],["立场中途改变","开头定调，结尾回扣，全文一致","立场摇摆伤害论证（通识/推断）"]],"quiz":[{"t":"c","q":"discuss both views and give your opinion 必须包含？","o":["只写自己观点","两种观点 + 自己立场","只写反对观点","只举例子"],"a":1,"e":"此类题需讨论双方观点并给出自己立场（通识/推断）。"},{"t":"c","q":"主体段最合理的结构是？","o":["多个论点并列不展开","一个主论点 + 解释 + 例证","只写数据","只写结尾"],"a":1,"e":"一段一中心并配解释例证（通识/推断）。"}],"extra":"types"},{"id":"W07","n":7,"tag":"Task 2 题型","title":"Opinion 与 Discussion 类","goal":"区分“同意与否”和“讨论双方”。","why":"两类题都常见；误解任务是跑题主因（通识/推断），依据 Task 2 官方作答要求 `[S4 §Academic Writing]`。","rules":[["Opinion","To what extent do you agree or disagree? 需明确立场并全程论证，可部分同意","I partly agree because …"],["Discussion","Discuss both views and give your opinion 需先客观呈现双方，再给己见","Some argue X, while others believe Y"],["立场时机","Opinion 在开头给立场；Discussion 可在结尾前给己见","两种题给立场位置不同（通识/推断）"],["不跑题","每段回扣题目关键词，避免换成相近话题","把 technology 写成 internet 需说明关系"]],"ex":[["While some people value tradition, others prioritise innovation.","有人重视传统、有人看重创新；discussion 句式。"],["I largely agree, though with one important reservation.","大体同意但有一处保留；部分同意立场。"]],"pit":[["Opinion 题写成双方讨论且不表态","明确给立场并论证","不表态会被视为未完成任务（通识/推断）"],["Discussion 题只写一方","双方都要覆盖再给己见","漏写一方偏离任务（通识/推断）"]],"quiz":[{"t":"c","q":"To what extent do you agree or disagree 属于哪类？","o":["Discussion","Opinion","Advantages/disadvantages","Two-part"],"a":1,"e":"同意与否属 Opinion 类（通识/推断）。"},{"t":"c","q":"Discussion 类若只写自己观点会有何问题？","o":["更简洁","未讨论双方，可能未完成题干任务","符合官方要求","字数更少"],"a":1,"e":"需讨论双方观点再给己见（通识/推断）。"}]},{"id":"W08","n":8,"tag":"Task 2 题型","title":"Advantages / Disadvantages 与 Two-part","goal":"辨清“利弊”与“两问都要答”。","why":"这两类题有明确作答要求；逐项回应是任务完成的关键（通识/推断），依据 `[S4 §Academic Writing]`。","rules":[["利弊类","Advantages outweigh disadvantages? 需比较哪边更重并给理由","The advantages are more significant because …"],["双边利弊","advantages and disadvantages 需两边都写，可各一段","one major benefit is …; a drawback is …"],["Two-part","题干含两个问题，必须分别作答；段落数相应增加","Why? What can be done? 两段分别回应"],["任务回应","结尾逐项回扣，确保没有漏答任一问","漏答一问影响 Task Response（通识/推断）"]],"ex":[["Although there are clear drawbacks, the advantages are considerable.","虽有明显弊端，但优势可观；利弊比较句。"],["A practical solution would be to invest in public transport.","一个可行方案是投资公共交通；two-part 对策句。"]],"pit":[["利弊题只写一边","两边都要覆盖，且比较轻重","单边导致任务不完整（通识/推断）"],["Two-part 只答第一问","列题目两问，逐段回应","漏答是常见跑题（通识/推断）"]],"quiz":[{"t":"c","q":"Why does X happen? What solutions exist? 属于？","o":["Opinion","Two-part","Discussion","Task 1"],"a":1,"e":"两问属于 Two-part（通识/推断）。"},{"t":"c","q":"Do the advantages outweigh the disadvantages 应重点写？","o":["只写好处","只写坏处","两边并比较哪边更重","举一个例子"],"a":2,"e":"需两边比较并判断轻重（通识/推断）。"}]},{"id":"W09","n":9,"tag":"Task 2 语言","title":"开头段与立场句","goal":"用两句完成背景 + 立场，不浪费字数。","why":"开头段承担任务回应第一印象；清晰立场句帮助全文保持一致（通识/推断）。","rules":[["背景句","用 1 句概括议题，避免照抄题目；可用 more and more / increasingly","The use of private cars has grown rapidly"],["立场句","第 2 句直接回答题目：同意程度 / 观点 / 两观点概述","This essay argues that …"],["不写提纲句","I will discuss … 可省，直接给立场更高效（通识/推断）","把字数留给论证"],["长度","2 句左右即可，通常 40–55 词","开头过长挤压主体段"]],"ex":[["While online learning is increasingly common, I believe it cannot fully replace classroom teaching.","在线学习日益普遍，但我认为它无法完全取代课堂教学；背景+立场。"],["This essay will argue that governments should prioritise public health over economic growth.","本文将论证政府应优先公共卫生；立场明确。"]],"pit":[["开头照抄题目整句","改写背景并给出立场","照抄不算有效论证（通识/推断）"],["开头写一大段背景","背景一句带过，快速进入立场","开头过长挤压论证（通识/推断）"]],"quiz":[{"t":"c","q":"开头段最合理的句数是？","o":["1 句","2 句左右","5 句以上","越长越好"],"a":1,"e":"约 2 句完成背景+立场（通识/推断）。"},{"t":"b","q":"开头段除背景外最重要的是什么？（填「立场」或「例子」）","a":["立场"],"e":"立场句是开头核心（通识/推断）。"}]},{"id":"W10","n":10,"tag":"Task 2 语言","title":"主体段：PEEL 展开法","goal":"用观点—解释—例证—回扣把段落写实。","why":"主体段是论证主体；PEEL 是本工作区原创的段落组织法（通识/推断），对应 Coherence 与 Task Response。","rules":[["P 观点","主题句直接给本段中心，一句话说清","One key reason is that …"],["E 解释","说明为什么成立、如何起作用，展开 2–3 句","This matters because …"],["E 例证","用具体例子、数据或场景支撑，避免空泛","For instance, in Japan …"],["L 回扣","末句连接回题目或立场，保持全文聚焦","Therefore, this supports the view that …"]],"ex":[["Public transport reduces congestion. For example, cities with reliable metro systems report shorter commute times.","公共交通缓解拥堵；观点+例证。"],["This is significant because lower emissions directly improve urban air quality.","解释为何重要；E 展开句。"]],"pit":[["只有观点没有解释","每论点补 why/how 的解释层","空泛断言论证弱（通识/推断）"],["例子太笼统","给具体主体、场景或结果","具体例证更可信（通识/推断）"]],"quiz":[{"t":"c","q":"PEEL 中第一个 E 指什么？","o":["Example","Explanation","End","Evidence"],"a":1,"e":"PEEL = Point-Explanation-Example-Link，第一个 E 是解释（通识/推断）。"},{"t":"c","q":"段落末句 Link 的作用是？","o":["开新话题","回扣题目/立场","举例","写背景"],"a":1,"e":"Link 回扣题目或立场保持聚焦（通识/推断）。"}],"extra":"checklist"},{"id":"W11","n":11,"tag":"Task 2 语言","title":"衔接、词汇与语法多样","goal":"让文章连贯且语言有层次。","why":"Coherence and Cohesion、Lexical Resource、Grammatical Range and Accuracy 是官方四标准中的三项 `[S4 §Marking]`；具体等级描述未登记。","rules":[["衔接","用逻辑连接词但不过度：however / therefore / moreover / consequently","连接词服务逻辑，不是堆砌"],["指代","this / these / such 指代前文，避免重复名词","This trend … 指上句现象"],["词汇","同义替换主题词，避免反复用同一词；搭配自然","private cars → motor vehicles"],["句式","长短句结合，适度用从句与被动；正确优先于复杂","先写对，再求变（通识/推断）"]],"ex":[["Consequently, the policy reduced traffic in the city centre.","因此该政策减少了市中心车流；因果衔接。"],["This approach has been adopted in several European cities.","this approach 指代前文方法，避免重复。"]],"pit":[["每段堆 Many thanks / Firstly…Lastly 模板","按真实逻辑关系选用连接词","机械模板伤害连贯（通识/推断）"],["为求复杂写错长句","保证语法正确优先，复杂句适量","错误句扣分重于句式单一（通识/推断）"]],"quiz":[{"t":"c","q":"However 主要用于？","o":["因果","转折/让步","举例","时间"],"a":1,"e":"however 表转折（通识/推断）。"},{"t":"c","q":"关于句式多样性，下列最合理的是？","o":["全部写长难句","全部写短句","长短结合且正确优先","不用标点"],"a":2,"e":"正确前提下长短结合（通识/推断）。"}]},{"id":"W12","n":12,"tag":"训练闭环","title":"时间管理、自检与错因","goal":"把写作流程固化成可复用的清单。","why":"官方未给具体自检清单；以下为本工作区原创训练法（通识/推断），服务于四项标准的自查。","rules":[["时间分配","Task 1 约 20 分钟、Task 2 约 40 分钟；各留 2–3 分钟检查","字数倾斜 Task 2（策略推断）"],["自检四项","任务回应/字数、结构连贯、词汇搭配、语法准确，逐项扫一遍","对照官方四标准名称 `[S4 §Marking]`"],["字数红线","Task 1 ≥150、Task 2 ≥250；考前练到稳定超出少许","低于最低字数扣分 `[S4 §Academic Writing]`"],["错因归因","把失分标为任务/结构/词汇/语法之一，定点改","无归因的练习提升慢（通识/推断）"]],"ex":[["Allow two minutes at the end to check word count and grammar.","结尾留两分钟查字数与语法（通识/推断）。"],["Below the minimum word count may cost marks.","低于最低字数可能扣分 `[S4 §Academic Writing]`。"]],"pit":[["写完不检查直接交","按四项清单快速扫一遍","低价错误可自检规避（通识/推断）"],["只统计字数不复盘错因","按四类归因，针对性练","归因让提升可追踪（通识/推断）"]],"quiz":[{"t":"c","q":"写完后最优先检查的是？","o":["字体","字数与任务回应","页码","日期"],"a":1,"e":"字数与任务回应是硬指标 `[S4 §Academic Writing]`。"},{"t":"c","q":"把失分标为“结构”类，对应哪项官方标准？","o":["Task Achievement","Coherence and Cohesion","Vocabulary","Pronunciation"],"a":1,"e":"结构对应 Coherence and Cohesion `[S4 §Marking]`。"}],"extra":"checklist"}];
+
+const BANDS=[["Task 1","Task Achievement","是否完成图表概括与关键比较","官方标准名称 `[S4 §Marking]`"],["Task 1","Coherence and Cohesion","结构清晰、衔接自然","官方标准名称 `[S4 §Marking]`"],["Task 1","Lexical Resource","词汇丰富与搭配准确","官方标准名称 `[S4 §Marking]`"],["Task 1","Grammatical Range and Accuracy","句式多样与语法准确","官方标准名称 `[S4 §Marking]`"],["Task 2","Task Response","是否充分回应题目与立场","官方标准名称 `[S4 §Marking]`"],["Task 2","Coherence and Cohesion","论证结构、段落连贯","官方标准名称 `[S4 §Marking]`"],["Task 2","Lexical Resource","词汇广度与精准","官方标准名称 `[S4 §Marking]`"],["Task 2","Grammatical Range and Accuracy","语法范围与准确","官方标准名称 `[S4 §Marking]`"]],STRUCT=[["第1段 改写题目","换词改写 + 图表类型/时间/单位","1–2 句","不照抄原题"],["第2段 overview","整体趋势 + 最大差异","1–2 句","不列细节数据"],["第3段 细节A","第一组数据/比较","3–4 句","抓极值"],["第4段 细节B","第二组数据/比较","3–4 句","抓拐点与对比"]],TYPES=[["Opinion","agree or disagree / to what extent","明确立场并全程论证","开头给立场"],["Discussion","discuss both views + your opinion","双方观点 + 己见","客观后表态"],["Advantages/Disadvantages","advantages outweigh disadvantages","两边并比较轻重","结尾判断"],["Two-part","两个并列问题","逐问回应，段落增加","列问题逐答"],["Direct questions","直接提问","按问逐答","看清任务数"]],CHECKLIST=[["任务","回答了题目所有问题？立场一致？","Task Response / Task Achievement"],["字数","Task1 ≥150、Task2 ≥250？","官方最低要求 `[S4]`"],["结构","有 overview / 四段式？段落一中心？","Coherence and Cohesion"],["衔接","连接词与指代是否服务逻辑？","Coherence and Cohesion"],["词汇","主题词有替换、搭配自然？","Lexical Resource"],["语法","时态、单复数、从句是否正确？","Grammatical Range and Accuracy"],["归因","失分标为任务/结构/词汇/语法哪一类？","原创训练法（推断）"]];
+window.EXTRA_VIEWS={
+ bands:function(){
+  let h='<div class="sec"><h2>官方四项评分标准 · 名称对照</h2><div class="sub">标准名称引自 `[S4 §Marking]`；<strong>官方 band descriptors 的具体等级描述未登记</strong>，本页不作 band 级断言。</div>'+
+   '<table><thead><tr><th>任务</th><th>标准名称</th><th>关注点（推断）</th><th>依据</th></tr></thead><tbody>';
+  BANDS.forEach(r=>{h+='<tr>'+r.map(x=>'<td>'+esc(x)+'</td>').join("")+'</tr>';});
+  h+='</tbody></table></div>';$("#content").innerHTML=h;
+ },
+ structure:function(){
+  let h='<div class="sec"><h2>Task 1 四段式骨架</h2><div class="sub">本工作区原创结构模板（通识/推断），服务于 Task Achievement 与 Coherence。</div>'+
+   '<table><thead><tr><th>段落</th><th>内容</th><th>篇幅</th><th>要点</th></tr></thead><tbody>';
+  STRUCT.forEach(r=>{h+='<tr>'+r.map(x=>'<td>'+esc(x)+'</td>').join("")+'</tr>';});
+  h+='</tbody></table></div>';$("#content").innerHTML=h;
+ },
+ types:function(){
+  let h='<div class="sec"><h2>Task 2 五类题型 · 任务辨识</h2><div class="sub">题型分类为本页原创归纳（通识/推断）；作答要求依据 `[S4 §Academic Writing]`。</div>'+
+   '<table><thead><tr><th>题型</th><th>典型措辞</th><th>作答要点</th><th>立场时机</th></tr></thead><tbody>';
+  TYPES.forEach(r=>{h+='<tr>'+r.map(x=>'<td>'+esc(x)+'</td>').join("")+'</tr>';});
+  h+='</tbody></table></div>';$("#content").innerHTML=h;
+ },
+ checklist:function(){
+  let h='<div class="sec"><h2>写作自检清单 · 7 项</h2><div class="sub">原创训练清单（通识/推断），对照官方四项标准名称 `[S4 §Marking]`。</div>'+
+   '<table><thead><tr><th>维度</th><th>检查动作</th><th>对应标准</th></tr></thead><tbody>';
+  CHECKLIST.forEach(r=>{h+='<tr>'+r.map(x=>'<td>'+esc(x)+'</td>').join("")+'</tr>';});
+  h+='</tbody></table></div>';$("#content").innerHTML=h;
+ }
+};
+window.EXTRA_RENDER=function(type){
+ const T={bands:["官方四项评分标准",BANDS,["任务","标准名称","关注点","依据"]],
+          structure:["Task 1 四段式骨架",STRUCT,["段落","内容","篇幅","要点"]],
+          types:["Task 2 五类题型",TYPES,["题型","典型措辞","作答要点","立场时机"]],
+          checklist:["写作自检清单",CHECKLIST,["维度","检查动作","对应标准"]]};
+ const x=T[type];if(!x)return "";
+ let h='<h3 class="blk">'+x[0]+' · '+x[1].length+' 条</h3><table><thead><tr>'+x[2].map(t=>'<th>'+t+'</th>').join("")+'</tr></thead><tbody>';
+ x[1].forEach(r=>{h+='<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join("")+'</tr>';});
+ return h+'</tbody></table>';
+};
+window.EXTRA_SEARCH=function(q){
+ const out=[];
+ BANDS.forEach(r=>{if(r.join(" ").toLowerCase().indexOf(q)>=0)out.push({label:r[1],sub:"评分标准 · "+r[0],mode:"bands"});});
+ TYPES.forEach(r=>{if(r.join(" ").toLowerCase().indexOf(q)>=0)out.push({label:r[0]+" · "+r[1],sub:"题型 · "+r[2],mode:"types"});});
+ CHECKLIST.forEach(r=>{if(r.join(" ").toLowerCase().indexOf(q)>=0)out.push({label:r[0]+" · "+r[1],sub:"自检 · "+r[2],mode:"checklist"});});
+ return out;
+};
+window.afterRender=function(){
+ const bar=document.querySelector("#extraBar");
+ if(bar&&window.EXTRA_BUTTONS)bar.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.mode===st.mode));
+};
+
+window.HERO_TEXT={"chapter":"按 Task 1 图形与 Task 2 题型逐讲拆解，先立结构，再练论证与语言，最后落到自检清单。","bands":"官方四项评分标准名称对照；具体等级描述未登记，本页不作 band 级断言。","structure":"Task 1 四段式骨架：改写题目 → overview → 两组细节。","types":"Task 2 五类题型辨识与作答要点，避免跑题。","checklist":"七项自检清单，覆盖任务、字数、结构、衔接、词汇、语法、归因。"};
+window.HERO_DEFAULT="配额 B 写作 5.5；本页练 Task 1/Task 2 结构与论证，四项标准只引官方名称，不作 band 级断言。";
+window.HERO_PILLS=["12 讲 + 4 附录","Task 1 六类图形","Task 2 五类题型","四项标准名称","自检清单","原创非范文真题"];
+window.EXTRA_BUTTONS=[{"mode":"bands","label":"四项标准","title":"官方四项评分标准名称对照"},{"mode":"structure","label":"Task1 骨架","title":"四段式结构模板"},{"mode":"types","label":"Task2 题型","title":"五类题型辨识"},{"mode":"checklist","label":"自检清单","title":"七项写作自检"},{"mode":"chapter","label":"返回章节","title":"回到逐讲内容"}];
+const KEY="ielts-writing-v1";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+let st={cur:DATA[0].id,mode:"chapter",q:"",theme:"light",zh:true,pitOnly:false,
+        done:new Set(),ans:{},extra:{}};
+try{
+ const o=JSON.parse(localStorage.getItem(KEY)||"{}");
+ if(o.cur)st.cur=o.cur; if(o.mode)st.mode=o.mode; if(o.theme)st.theme=o.theme;
+ st.q=o.q||""; st.zh=o.zh!==false; st.pitOnly=!!o.pitOnly;
+ st.done=new Set(o.done||[]); st.ans=o.ans||{}; st.extra=o.extra||{};
+}catch(e){}
+function save(){
+ try{localStorage.setItem(KEY,JSON.stringify({cur:st.cur,mode:st.mode,q:st.q,theme:st.theme,zh:st.zh,
+   pitOnly:st.pitOnly,done:[...st.done],ans:st.ans,extra:st.extra}));}catch(e){}
+}
+function toast(m){const t=$("#toast");if(!t)return;t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),1900);}
+function say(t){
+ if(!("speechSynthesis" in window))return;
+ try{const u=new SpeechSynthesisUtterance(t);if(window.IELTS_pickVoice)window.IELTS_pickVoice(u);
+ u.rate=.92;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}
+}
+let tmpAns={},tmpList=[];
+function prog(){
+ const n=st.done.size,t=DATA.length;
+ const x=$("#progTxt");if(x)x.textContent=n+" / "+t+" 讲";
+ const b=$("#progBar");if(b)b.style.width=(t?n/t*100:0)+"%";
+}
+function nav(){
+ let h="",last="";
+ DATA.forEach((c,i)=>{
+  if(c.tag!==last){h+='<div class="group">'+esc(c.tag)+'</div>';last=c.tag;}
+  h+='<button class="nav'+(st.mode==="chapter"&&st.cur===c.id?" on":"")+'" data-goto="'+c.id+'"><span class="n">'+(i+1)+'</span><span>'+esc(c.title)+'</span>'+(st.done.has(c.id)?'<span class="tick">✓</span>':'')+'</button>';
+ });
+ const n=$("#nav");if(n)n.innerHTML=h;
+}
+function hero(){
+ const e=$("#hero");if(!e)return;
+ const m=st.mode,v=window.HERO_TEXT&&window.HERO_TEXT[m];
+ e.innerHTML='<h1>'+esc("写作题型策略")+'</h1><p>'+(v||window.HERO_DEFAULT||"")+'</p>'+
+  '<div style="margin-top:9px">'+(window.HERO_PILLS||[]).map(p=>'<span class="pill">'+esc(p)+'</span>').join("")+'</div>';
+}
+function quizHTML(list,prefix,ephemeral){
+ return list.map((q,i)=>{
+  const key=prefix+"-"+i;
+  const rec=ephemeral?tmpAns[key]:st.ans[key];
+  let h='<div class="quiz" data-key="'+key+'"><div class="qh">'+esc(q.q)+'</div>';
+  if(q.t==="c"){
+   h+=(q.o||[]).map((o,j)=>{
+    let cls="opt";
+    if(rec){if(j===q.a)cls+=" right";else if(j===rec.i)cls+=" wrong";}
+    return '<button class="'+cls+'" data-opt="'+j+'" data-key="'+key+'" data-correct="'+q.a+'"'+
+      (ephemeral?' data-ephemeral="1"':'')+(rec?' disabled':'')+'>'+esc(o)+'</button>';
+   }).join("");
+  }else{
+   h+='<div class="blankrow"><input data-blank="'+key+'" placeholder="填写答案，多空用 / 分隔" value="'+esc(rec?rec.v:"")+'"'+(rec?' disabled':'')+'>'+
+     (rec?'':'<button class="mini wide" data-submit="'+key+'"'+(ephemeral?' data-ephemeral="1"':'')+'>提交</button>')+'</div>';
+  }
+  if(rec){
+   h+='<div class="fb'+(rec.ok?'':' no')+'" style="display:block"><b>'+(rec.ok?"正确":"再看解析")+'</b> · '+esc(q.e)+'</div>';
+  }
+  h+='<div class="minirow"><button class="mini wide" data-retry="'+key+'">↻ 重做本题</button></div></div>';
+  return h;
+ }).join("");
+}
+function renderChapter(){
+ const c=DATA.find(x=>x.id===st.cur)||DATA[0];
+ let h='<div class="sec"><h2>'+c.n+'. '+esc(c.title)+'</h2><div class="sub">'+esc(c.goal)+'</div>';
+ h+='<div class="lead"><strong>为什么考：</strong>'+esc(c.why)+'</div>';
+ if(!st.pitOnly){
+  h+='<h3 class="blk">规则与用法</h3><table><thead><tr><th>要点</th><th>说明</th><th>例证</th></tr></thead><tbody>';
+  c.rules.forEach(r=>{h+='<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td></tr>';});
+  h+='</tbody></table><h3 class="blk">例句（点 ▶ 朗读）</h3>';
+  c.ex.forEach(e=>{h+='<div class="ex"><div class="l"><div class="en">'+esc(e[0])+'</div>'+(st.zh?'<div class="zh">'+esc(e[1])+'</div>':'')+
+    '</div><button class="mini" data-say="'+esc(e[0])+'">▶</button></div>';});
+ }
+ h+='<h3 class="blk">易错对照</h3>';
+ c.pit.forEach(p=>{h+='<div class="pit"><div class="row"><div class="w">✗ '+esc(p[0])+'</div><div class="r">✓ '+esc(p[1])+'</div></div><div class="why">'+esc(p[2])+'</div></div>';});
+ h+='<h3 class="blk">即练</h3>'+quizHTML(c.quiz,c.id,false);
+ if(c.extra&&window.EXTRA_RENDER)h+=window.EXTRA_RENDER(c.extra);
+ const done=st.done.has(c.id);
+ h+='<div class="masterbar"><button class="bigbtn'+(done?' ghost':'')+'" data-master="'+c.id+'">'+(done?"✓ 已掌握（点击取消）":"标记本讲已掌握")+'</button>'+
+   '<span class="mstat">网页勾选仅作自查，不等于工作区题库的掌握度升级</span></div></div>';
+ $("#content").innerHTML=h;
+}
+function renderRandom(){
+ const pool=[];
+ DATA.forEach(c=>c.quiz.forEach((q,i)=>{if(q.t==="c")pool.push({q:q,key:c.id+"-"+i});}));
+ tmpList=[];tmpAns={};
+ const copy=pool.slice();
+ for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]];}
+ tmpList=copy.slice(0,8);
+ let h='<div class="sec"><h2>随机抽测 · 8 题</h2><div class="sub">临时抽测，<strong>不写入</strong>本页进度，也不影响工作区题库的 due 队列。</div>';
+ h+=quizHTML(tmpList.map(x=>x.q),"tmp",true);
+ h+='<div class="masterbar"><button class="bigbtn ghost" id="againBtn">再抽一组</button><span class="mstat">答完即显解析，可点「↻ 重做本题」</span></div></div>';
+ $("#content").innerHTML=h;
+}
+function renderSearch(term){
+ const q=term.toLowerCase();let hits=[];
+ DATA.forEach(c=>{
+  const hay=[c.title,c.goal,c.why].concat(c.rules.flat(),c.ex.flat(),c.pit.flat(),c.quiz.map(x=>x.q)).join(" ").toLowerCase();
+  if(hay.indexOf(q)>=0)hits.push({label:c.n+". "+c.title,sub:"章节 · "+c.tag,goto:c.id});
+ });
+ if(window.EXTRA_SEARCH)hits=hits.concat(window.EXTRA_SEARCH(q));
+ let h='<div class="sec"><h2>搜索「'+esc(term)+'」</h2><div class="sub">命中 '+hits.length+' 条 · 点结果跳转</div>';
+ h+=hits.length?hits.slice(0,120).map(x=>'<div class="hit" '+(x.goto?'data-goto="'+x.goto+'"':'data-mode="'+x.mode+'"')+'>'+esc(x.label)+'<span>'+esc(x.sub)+'</span></div>').join(""):'<div class="empty">没有命中，换个关键词试试</div>';
+ h+='</div>';
+ $("#content").innerHTML=h;
+}
+function render(){
+ document.documentElement.setAttribute("data-theme",st.theme||"light");
+ const tb=$("#themeBtn");if(tb)tb.textContent=st.theme==="dark"?"浅色":"深色";
+ nav();hero();prog();
+ $("#zhBtn")&&($("#zhBtn").textContent=st.zh?"隐藏中文":"显示中文");
+ $("#pitBtn")&&$("#pitBtn").classList.toggle("on",st.pitOnly);
+ const m=st.mode||"chapter";
+ if(window.EXTRA_VIEWS&&window.EXTRA_VIEWS[m])window.EXTRA_VIEWS[m]();
+ else if(m==="random")renderRandom();
+ else if(m==="search")renderSearch($("#q").value.trim());
+ else renderChapter();
+ if(window.afterRender)window.afterRender();
+}
+function setMode(m){st.mode=m;save();render();}
+document.addEventListener("click",function(e){
+ const t=e.target;
+ const g=t.closest("[data-goto]");if(g){st.cur=g.dataset.goto;st.mode="chapter";save();render();return;}
+ const md=t.closest("[data-mode]");if(md){setMode(md.dataset.mode);return;}
+ const s=t.closest("[data-say]");if(s){say(s.dataset.say);return;}
+ const o=t.closest("[data-opt]");
+ if(o){
+  const key=o.dataset.key,i=+o.dataset.opt,ok=i===+o.dataset.correct;
+  if(o.dataset.ephemeral==="1")tmpAns[key]={i:i,ok:ok};else{st.ans[key]={i:i,ok:ok};save();}
+  render();return;
+ }
+ const sb=t.closest("[data-submit]");
+ if(sb){
+  const key=sb.dataset.key,inp=document.querySelector('[data-blank="'+key+'"]');
+  const v=inp?inp.value.trim():"";
+  const src=(key.indexOf("tmp-")===0?tmpList:DATA.find(c=>key.indexOf(c.id+"-")===0).quiz);
+  const idx=key.indexOf("tmp-")===0?+key.split("-")[1]:+key.split("-").slice(1).join("-");
+  const item=key.indexOf("tmp-")===0?tmpList[idx].q:src[+key.split("-").pop()];
+  const want=(item.a||[]).map(x=>String(x).toLowerCase().replace(/[.\s]/g,""));
+  const got=v.toLowerCase().replace(/[.\s]/g,"").split("/").map(x=>x.trim());
+  /* 每个数组元素对应一个空；元素内部用 | 分隔可接受的等价写法 */
+  const ok=got.length===want.length&&want.every((w,j)=>w.split("|").indexOf(got[j])>=0);
+  if(sb.dataset.ephemeral==="1")tmpAns[key]={v:v,ok:ok};else{st.ans[key]={v:v,ok:ok};save();}
+  render();return;
+ }
+ const ms=t.closest("[data-master]");
+ if(ms){const id=ms.dataset.master;if(st.done.has(id))st.done.delete(id);else st.done.add(id);save();render();return;}
+ if(t.closest("#againBtn")){renderRandom();return;}
+});
+const eb=$("#extraBar");
+if(eb&&window.EXTRA_BUTTONS){
+ eb.innerHTML=window.EXTRA_BUTTONS.map(b=>'<button class="iconbtn" data-mode="'+b.mode+'" id="btn-'+b.mode+'" title="'+esc(b.title||"")+'">'+esc(b.label)+'</button>').join("");
+}
+$("#themeBtn")&&($("#themeBtn").onclick=()=>window.IELTS_setTheme(st.theme==="dark"?"light":"dark",false));
+$("#zhBtn")&&($("#zhBtn").onclick=()=>{st.zh=!st.zh;save();render();});
+$("#pitBtn")&&($("#pitBtn").onclick=()=>{st.pitOnly=!st.pitOnly;save();render();toast(st.pitOnly?"只看易错与练习":"显示全部内容");});
+$("#randBtn")&&($("#randBtn").onclick=()=>{const q=$("#q");if(q)q.value="";setMode("random");});
+$("#resetBtn")&&($("#resetBtn").onclick=()=>{if(!confirm("清空本页已掌握标记与答题记录？不影响工作区题库复习队列。"))return;st.done=new Set();st.ans={};st.extra={};save();render();toast("进度已重置");});
+$("#voiceSel")&&($("#voiceSel").onchange=e=>window.IELTS_setVoice(e.target.value));
+let _qt=null;
+$("#q")&&($("#q").oninput=()=>{clearTimeout(_qt);_qt=setTimeout(()=>{const v=$("#q").value.trim();st.q=v;if(v){st.mode="search";save();render();}else{st.mode="chapter";save();render();}},140);});
+if(window.EXTRA_INIT)window.EXTRA_INIT();
+render();
+
+/* ===== 交互协同层：主题 / 朗读口音 / 搜索 / 重做（2026-11-13 优化） ===== */
+(function(){
+ var p=new URLSearchParams(location.search);
+ var sc=p.get("sharecode");
+ var q=sc?"?sharecode="+encodeURIComponent(sc):"";
+ document.querySelectorAll("a.navlink").forEach(function(a){
+  var h=a.getAttribute("href"),i=h.indexOf("#");
+  a.href=i<0?h+q:h.slice(0,i)+q+h.slice(i);
+ });
+ var embed=p.get("embed")==="1";
+ if(embed)document.body.classList.add("embed");
+
+ /* 清理早期版本随机抽测误写入的临时答题记录 */
+ if(st.ans){
+  var dirty=false;
+  Object.keys(st.ans).forEach(function(k){if(k.indexOf("tmp-")===0){delete st.ans[k];dirty=true;}});
+  if(dirty){try{save();}catch(e){}}
+ }
+
+ /* 朗读口音：三个标签统一，由总览页广播 */
+ var V=p.get("voice");
+ if(!V||!/^en-(GB|US|AU)$/.test(V)){try{V=localStorage.getItem("ielts-hub-voice")||"en-GB";}catch(e){V="en-GB";}}
+ if(!/^en-(GB|US|AU)$/.test(V))V="en-GB";
+ window.IELTS_VOICE=V;window.IELTS_VOICES=[];
+ if(st.voice!==undefined)st.voice=V;
+ var vsel0=document.querySelector("#voiceSel");if(vsel0)vsel0.value=V;
+ function loadV(){try{window.IELTS_VOICES=(window.speechSynthesis&&speechSynthesis.getVoices())||[];}catch(e){window.IELTS_VOICES=[];}}
+ loadV();
+ if(window.speechSynthesis&&"addEventListener" in speechSynthesis)speechSynthesis.addEventListener("voiceschanged",loadV);
+ window.IELTS_pickVoice=function(u){
+  var v=window.IELTS_VOICE||"en-GB";u.lang=v;
+  var all=window.IELTS_VOICES||[],low=v.toLowerCase(),hit=null,i;
+  for(i=0;i<all.length;i++){if(all[i].lang&&all[i].lang.replace("_","-").toLowerCase().indexOf(low)===0){hit=all[i];break;}}
+  if(!hit)for(i=0;i<all.length;i++){if(all[i].lang&&all[i].lang.toLowerCase().indexOf("en")===0){hit=all[i];break;}}
+  if(hit)u.voice=hit;
+ };
+ function setVoice(v,silent){
+  if(!/^en-(GB|US|AU)$/.test(v))return;
+  window.IELTS_VOICE=v;
+  try{localStorage.setItem("ielts-hub-voice",v);}catch(e){}
+  if(st.voice!==undefined)st.voice=v;
+  var sel=document.querySelector("#voiceSel");if(sel)sel.value=v;
+  if(!silent){
+   if(embed&&window.parent!==window)try{window.parent.postMessage({type:"ielts-voice-request",voice:v},"*");}catch(e){}
+   try{toast("朗读口音已设为 "+v);}catch(e){}
+  }
+ }
+
+ /* 主题：子页改动同步总览，总览广播同步子页；按钮文案始终一致 */
+ function setTheme(v,fromHub){
+  if(v!=="dark"&&v!=="light")return;
+  st.theme=v;
+  document.documentElement.setAttribute("data-theme",v);
+  var b=document.querySelector("#themeBtn");if(b)b.textContent=v==="dark"?"浅色":"深色";
+  try{save();}catch(e){}
+  if(!fromHub&&embed&&window.parent!==window){
+   try{window.parent.postMessage({type:"ielts-theme-request",theme:v},"*");}catch(e){}
+  }
+ }
+ window.IELTS_setTheme=setTheme;
+
+ window.IELTS_setTheme=setTheme;
+ window.IELTS_setVoice=setVoice;
+ /* 「重做本题」：清除该题记录并重新渲染当前视图 */
+ document.addEventListener("click",function(e){
+  var b=e.target.closest&&e.target.closest("[data-retry]");
+  if(!b)return;
+  e.stopImmediatePropagation();e.preventDefault();
+  var box=b.closest(".quiz"),key=box&&box.dataset.key;
+  if(key&&st.ans){delete st.ans[key];try{save();}catch(err){}}
+  try{render();}catch(err){location.reload();}
+ });
+
+ window.addEventListener("message",function(e){
+  var d=e.data;
+  if(!d||typeof d!=="object")return;
+  if(d.type==="ielts-theme")setTheme(d.theme,true);
+  else if(d.type==="ielts-voice")setVoice(d.voice,true);
+  else if(d.type==="ielts-stop-speech"){try{speechSynthesis.cancel();}catch(err){}}
+  else if(d.type==="ielts-focus-search"){var i=document.querySelector("#q");if(i){i.focus();i.select();}}
+ });
+ document.addEventListener("keydown",function(e){
+  var t=(e.target&&e.target.tagName||"").toLowerCase();
+  if(e.key==="Escape"){
+   if(t==="input"){
+    e.target.value="";
+    if(st.q!==undefined)st.q="";
+    e.target.dispatchEvent(new Event("input",{bubbles:true}));
+    e.target.blur();
+   }else{try{speechSynthesis.cancel();}catch(err){}}
+   return;
+  }
+  if(["input","textarea","select"].indexOf(t)>=0)return;
+  if(e.key==="/"){e.preventDefault();var i=document.querySelector("#q");if(i)i.focus();return;}
+  if(e.key.toLowerCase()==="t"&&embed&&window.parent!==window){
+   try{window.parent.postMessage({type:"ielts-theme-request",theme:st.theme==="dark"?"light":"dark"},"*");}catch(err){}
+  }
+ });
+ setTheme(st.theme||"light",true);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>阅读题型策略 · 雅思备考工作台</title>
+<style>
+:root{
+  --bg:#f5f7fc; --panel:#ffffff; --ink:#18202f; --muted:#6c778d; --line:#e2e7f1;
+  --accent:#2f6feb; --accent-soft:#e9f0ff; --chip:#f0f3f9; --ok:#128a5c; --warn:#b96a06;
+  --bad:#c0392b; --bad-soft:#fdecec; --ok-soft:#e7f6ee;
+  --shadow:0 1px 2px rgba(20,35,70,.05),0 8px 24px rgba(20,35,70,.06);
+}
+html[data-theme="dark"]{
+  --bg:#0f141d; --panel:#171e2a; --ink:#e7edf8; --muted:#98a5bb; --line:#2a3446;
+  --accent:#7aa5ff; --accent-soft:#1e2b45; --chip:#202a3b; --ok:#4ade80; --warn:#fbbf24;
+  --bad:#ff8a80; --bad-soft:#3a2222; --ok-soft:#16352a;
+  --shadow:0 1px 2px rgba(0,0,0,.2),0 8px 24px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+code{background:var(--chip);padding:1px 5px;border-radius:5px;font-size:12px}
+.ipa{font-family:"Charis SIL","Doulos SIL","Lucida Sans Unicode","Segoe UI",serif;font-size:14px;color:var(--accent);font-weight:600}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:14px;padding:12px 0;flex-wrap:wrap}
+.brand{font-weight:700;font-size:17px;white-space:nowrap}
+.brand small{display:block;font-weight:400;font-size:11px;color:var(--muted);letter-spacing:.6px}
+.hd .spacer{flex:1}
+.iconbtn{border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:7px 11px;cursor:pointer;font-size:12.5px;white-space:nowrap}
+.iconbtn:hover{border-color:var(--accent)}
+.iconbtn.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.navlink{border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);border-radius:9px;padding:7px 11px;font-size:12.5px;white-space:nowrap;font-weight:600;text-decoration:none}
+.navlink:hover{background:var(--accent);color:#fff}
+body.embed .navlink{display:none}
+.progline{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--muted);white-space:nowrap}
+.bar{width:110px;height:6px;background:var(--chip);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .25s}
+.toolbar{display:flex;gap:8px;align-items:center;padding:0 0 11px;flex-wrap:wrap}
+.search{flex:1;min-width:200px;border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:8px 12px;outline:none}
+.search:focus{border-color:var(--accent)}
+select.sel{border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:8px 10px;font-size:12.5px;outline:none}
+.timer{display:none;align-items:center;gap:10px;flex-wrap:wrap;background:var(--accent-soft);border-radius:10px;padding:9px 12px;margin:0 0 11px;font-size:13px}
+.timer.show{display:flex}
+.timer .clock{font-size:23px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:1px}
+.timer .lbl{color:var(--muted);font-size:12.5px}
+.grid{display:grid;grid-template-columns:258px 1fr;gap:22px;padding:20px 0 60px}
+aside{position:sticky;top:112px;align-self:start;max-height:calc(100vh - 134px);overflow:auto}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.sidetitle{font-size:11px;color:var(--muted);letter-spacing:1px;padding:14px 14px 6px;text-transform:uppercase}
+.nav{display:flex;width:100%;border:0;background:transparent;text-align:left;padding:8px 12px;cursor:pointer;gap:9px;align-items:center;border-radius:9px;font-size:13px}
+.nav:hover{background:var(--chip)}
+.nav.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.nav .n{width:26px;height:24px;border-radius:7px;display:grid;place-items:center;background:var(--chip);font-size:11px;font-weight:700;flex:none}
+.nav.on .n{background:var(--panel)}
+.nav .tick{margin-left:auto;font-size:11px;color:var(--ok);font-weight:700}
+.group{font-size:11px;color:var(--muted);padding:12px 14px 4px;letter-spacing:.5px}
+.hero{padding:18px 22px;margin-bottom:16px}
+.hero h1{margin:0 0 6px;font-size:22px}
+.hero p{margin:0;font-size:13px;color:var(--muted)}
+.pill{display:inline-block;font-size:11px;padding:2px 9px;border-radius:20px;background:var(--accent-soft);color:var(--accent);margin:0 6px 6px 0}
+.sec{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:18px 20px;margin-bottom:16px}
+.sec h2{margin:0 0 4px;font-size:21px}
+.sec .sub{font-size:12.5px;color:var(--muted);margin-bottom:14px}
+.lead{background:var(--accent-soft);border-radius:10px;padding:11px 14px;font-size:13.5px;margin-bottom:8px}
+.lead.w{background:var(--chip)}
+h3.blk{font-size:14px;margin:22px 0 9px;padding-left:9px;border-left:3px solid var(--accent)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--chip);font-weight:600;white-space:nowrap}
+td:first-child{white-space:nowrap;font-weight:500}
+.ex{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;display:flex;gap:10px;align-items:flex-start}
+.ex:hover{background:var(--chip)}
+.ex .l{flex:1;min-width:0}
+.ex .en{font-size:14.5px;line-height:1.6}
+.ex .zh{font-size:12.5px;color:var(--muted);margin-top:3px}
+.mini{border:1px solid var(--line);background:var(--panel);border-radius:7px;width:28px;height:26px;cursor:pointer;font-size:12px;line-height:1;display:grid;place-items:center;flex:none}
+.mini:hover{border-color:var(--accent);color:var(--accent)}
+.mini.wide{width:auto;padding:0 10px}
+.pit{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.pit .row{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13.5px}
+.pit .w{color:var(--bad)}
+.pit .r{color:var(--ok)}
+.pit .why{font-size:12.5px;color:var(--muted);margin-top:6px}
+.quiz{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:9px}
+.quiz .qh{font-size:13.5px;font-weight:600;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:7px 11px;margin:5px 0;cursor:pointer;font-size:13px}
+.opt:hover{border-color:var(--accent)}
+.opt.right{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.opt:disabled{cursor:default}
+.fb{font-size:12.5px;margin-top:8px;padding:9px 11px;border-radius:8px;background:var(--chip);display:none}
+.fb b{color:var(--ok)}
+.fb.no b{color:var(--bad)}
+.blankrow{display:flex;gap:8px}
+.blankrow input{flex:1;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:7px 11px;outline:none;font-size:13px}
+.blankrow input:focus{border-color:var(--accent)}
+.masterbar{display:flex;gap:10px;align-items:center;margin-top:22px;padding-top:16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.bigbtn{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:9px;padding:9px 16px;cursor:pointer;font-size:13px;font-weight:600}
+.bigbtn.ghost{background:transparent;color:var(--accent)}
+.mstat{font-size:12.5px;color:var(--muted)}
+.hit{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:13px;cursor:pointer}
+.hit:hover{border-color:var(--accent)}
+.hit span{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.pairgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:9px}
+.pair{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;background:var(--panel)}
+.pair .pw{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-bottom:4px}
+.pair .pw b{font-size:14px}
+.pair .pd{font-size:11.5px;color:var(--muted)}
+.empty{padding:40px;text-align:center;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:14px}
+footer{border-top:1px solid var(--line);background:var(--panel);padding:26px 0 46px;font-size:13px;color:var(--muted)}
+footer h4{color:var(--ink);font-size:14px;margin:0 0 8px}
+footer ul{margin:0 0 16px;padding-left:20px}
+footer li{margin-bottom:5px}
+.note{background:var(--accent-soft);border-radius:10px;padding:11px 14px;color:var(--ink);margin-bottom:14px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--panel);padding:9px 16px;border-radius:9px;font-size:13px;z-index:99;opacity:0;pointer-events:none;transition:opacity .25s}
+.toast.show{opacity:1}
+body.no-zh .zh{display:none}
+body.only-pit .blk-rules,body.only-pit .blk-ex,body.only-pit table,body.only-pit .lead,body.only-pit .ex,body.only-pit .pairgrid{display:none}
+@media(max-width:860px){
+  .grid{grid-template-columns:1fr;gap:14px}
+  aside{position:static;max-height:none;display:flex;gap:10px;overflow:auto}
+  aside .panel{flex:none;width:240px}
+  .hd{gap:8px}.progline{order:5;width:100%}.toolbar{padding-top:8px}
+  .pit .row{grid-template-columns:1fr}
+  .sec{padding:14px}
+}
+
+.wordgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:9px}
+.wordcard{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--panel);cursor:pointer}
+.wordcard:hover{border-color:var(--accent)}
+.wordcard.done{border-color:var(--ok);background:var(--ok-soft)}
+.wordcard .w{font-size:15px;font-weight:600}
+.wordcard .p{font-size:11px;color:var(--muted);margin-left:6px}
+.wordcard .z{font-size:12.5px;color:var(--muted);margin-top:4px}
+.wordcard .more{display:none;font-size:12px;margin-top:7px;border-top:1px solid var(--line);padding-top:7px}
+.wordcard.open .more{display:block}
+.wordcard .more b{color:var(--accent)}
+.chiprow{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chipbtn{border:1px solid var(--line);background:var(--panel);border-radius:20px;padding:5px 11px;cursor:pointer;font-size:12px}
+.chipbtn:hover{border-color:var(--accent)}
+.chipbtn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.statrow{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px;font-size:12.5px;color:var(--muted)}
+.statrow b{color:var(--ink);font-size:15px}
+.score{font-size:28px;font-weight:700}
+.score.ok{color:var(--ok)}.score.no{color:var(--bad)}
+.examq{border:1px solid var(--line);border-radius:10px;padding:11px 13px;margin-bottom:9px}
+.examq .t{font-size:13.5px;font-weight:600;margin-bottom:7px}
+.examq .o{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:6px 10px;margin:4px 0;font-size:13px;cursor:pointer}
+.examq .o.sel{background:var(--accent-soft);border-color:var(--accent)}
+.examq .o.right{background:var(--ok-soft);border-color:var(--ok)}
+.examq .o.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.caseline{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:13px}
+.caseline .src{background:var(--chip);border-radius:7px;padding:7px 10px;margin-bottom:6px}
+.caseline .ans{font-size:12px;color:var(--muted);margin-top:6px}
+.clockbox{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--accent-soft);border-radius:12px;padding:14px 18px;margin-bottom:14px}
+.clockbox .clock{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:1px}
+.clockbox .seg{font-size:13px;color:var(--muted)}
+.segbar{display:flex;gap:6px;margin:10px 0}
+.segbar i{flex:1;height:8px;border-radius:6px;background:var(--chip)}
+.segbar i.on{background:var(--accent)}
+.segbar i.past{background:var(--ok)}
+.minirow{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.tagbad{color:var(--bad)}.tagok{color:var(--ok)}
+
+/* === 手机端布局优化（移动端优先补丁，置于所有规则之后） === */
+@media(max-width:760px){
+  html,body{overflow-x:hidden}
+  header{position:sticky;top:0}
+  .hd{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:6px;padding:7px 0}
+  .hd::-webkit-scrollbar{display:none}
+  .brand{flex:none;font-size:14px;max-width:42vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .brand small{display:none}
+  .hd .progline,.progline{display:none}
+  .iconbtn,.navlink,.sectab,.mini{flex:none;padding:6px 8px;font-size:11.5px}
+  .navlink{font-size:11.5px}
+  .spacer{display:none}
+  .toolbar{flex-wrap:wrap;gap:6px;padding-top:8px}
+  .search{flex:1 1 100%;min-width:0;width:100%;order:-1}
+  .timer{flex:1 1 100%;order:0;justify-content:flex-start;gap:7px;padding:7px 10px}
+  .timer .clock{font-size:18px}
+  select.sel,.tabbar select{flex:none;max-width:46vw}
+  .grid{grid-template-columns:1fr!important;gap:12px;padding:12px 0 48px}
+  aside{position:static!important;max-height:96px!important;overflow-x:auto!important;overflow-y:hidden!important;display:flex!important;gap:7px!important;align-items:flex-start;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  aside::-webkit-scrollbar{display:none}
+  aside .panel{flex:none!important;width:auto!important;min-width:132px;max-width:70vw;padding:6px 8px}
+  aside .sidetitle{padding:3px 6px 5px}
+  aside .nav{padding:5px 7px;font-size:11.5px;white-space:nowrap}
+  aside .nav .n{width:20px;height:19px;font-size:10px}
+  .card,.hero,.sec{padding:13px 15px!important;border-radius:11px}
+  .card h2{font-size:15.5px}
+  .card h3{font-size:13.5px}
+  .passage,.script,.model{font-size:13.5px;line-height:1.78;overflow-wrap:anywhere;word-break:break-word;white-space:pre-wrap}
+  .stem,.q .stem{font-size:13.2px;overflow-wrap:anywhere}
+  .opts{font-size:12.5px}
+  .ans{font-size:12.8px;padding:9px 11px}
+  .acts{gap:5px}
+  .chart,table{border-collapse:collapse;width:100%;display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .chart th,.chart td,table th,table td{white-space:nowrap;padding:6px 8px;font-size:12px}
+  .wordgrid,.pairgrid,.bankgrid,.chiprow{grid-template-columns:1fr!important}
+  .sectabs{gap:5px}
+  .sub{gap:6px;padding:9px 0}
+  .sub .pill{font-size:11px}
+  .toast{bottom:14px;font-size:12px}
+  /* 防止表格/长内容撑开网格，避免手机端显示不全 */
+  .grid>*,main,aside,.panel,.card,.sec,.hero{min-width:0!important;max-width:100%!important}
+  table,.chart{max-width:100%!important}
+  .passage,.script,.model,.stem,.q .stem{overflow-wrap:anywhere!important;word-break:break-word!important}
+}
+
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+ <div class="hd">
+  <div class="brand">阅读题型策略<small>IELTS READING STRATEGY · S13 · 16 讲</small></div>
+  <div class="spacer"></div>
+  <div class="progline">已掌握 <span id="progTxt">0 / 16 讲</span><span class="bar"><i id="progBar"></i></span></div>
+  <a class="navlink" target="_top" href="index.html#reading">返回总览 ↑</a>
+  <button class="iconbtn" id="zhBtn">隐藏中文</button>
+  <button class="iconbtn" id="pitBtn">只看易错</button>
+  <button class="iconbtn" id="randBtn">随机抽测</button>
+  <button class="iconbtn" id="resetBtn">重置</button>
+  <button class="iconbtn" id="themeBtn">深色</button>
+ </div>
+ <div class="toolbar">
+  <input class="search" id="q" placeholder="搜索词、规则、题型、例句…（/ 聚焦，Esc 清空）">
+  <select class="sel" id="voiceSel" aria-label="朗读口音">
+   <option value="en-GB">英音 en-GB</option><option value="en-US">美音 en-US</option><option value="en-AU">澳音 en-AU</option>
+  </select>
+  <div id="extraBar" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+ </div>
+</div></header>
+<div class="wrap"><div class="grid">
+ <aside class="panel"><div class="sidetitle">章节目录</div><div id="nav"></div></aside>
+ <main><div id="hero" class="hero panel"></div><div id="content"></div></main>
+</div></div>
+<div class="toast" id="toast"></div>
+<footer><div class="wrap">
+ 
+<div class="note"><strong>五 Tab 站点：</strong>本页是「阅读题型策略」标签页；总览 <code>index.html</code> 另有发音、语法、对话、词汇四个标签。各页进度独立存于浏览器本地。</div>
+<h4>原创声明与边界</h4>
+<ul>
+ <li>本页全部规则、例句、判据与练习题由本学习工作区<strong>原创编写</strong>；<strong>不是官方真题、不是官方题型解析、不是官方评分细则</strong>。所有原文片段均为自拟例句，不来自任何真实考题。</li>
+ <li>官方依据：阅读 3 sections / 40 题 / 60 分钟 / 11 类题型 / 2150–2750 词 <code>[S3 §Summary]</code>；<strong>False 与原文矛盾、Not Given 为原文既不支持也不反驳，且不得使用已有话题知识</strong> <code>[S3 §Question type 2 – Identifying information (True/False/Not given)]</code>；填空类有词数限制 <code>[S2 §Question type 4]</code>；band 6 ≈ 23/40、band 7 ≈ 30/40 为官方公布的整档平均值，各版本分数线略有浮动 <code>[S6 §Section band scores]</code>。</li>
+ <li>「20 / 20 / 20 配速」「三步定位」「干扰项四类」「难题跳过」等均为<strong>备考策略推断（通识/推断）</strong>，不是官方建议；半档分数线未公布，30/40 只是训练目标而非精确换算。官方 band descriptors 具体等级描述未登记，本页不作 band 级断言。</li>
+ <li>计时器按 <code>[S3 §Summary]</code> 的 60 分钟设计，用于自练；<strong>无真题集</strong>，本页不能替代 W15–W20 的完整计时模考。</li>
+ <li>进度存浏览器本地，换设备或清缓存会归零，<strong>与工作区题库 due 队列是两套独立机制</strong>；网页「已掌握」勾选不构成掌握度升级证据。</li>
+</ul>
+<h4>官方页面 · 完整来源</h4>
+<ul>
+ <li><a href="https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-reading" target="_blank" rel="noopener">S3 · Reading test format</a> · <a href="https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-listening" target="_blank" rel="noopener">S2 · Listening test format</a></li>
+ <li><a href="https://ielts.org/scores" target="_blank" rel="noopener">S6 · IELTS scoring in detail</a> · <a href="https://ielts.org/news-and-insights/updates-to-ielts-test-delivery" target="_blank" rel="noopener">S7 · Updates to test delivery</a></li>
+</ul>
+
+</div></footer>
+
+<script>
+const DATA=[
+{id:"R01",n:1,tag:"判据与定位",title:"考试结构与 60 分钟配速",goal:"能说出阅读的硬约束，并按三段配速把 40 题做完。",why:"官方：3 sections、总计 2150–2750 词、40 题、60 分钟、每题 1 分 `[S3 §Summary]`。配额 B 把阅读定为 7.0，训练线 30/40 来自官方 band 7 整档平均值 `[S6 §Section band scores]`。",
+ rules:[
+  ["硬约束","60 分钟 / 3 sections / 40 题 / 2150–2750 词；文本来自书刊、杂志、报纸与网络资源，面向非专业读者，至少一篇含详细逻辑论证 `[S3 §What's in the IELTS Academic Reading paper?]`","3 篇 × 约 13 题，平均每题约 1.5 分钟"],
+  ["官方计分","每题 1 分，最终换算为 1–9 的整档或半档 band score `[S3 §Summary]`；band 6 ≈ 23/40、band 7 ≈ 30/40 是官方公布的整档平均值，各版本分数线略有浮动 `[S6 §Section band scores]`","30/40 是训练目标，不是精确换算线"],
+  ["三段 20 / 20 / 20","每 section 分配 20 分钟，段末强制换篇，避免单篇吃光时间","**备考策略推断（通识/推断）**，官方未给时间分配建议"],
+  ["顺序事实","多数题型的题目顺序与原文信息顺序一致；但 summary、diagram label 明确说明答案可能不按顺序 `[S3 §Question type 9 / 10]`","配对类不保证题序，不能机械顺推"]
+ ],
+ ex:[["Each correct answer receives one mark, and the final score is reported in whole or half bands.","每题 1 分，最终成绩以整档或半档 band 呈现 `[S3 §Summary]`。"],
+     ["At least one text contains detailed logical argument.","至少一篇含详细逻辑论证 `[S3 §What's in the IELTS Academic Reading paper?]`；因此要练观点与事实的区分。"]],
+ pit:[["三篇平均用力，最后一篇只剩 10 分钟","按 20/20/20 分段，段末无论做完与否都换篇，留 2 分钟统一复查","官方未规定配速，此为规划推断；目的是避免末篇崩盘（通识/推断）"],
+      ["看到 band 7 ≈ 30/40 就当作精确及格线","当作训练目标；官方只公布整档平均值且各版本分数线浮动 `[S6 §Section band scores]`","半档线未公布，不可外推（通识/推断）"]],
+ quiz:[
+  {t:"c",q:"官方 Reading 的时长、题数与总词量分别是多少？",o:["60 分钟 / 40 题 / 2150–2750 词","60 分钟 / 40 题 / 1500–2000 词","45 分钟 / 30 题 / 2150–2750 词","90 分钟 / 40 题 / 2150–2750 词"],a:0,e:"官方 Summary：60 分钟、3 sections、40 题、总文本 2150–2750 词 `[S3 §Summary]`。"},
+  {t:"c",q:"关于题目顺序，哪项符合官方说明？",o:["所有题型答案一定按原文顺序出现","Multiple choice 与 sentence completion 按原文顺序，summary 与 diagram label 可能不按","配对题一定按原文顺序","只有 short-answer 不按顺序"],a:1,e:"Multiple choice `[S3 §Question type 1]`、sentence completion `[S3 §Question type 8]`、short-answer `[S3 §Question type 11]` 官方写明按原文顺序；summary/note/table/flow chart `[S3 §Question type 9]` 与 diagram label `[S3 §Question type 10]` 官方写明答案可能不按顺序。"},
+  {t:"b",q:"按 20/20/20 配速，三段的合计分钟数是？（填一个数字）",a:["60"],e:"3 × 20 = 60 分钟，与官方 60 分钟对齐 `[S3 §Summary]`；20/20/20 本身是策略推断，非官方建议。"}
+ ],extra:"pacing"},
+
+{id:"R02",n:2,tag:"判据与定位",title:"三步定位法：锚点 → 改写 → 回指",goal:"把「读全文再找答案」改成「先定位、再比对」。",why:"文本总长 2150–2750 词而只有 60 分钟 `[S3 §Summary]`，逐词精读不可行；题干用词与原文不同是常态，需先建立改写预期。",
+ rules:[
+  ["第 1 步 · 锚点","圈出专有名词、数字、日期、大写词、单位、年份；这些通常原样保留，可快速扫读定位","in 1998 / Dr Halpern / 34% / Fig. 2"],
+  ["第 2 步 · 改写","把题干的动词、形容词、名词扩展成 2–3 个同义或换词性的候选，再回原文扫","reduce costs → cut / lower / curb expenditure"],
+  ["第 3 步 · 回指","命中候选句后，回读前一句与后一句，确认主语、范围、时间与否定是否一致","原文说 only in coastal cities，题干说 nationwide → 范围不一致"],
+  ["证据边界","只在原文里找依据，不使用已有话题知识 `[S3 §Question type 2]`","常识合理但原文未提 → Not Given"]
+ ],
+ ex:[["The trial reduced household expenditure by a fifth.","试验把家庭开支削减了五分之一；题干 cut costs 可对应 reduced expenditure（同义 + 换词性）。"],
+     ["Only two of the six sites recorded a decline.","六个站点中仅两个出现下降；题干 most sites 与原文矛盾，属范围偷换。"]],
+ pit:[["题干看到 familiar word 就只扫这个原词","先列出 2–3 个改写候选再扫读","同义替换是常态，只找原词会漏答案（通识/推断；与 S12 词汇页一致）"],
+      ["命中一个词就立刻作答","回读前后句核对主语、范围、时间、否定","干扰项常利用原词复现制造假命中（通识/推断）"]],
+ quiz:[
+  {t:"c",q:"三步定位法的正确顺序是？",o:["回指 → 锚点 → 改写","锚点 → 改写 → 回指","改写 → 回指 → 锚点","锚点 → 回指 → 改写"],a:1,e:"先用不易被改写的锚点定位，再带着改写候选扫读，最后回读上下文核对范围与否定。这是原创策略推断（通识/推断），不是官方方法。"},
+  {t:"c",q:"题干 The scheme cut costs nationwide，原文 The pilot lowered household expenditure in two coastal cities。按回指步骤应判断为？",o:["一致，可判 True","范围不一致，不能据此支持 nationwide","只要 lowered 对应 cut 就一致","原文没提 scheme，所以一定 Not Given"],a:1,e:"lowered ↔ cut、expenditure ↔ costs 成立，但原文限定 two coastal cities，题干扩为 nationwide，范围被放大；回指环节就是抓这个（通识/推断）。"},
+  {t:"b",q:"补全定位锚点类别：专有名词、数字、日期、大写词、____、年份。（填英文单位一词）",a:["units|unit"],e:"单位（如 kg / % / km）与年份通常原样保留，是常用扫读锚点（通识/推断）。"}
+ ]},
+
+{id:"R03",n:3,tag:"判据与定位",title:"TFNG 核心判据：False 与 Not Given",goal:"能用「矛盾 / 无信息」二分法稳定判定，不靠常识。",why:"官方明确：False 表示陈述与原文信息相矛盾，Not Given 表示原文既不支持也不反驳该陈述，且不得使用已有话题知识 `[S3 §Question type 2 – Identifying information (True/False/Not given)]`。",
+ rules:[
+  ["True","原文信息支持该陈述；允许同义改写，但范围、方向、主语须一致 `[S3 §Question type 2]`","原文 most → 题干 the majority of"],
+  ["False","原文信息与陈述相矛盾：方向相反、数量冲突、时间错位、范围被否定 `[S3 §Question type 2]`","原文 declined → 题干 increased"],
+  ["Not Given","原文既不支持也不反驳：缺比较、缺因果、缺主体、缺范围限定 `[S3 §Question type 2]`","原文说 A 有效，题干说 A 比 B 更有效；原文无 B 的信息"],
+  ["禁用常识","官方要求不得使用你已有的话题知识判断 `[S3 §Question type 2]`","你觉得合理 ≠ 原文给过"]
+ ],
+ ex:[["Between 1990 and 2000, enrolments rose steadily.","1990 至 2000 年入学人数稳步上升；题干 fell over the same period → False（方向矛盾）。"],
+     ["The survey covered 400 households in three cities.","调查覆盖三座城市的 400 户；题干 the survey was funded by the council → Not Given（原文未提资助方）。"]],
+ pit:[["原文没提 → 顺手判 False","原文没提且没有矛盾 → Not Given；False 必须有相反信息","这是 TFNG 最高频错因，官方定义见 `[S3 §Question type 2]`"],
+      ["凭背景知识觉得「应该如此」就判 True","只依据原文；官方明确禁止使用已有话题知识 `[S3 §Question type 2]`","常识诱导是常见干扰设计（通识/推断）"]],
+ quiz:[
+  {t:"c",q:"原文：Participation fell slightly after 2015. 题干：Participation continued to rise after 2015. 应判？",o:["True","False","Not Given","无法判断，信息不足"],a:1,e:"方向相反（fell ↔ rise），与原文矛盾 → False `[S3 §Question type 2]`。"},
+  {t:"c",q:"原文：The centre opened in 2004. 题干：The centre was funded by a private donor. 应判？",o:["True","False","Not Given","因为 2004 出现过，所以 True"],a:2,e:"原文只给开放年份，对资助方既不证实也不反驳 → Not Given `[S3 §Question type 2]`。"},
+  {t:"c",q:"官方对 TFNG 的明文要求是哪一项？",o:["可以结合常识提高速度","不得使用已有的话题知识，只依据原文信息","Not Given 表示原文有相反信息","False 表示原文没有提到"],a:1,e:"官方原文：You must be careful not to use any information you already know about the topic of the text `[S3 §Question type 2]`。"}
+ ],extra:"cases"},
+
+{id:"R04",n:4,tag:"判据与定位",title:"TFNG 四类陷阱：范围、方向、主语、常识",goal:"能说出每类陷阱的形态，并在回指时逐项核对。",why:"判定错误的分布往往集中在少数几类形态上；把它们显式列成检查表，比反复刷题更快降低错因（通识/推断）。",
+ rules:[
+  ["范围","all / most / some / only / nationwide / in every case 被放大或缩小","原文 two regions → 题干 across the country"],
+  ["方向","increase / decrease、before / after、more / less、positive / negative 被反转","原文 has slowed → 题干 has accelerated"],
+  ["主语","把 A 的结论安到 B 上，或把作者观点当成事实","原文 residents complained → 题干 researchers criticised"],
+  ["常识","题干陈述符合背景知识，但原文完全没有相应信息","原文只谈成本，题干谈环保效益"]
+ ],
+ ex:[["Few respondents reported difficulties with the online form.","很少受访者反映在线表格有问题；题干 most respondents struggled → 范围被放大，判 False。"],
+     ["The authors attribute the change to rainfall.","作者把变化归因于降雨；题干 the council attributed it to rainfall → 主语被偷换，属 Not Given 或 False，需看原文是否另有 council 的表述。"]],
+ pit:[["只核对关键词是否出现，不核对量词","把 all / most / some / only 单独圈出来比对","量词是范围陷阱的主要载体（通识/推断）"],
+      ["把「原文没说」和「原文反对」混为一谈","先问：有没有相反信息？有 → False；没有 → Not Given","判据来自 `[S3 §Question type 2]`"]],
+ quiz:[
+  {t:"c",q:"原文：Some applicants were asked to attend an interview. 题干：Every applicant had to attend an interview. 应判？",o:["True","False","Not Given","信息太多无法判断"],a:1,e:"some 被放大为 every，且 had to 与 were asked 强度不同，与原文矛盾 → False `[S3 §Question type 2]`。"},
+  {t:"c",q:"「题干符合常识但原文完全没提」应判什么？为什么？",o:["True，因为合理","False，因为没提","Not Given，且官方禁止使用已有话题知识","跳过不答"],a:2,e:"没有信息即既不支持也不反驳 → Not Given；官方明确要求不得用已有话题知识 `[S3 §Question type 2]`。"},
+  {t:"b",q:"四类陷阱依次是：范围、方向、____、常识。（填两字）",a:["主语"],e:"主语偷换指把甲方的行为/观点安到乙方，回指时要核对动作发出者（通识/推断）。"}
+ ]},
+
+{id:"R05",n:5,tag:"判据与定位",title:"YNNG：作者观点与事实信息的分界",goal:"能区分「信息是否属实」与「作者是否持此看法」。",why:"官方另有 Yes/No/Not Given 题型，问的是陈述是否与作者的观点或论断一致；No 表示与作者观点相矛盾，Not Given 表示既不一致也不矛盾，同样禁止使用已有话题知识 `[S3 §Question type 3]`。",
+ rules:[
+  ["题干问法","Do the following statements agree with the views/claims of the writer? `[S3 §Question type 3]`","与 TFNG 的 agree with the information 只差两个词，但判定对象不同"],
+  ["Yes / No","Yes = 与作者观点一致；No = 与作者观点相矛盾 `[S3 §Question type 3]`","原文明确反对某政策 → 题干称其有效 → No"],
+  ["Not Given","原文未表达该观点，或只转述他人观点而未表态 `[S3 §Question type 3]`","原文引用居民抱怨，不等于作者认同"],
+  ["观点信号","argue / contend / suggest / in the writer's view / should / unfortunately 等常提示立场","转述动词 report / claim by others 需区分归属"]
+ ],
+ ex:[["The writer argues that subsidies distort the market.","作者主张补贴扭曲市场；题干 the writer supports the subsidy → No（与作者观点矛盾）。"],
+     ["Residents claimed the scheme was too costly.","居民称方案太贵；不能据此推出作者认为太贵，属观点归属区分（通识/推断）。"]],
+ pit:[["YNNG 当作 TFNG 做，只找事实","先判断题型问 information 还是 views/claims `[S3 §Question type 2 / 3]`","题目说明写在题干上方，考场需先读这一行"],
+      ["把被引用者的观点算作作者观点","找作者自己的表态动词或评价性语言","归属判断属策略推断（通识/推断）"]],
+ quiz:[
+  {t:"c",q:"YNNG 的 No 表示什么？",o:["原文没提到该说法","陈述与作者的观点或论断相矛盾","陈述与客观事实相矛盾","题目作废"],a:1,e:"官方：No means that the statement contradicts the writer's view or claim `[S3 §Question type 3]`。"},
+  {t:"c",q:"题干问 agree with the views of the writer，原文只有 Residents claimed the policy had failed。作者未表态，应判？",o:["Yes","No","Not Given","True"],a:2,e:"只有他人观点、无作者立场 → 既不一致也不矛盾 → Not Given；归属区分属策略推断，判据来自 `[S3 §Question type 3]`。"},
+  {t:"b",q:"填写题型缩写：问 information 用 ____，问 views/claims 用 YNNG。（三个大写字母）",a:["TFNG"],e:"TFNG = True/False/Not Given `[S3 §Question type 2]`；YNNG = Yes/No/Not Given `[S3 §Question type 3]`。"}
+ ]},
+
+{id:"R06",n:6,tag:"题型专项",title:"Multiple choice：四选一、句尾与多选",goal:"能先读清「要选几个」，再用排除法处理干扰项。",why:"官方：可能是四选一、给句子前半配结尾，也可能从较长列表中选多个答案，必须仔细读题确认要选几个；题目顺序与原文信息顺序一致 `[S3 §Question type 1]`。",
+ rules:[
+  ["先数答案个数","官方明确要求读清 how many answers you need to choose `[S3 §Question type 1]`","Pick TWO letters A–E 与 choose one 处理方式不同"],
+  ["题序可利用","题目顺序与原文信息顺序一致 `[S3 §Question type 1]`","第 2 题答案在第 1 题之后，可缩小扫读区间"],
+  ["先定范围再比选项","先用自己的话概括原文对应句，再比对选项，避免被选项措辞带跑","原文说 slight decline，选项说 dramatic collapse → 程度不符"],
+  ["排除顺序","先排除与原文矛盾的，再排除原文没提的，最后在剩余项里比范围与程度","**策略推断（通识/推断）**"]
+ ],
+ ex:[["Which TWO measures were introduced in 1998?","要选两个，只选一个会失分；官方提示 longer list 可能要求多选 `[S3 §Question type 1]`。"],
+     ["The author attributes the delay mainly to ___ .","句尾配对题；先定位 delay 的因果句，再比对结尾。"]],
+ pit:[["默认只选一个，忽略 Pick TWO","作答前把题干里的数量词圈出来","官方明确提醒要读清数量 `[S3 §Question type 1]`"],
+      ["看到选项里有原词就选","原词复现常是干扰；先回原文核对该词所在句的主语与范围","排除法属策略推断（通识/推断）"]],
+ quiz:[
+  {t:"c",q:"官方对 multiple choice 的哪项说明是正确的？",o:["永远只选一个答案","答案顺序总是与原文相反","可能要求从较长列表中选多个答案，且题目顺序与原文一致","不能使用排除法"],a:2,e:"`[S3 §Question type 1]`：Sometimes you are given a longer list of possible answers and you have to choose more than one answer；The questions are in the same order as the information in the text."},
+  {t:"c",q:"原文 a modest rise in enrolments，四个选项中哪项最可能成立？",o:["a dramatic surge in enrolments","a slight increase in enrolments","a fall in enrolments","enrolments remained unchanged"],a:1,e:"modest ↔ slight、rise ↔ increase，范围与程度一致；dramatic 放大程度、fall 反转方向（通识/推断）。"},
+  {t:"b",q:"题干写 Pick TWO letters，最少需要选出几个选项？（填数字）",a:["2|two"],e:"官方要求仔细读题确认答案数量 `[S3 §Question type 1]`。"}
+ ],extra:"qtypes"},
+
+{id:"R07",n:7,tag:"题型专项",title:"Matching information：找具体信息所在段",goal:"能用「细节特征」而非「段落主旨」定位。",why:"官方：要在段落或 section 中找到特定信息；不是每个段落都会用到，有些段落可能被多次使用，题目说明会写 You may choose any paragraph more than once；与 Matching headings 不同，此项考具体信息而非主旨 `[S3 §Question type 4]`。",
+ rules:[
+  ["找什么","具体细节、例子、原因、描述、比较、总结或解释 `[S3 §Question type 4]`","a description of / an example of / a reason for"],
+  ["可重复","同一段落可被选多次，以题目说明为准 `[S3 §Question type 4]`","不要因为已用过某段就排除它"],
+  ["与 headings 区分","本题考具体信息，headings 考段落主旨 `[S3 §Question type 4 / 5]`","题干出现专有名词或数字 → 更可能是 information"],
+  ["做法","把题干改写成 2–3 个候选表达，逐段扫读首末句 + 转折句","**策略推断（通识/推断）**"]
+ ],
+ ex:[["Which section mentions an early attempt that was abandoned?","找 early attempt / abandoned 的改写，如 initial trial / was discontinued。"],
+     ["You may choose any paragraph more than once.","官方说明：允许同一段被多次选择 `[S3 §Question type 4]`。"]],
+ pit:[["按段落大意去匹配","逐条找题干里的具体细节特征","官方明确两类题考查点不同 `[S3 §Question type 4]`"],
+      ["某个段落用过就划掉","先看题目说明是否允许重复","官方写明可能重复 `[S3 §Question type 4]`"]],
+ quiz:[
+  {t:"c",q:"Matching information 与 Matching headings 的根本区别是？",o:["前者考具体信息，后者考段落主旨","前者标题更多，后者段落更多","前者不可重复，后者可重复","两者完全相同"],a:0,e:"官方：Unlike Task Type 5 (Matching headings), it focuses on specific information rather than the main idea `[S3 §Question type 4]`。"},
+  {t:"c",q:"题目说明写 You may choose any paragraph more than once，意味着？",o:["每个段落只能用一次","同一段落可作为多个题目的答案","必须选满所有段落","题目无效"],a:1,e:"官方：some paragraphs may be used more than once，且会在说明中写明 `[S3 §Question type 4]`。"},
+  {t:"b",q:"官方列出 Matching information 可能要找的内容之一：具体细节、例子、原因、描述、比较、总结或 ____。（填两字）",a:["解释"],e:"`[S3 §Question type 4]` 原文列出 specific details, an example, reason, description, comparison, summary or explanation。"}
+ ]},
+
+{id:"R08",n:8,tag:"题型专项",title:"Matching headings：主旨与支持细节",goal:"能用「段落主题句 + 复现词链」区分主旨与例子。",why:"官方：标题概括段落或 section 的主旨；标题数一定多于段落数，因此有标题不会被用；每个标题最多用一次；考的是识别段落主题与区分主旨/支持细节 `[S3 §Question type 5]`。",
+ rules:[
+  ["标题多于段落","一定有未用标题，且一个标题不可重复使用 `[S3 §Question type 5]`","先做最有把握的段落，用掉一个标题少一个干扰"],
+  ["找主题句","首句、末句、转折后一句常承载主旨；例子、数字、引语多为支持细节","**策略推断（通识/推断）**"],
+  ["区分主旨与细节","若某标题只覆盖段中一个例子，通常是干扰项 `[S3 §Question type 5]`","段落谈三种政策，标题只说其中一种 → 太窄"],
+  ["复现词链","同一概念在段内以不同词形多次出现，往往是主题；只出现一次的词多为细节","**策略推断（通识/推断）**"]
+ ],
+ ex:[["Paragraph B: Several factors drove the reform. First, ... For example, ...","首句给主旨（several factors），后面 First / For example 是支持细节；标题应选涵盖 factors 的项。"],
+     ["No heading may be used more than once.","官方：标题不可重复使用 `[S3 §Question type 5]`。"]],
+ pit:[["标题里有段落出现过的词就选","检查该标题是否覆盖全段而非某个例子","官方考查点就是区分 main idea 与 supporting idea `[S3 §Question type 5]`"],
+      ["把所有标题都用上","官方明确标题多于段落、必有未用标题 `[S3 §Question type 5]`","剩余标题是正常现象"]],
+ quiz:[
+  {t:"c",q:"关于 Matching headings，哪项符合官方说明？",o:["标题数少于段落数","标题数多于段落数，且每个标题最多用一次","所有段落都必须被匹配","同一标题可重复使用"],a:1,e:"`[S3 §Question type 5]`：There will always be more headings than paragraphs；No heading may be used more than once；some paragraphs may not be included。"},
+  {t:"c",q:"某段首句为 Three factors shaped the policy，后文用两段分别展开成本与民意，并给出 1998 年的一个例子。哪个标题最可能是主旨？",o:["The 1998 case study","Public opinion alone","Three influences on the policy","Rising costs in one city"],a:2,e:"首句给全段主题，其余为支持细节或过窄的概括；区分主旨与细节是官方考查点 `[S3 §Question type 5]`（具体判断为策略推断）。"},
+  {t:"c",q:"官方说 Matching headings 考查的能力是？",o:["识别段落主题并区分主旨与支持细节","快速抄写原词","计算字数","判断作者语气"],a:0,e:"`[S3 §Question type 5]`：tests your ability to identify the general topic of a paragraph and to recognise the difference between the main idea and a supporting idea。"}
+ ]},
+
+{id:"R09",n:9,tag:"题型专项",title:"Matching features 与 sentence endings",goal:"能处理「选项可重复」与「句尾多于句首」两种配对。",why:"官方：Matching features 把一组陈述匹配到特征列表，部分选项可能不用、也可能重复使用；Matching sentence endings 的句尾一定多于句首，句首顺序与原文信息顺序一致 `[S3 §Question type 6 / 7]`。",
+ rules:[
+  ["features 可重复","选项可能不用也可能重复，说明里会写 You may use any option more than once `[S3 §Question type 6]`","先按人名/年份定位，再比对观点"],
+  ["endings 不可全用","句尾数量多于句首，必有剩余 `[S3 §Question type 7]`","多余句尾是正常设计，不必强行用完"],
+  ["句首顺序","sentence beginnings 顺序与原文信息顺序一致 `[S3 §Question type 7]`","可用上一题定位下一题区间"],
+  ["语法与语义双检","句尾接上后须语法成立且语义与原文一致","**策略推断（通识/推断）**"]
+ ],
+ ex:[["Match each researcher with the claim they made.","典型的 features 匹配；按人名定位，注意同一人可能对应多条。"],
+     ["The main limitation of the study was that ___ .","句尾配对；先回到 limitation 所在句，再比对候选结尾。"]],
+ pit:[["默认每个选项只能用一次","features 题先读说明是否允许重复 `[S3 §Question type 6]`","headings 与 features 的复用规则不同"],
+      ["句尾全部用完","endings 题必然有剩余 `[S3 §Question type 7]`","剩余不是错误"]],
+ quiz:[
+  {t:"c",q:"Matching features 中「同一选项可被多次使用」的前提是？",o:["任何时候都可以","题目说明写明 You may use any option more than once","只有人名选项可以","从不发生"],a:1,e:"官方：When it is possible to use any option more than once, the instructions will say: You may use any option more than once `[S3 §Question type 6]`。"},
+  {t:"c",q:"Matching sentence endings 的官方说明中，哪项正确？",o:["句尾数量少于句首","句首顺序与原文信息顺序一致，且句尾多于句首","所有句尾都要用到","题目顺序随机"],a:1,e:"`[S3 §Question type 7]`：There will be more sentence endings than beginnings；The sentence beginnings are in the same order as the information in the text。"},
+  {t:"b",q:"填写题型名：配对「人 ↔ 观点」通常叫 Matching ____。（英文复数）",a:["features"],e:"`[S3 §Question type 6]` Matching features：把陈述匹配到一组特征（如发明 ↔ 发明者）。"}
+ ]},
+
+{id:"R10",n:10,tag:"题型专项",title:"Sentence completion：原词、字数与词性",goal:"能在字数限制内填写原文原词，且不改写、不超词。",why:"官方：从原文选词填入句子，词数限制会写明（如 NO MORE THAN TWO WORDS AND/OR A NUMBER），超词失分；缩写形式不考，带连字符的词算一个词；题目顺序与原文一致 `[S3 §Question type 8]`。",
+ rules:[
+  ["超词即失分","You will lose the mark for writing more than the word limit `[S3 §Question type 8]`","写了 three local councils 而限制 TWO WORDS → 0 分"],
+  ["连字符算一词","Hyphenated words such as check-in count as single words `[S3 §Question type 8]`","check-in = 1 word"],
+  ["缩写不考","Contracted words such as they're will not be tested `[S3 §Question type 8]`","不必纠结缩写形式"],
+  ["先判词性","填空前先判断空格需要名词/动词/数字，再回原文找对应词 `[S3 §Question type 9]` 亦提示词性判断","**策略推断（通识/推断）**"]
+ ],
+ ex:[["The scheme was launched in ___ . (NO MORE THAN TWO WORDS AND/OR A NUMBER)","空格需时间表达；回原文找 in 1998 → 填 1998，写一个数字即可。"],
+     ["Visitors must use the ___ entrance. (NO MORE THAN TWO WORDS)","若原文为 check-in desk entrance，需按限制取词；带连字符词按一词计 `[S3 §Question type 8]`。"]],
+ pit:[["把原文短语改写得更「顺」","照抄原文词，不添加冠词、不改写词性","官方要求 words from the text `[S3 §Question type 8]`；超词失分"],
+      ["忽略括号里的字数限制","作答前先把限制抄在题号旁","`[S3 §Question type 8]` 明确超词不给分"]],
+ quiz:[
+  {t:"c",q:"官方对字数限制的说法是？",o:["超词只扣分不失分","超过词数限制会失去该题分数","字数限制只是建议","只有填空题没有限制"],a:1,e:"`[S3 §Question type 8 / 9 / 10 / 11]` 均写明 You will lose the mark for writing more than the word limit。"},
+  {t:"c",q:"按官方规则，check-in 在词数限制中算几个词？",o:["1 个","2 个","3 个","不算词"],a:0,e:"`[S3 §Question type 8]`：Hyphenated words such as check-in count as single words。"},
+  {t:"b",q:"写出官方示例限制语中「两个词和/或一个数字」的英文关键词（填 TWO WORDS AND/OR A NUMBER 中的核心数量词，两字英文）：____ WORDS",a:["TWO|two"],e:"`[S3 §Question type 8]` 示例：NO MORE THAN TWO WORDS AND/OR A NUMBER。"}
+ ]},
+
+{id:"R11",n:11,tag:"题型专项",title:"Summary / note / table / flow chart completion",goal:"能在四种版式里预判词性，并应对答案不按顺序。",why:"官方：摘要通常只覆盖文章的一部分而非全文；答案可能不按原文顺序，但通常来自同一部分；有两种变体（从原文选词 / 从词库选词）；需要思考空格所需词类 `[S3 §Question type 9]`。",
+ rules:[
+  ["四种版式","连续摘要、notes、table、flow chart `[S3 §Question type 9]`","流程图按箭头顺序，但答案未必按原文顺序"],
+  ["局部定位","摘要通常只对应文章的一部分 `[S3 §Question type 9]`","先找摘要首句的同义改写，锁定段落"],
+  ["两种变体","从原文选词 / 从给定词库选词 `[S3 §Question type 9]`","词库题先按词性分组再排除"],
+  ["词性预判","官方明确指出需考虑空格需要名词还是动词等 `[S3 §Question type 9]`","the ___ of → 大概率名词"]
+ ],
+ ex:[["Summary: The project was abandoned because of ___ and staffing shortages.","空格与 shortages 并列 → 需名词；回原文找对应名词，不照抄题干措辞。"],
+     ["The answers may not come in the same order as in the text.","官方说明：答案可能不按原文顺序 `[S3 §Question type 9]`。"]],
+ pit:[["按题号顺序在原文里一路顺推","先锁定摘要对应的那一两部分，再逐空定位","官方明确答案可能不按顺序 `[S3 §Question type 9]`"],
+      ["词库题直接按词义选，不看语法","先判词性，再在对应词性子集里挑","官方提示要考虑词类 `[S3 §Question type 9]`"]],
+ quiz:[
+  {t:"c",q:"关于 summary completion 的官方说明，哪项正确？",o:["摘要总是覆盖全文","答案一定按原文顺序","答案可能不按顺序，但通常来自文章的同一部分","只能用词库，不能用原文词"],a:2,e:"`[S3 §Question type 9]`：The answers may not come in the same order as in the text. However, they will usually come from one part of the text rather than the whole text."},
+  {t:"c",q:"官方说做这类题需要特别考虑什么？",o:["空格所需词类（名词/动词等）","段落的字数","作者国籍","标题数量"],a:0,e:"`[S3 §Question type 9]`：you will need to think about the type of word(s) that will fit into a gap (for example, whether a noun is needed, or a verb)。"},
+  {t:"b",q:"写出官方列出的四种版式之一：notes、table、flow chart、____。（英文）",a:["summary|a summary"],e:"`[S3 §Question type 9]`：a continuous text (summary) / notes / a table / a flow chart。"}
+ ]},
+
+{id:"R12",n:12,tag:"题型专项",title:"Diagram label 与 short-answer",goal:"能把文字描述映射到图形，并按限制写简短事实答案。",why:"官方：diagram label 依据原文描述补全图示标签，答案可能不按顺序、通常来自同一部分，有词数限制；short-answer 回答事实细节，答案必须取自原文词，数字可用阿拉伯数字或英文单词，答案按原文顺序 `[S3 §Question type 10 / 11]`。",
+ rules:[
+  ["图示映射","把文中的方位、部件、流程描述逐条对应到图上标签 `[S3 §Question type 10]`","the upper chamber → 图上箭头所指的上部腔室"],
+  ["词数限制","两类题都有 NO MORE THAN… 限制，超词失分 `[S3 §Question type 10 / 11]`","答案照抄原文词，不加冠词"],
+  ["数字写法","short-answer 中数字可用 figures 或 words `[S3 §Question type 11]`","写 3 或 three 均可"],
+  ["顺序差异","short-answer 按原文顺序；diagram label 可能不按 `[S3 §Question type 10 / 11]`","按题型切换定位策略"]
+ ],
+ ex:[["Water passes from the upper chamber into the ___ .","回原文找 upper chamber 之后的描述，按限制填原词。"],
+     ["How many sites were surveyed? (NO MORE THAN TWO WORDS AND/OR A NUMBER)","答案取自原文数字；官方允许 figures 或 words `[S3 §Question type 11]`。"]],
+ pit:[["图示题按题号在原文顺推","先把描述性句子一次性定位，再逐标签匹配","官方说明答案可能不按顺序 `[S3 §Question type 10]`"],
+      ["short-answer 用自己的话概括","必须取自原文词并符合字数限制 `[S3 §Question type 11]`","概括容易超词或引入非原文信息"]],
+ quiz:[
+  {t:"c",q:"short-answer questions 中，数字答案可以怎么写？",o:["只能用阿拉伯数字","只能用英文单词","阿拉伯数字或英文单词均可","必须写罗马数字"],a:2,e:"`[S3 §Question type 11]`：Numbers can be entered using figures (1, 2, etc.) or words (one, two, etc.)。"},
+  {t:"c",q:"diagram label completion 的答案顺序如何？",o:["一定与原文顺序一致","可能不与原文顺序一致，通常来自同一部分","完全随机分布到全文","必须与题号倒序一致"],a:1,e:"`[S3 §Question type 10]`：The answers may not come in the same order as in the text. However, they will usually come from one part of the text。"},
+  {t:"b",q:"short-answer 的答案必须取自 ____ 中的词。（填两字）",a:["原文"],e:"`[S3 §Question type 11]`：Answers must be taken from words in the text。"}
+ ]},
+
+{id:"R13",n:13,tag:"速度与闭环",title:"长难句拆解与句间关系",goal:"能在 20 秒内切出句子主干，识别转折与因果。",why:"官方说明至少一篇文本包含详细逻辑论证 `[S3 §What's in the IELTS Academic Reading paper?]`；论证密度高时，先切主干比逐词翻译更快（策略推断）。与语法页 `S10 §G12` 的三步定位法衔接。",
+ rules:[
+  ["第 1 步 · 切修饰","划掉介词短语、定语从句、分词状语与同位语，先找主谓宾","The claim, which few experts now accept, that diet alone explains the trend is misleading → The claim is misleading"],
+  ["第 2 步 · 找信号","however / although / by contrast 表转折；because / therefore / thus 表因果","转折后常是作者真正立场"],
+  ["第 3 步 · 定范围","确认比较对象、时间、数量词与否定词，再比对题干","not all / only / fewer than 会改变判定"],
+  ["回指衔接","代词 it / they / this 指代上一句内容，需回读一句确认","**策略推断（通识/推断）**"]
+ ],
+ ex:[["Although the initial results were promising, later trials failed to replicate them.","主干：later trials failed to replicate them；although 后的内容为让步，作者重心在后半句。"],
+     ["The figure, which excludes part-time staff, has risen since 2010.","主干：The figure has risen；定语从句给出范围限定，题干若说 all staff 则范围不一致。"]],
+ pit:[["逐词翻译长句，读完忘了主干","先切修饰找主谓，再补限定成分","语法页 `S10 §G12` 同法；属策略推断"],
+      ["忽略 although / however 后的转向","把转折词圈出来，重心通常在后半","论证型文本常见于 `[S3 §What's in the IELTS Academic Reading paper?]`"]],
+ quiz:[
+  {t:"c",q:"The claim, which few experts now accept, that diet alone explains the trend is misleading. 主干是？",o:["Few experts accept the claim","Diet explains the trend","The claim is misleading","The trend is misleading"],a:2,e:"which 引导非限定定语从句、that 引导同位语从句，二者先切掉，主干为 The claim is misleading（与语法页 `S10 §G12` / 题库 q017 一致）。"},
+  {t:"c",q:"Although early trials were promising, the later study found no effect. 作者重心更可能在哪？",o:["早期试验结果喜人","后续研究未发现效果","两个同样重要","无法判断"],a:1,e:"让步状语后主句承载主要信息；处理转折信号属策略推断（通识/推断）。"},
+  {t:"b",q:"写出两类关键句间关系：转折与 ____。（填两字）",a:["因果"],e:"because / therefore / thus 等因果信号决定论证方向，是定位作者观点的常用入口（通识/推断）。"}
+ ]},
+
+{id:"R14",n:14,tag:"速度与闭环",title:"干扰项四类与排除顺序",goal:"能说出四类干扰形态，并按固定顺序排除。",why:"官方说明选择题考细节理解与主旨理解 `[S3 §Question type 1]`；把常见错误形态显式分类，可减少重复错因（策略推断，非官方分类）。",
+ rules:[
+  ["Ⅰ 原词复现","照搬原文词但换了主语、时间或范围，制造眼熟感","原文 1998 的成本 → 选项 1998 的收益"],
+  ["Ⅱ 范围偷换","some → all、two cities → nationwide、may → must","量词与情态词是主要载体"],
+  ["Ⅲ 方向反转","rise ↔ fall、support ↔ oppose、before ↔ after","与 TFNG 的 False 判据同源 `[S3 §Question type 2]`"],
+  ["Ⅳ 常识诱导","选项符合背景知识但原文未给该信息","与 Not Given 判据同源 `[S3 §Question type 2]`"]
+ ],
+ ex:[["Option C repeats three words from the passage but changes two regions to the whole country.","原词复现 + 范围偷换叠加，属最典型干扰形态（通识/推断）。"],
+     ["The passage says costs fell; option A says costs rose sharply.","方向反转，直接排除。"]],
+ pit:[["凭「眼熟」选答案","先排除矛盾项，再排除无依据项，最后比范围与程度","固定顺序减少犹豫（通识/推断）"],
+      ["把常识当依据","只依据原文，官方 TFNG 明示禁用已有话题知识 `[S3 §Question type 2]`","该原则同样适用于选择题的证据标准（策略推断）"]],
+ quiz:[
+  {t:"c",q:"某选项几乎照抄原文单词，但把 some participants 写成 all participants，属于哪类干扰？",o:["原词复现 + 范围偷换","方向反转","常识诱导","不是干扰"],a:0,e:"照抄制造眼熟感，量词被放大属范围偷换；分类为本页原创策略推断（通识/推断）。"},
+  {t:"c",q:"按本页建议，排除顺序是？",o:["先选眼熟的，再验证","先排除与原文矛盾的，再排除原文没提的，最后比范围程度","先排除最短选项","随机"],a:1,e:"固定排除顺序为策略推断；证据标准与 `[S3 §Question type 2]` 的矛盾/无信息二分一致。"},
+  {t:"b",q:"四类干扰依次是：原词复现、范围偷换、方向反转、____。（填四字）",a:["常识诱导"],e:"常识诱导对应 Not Given 判据，官方要求不得使用已有话题知识 `[S3 §Question type 2]`。"}
+ ],extra:"distractors"},
+
+{id:"R15",n:15,tag:"速度与闭环",title:"60 分钟实战：跳过、复查与机考作答",goal:"能执行一套可复盘的完整计时流程。",why:"考试为 60 分钟 40 题 `[S3 §Summary]`；2026 年中起停纸笔、全面机考，考查构念不变 `[S7 §Updates to IELTS test delivery]`，作答习惯需按屏幕读题与键盘输入训练（推断）。",
+ rules:[
+  ["先易后难","单题卡住超过约 90 秒先标记跳过，回头再做","**策略推断（通识/推断）**，官方未给时间建议"],
+  ["配对题后置","matching 类耗时且可能不按顺序 `[S3 §Question type 4 / 9 / 10]`，可先完成顺序型题目","顺序型：multiple choice / sentence completion / short-answer"],
+  ["机考习惯","屏幕读题、键盘输入、注意字数限制与拼写 `[S7]` `[S3 §Question type 8]`","超词直接失分 `[S3 §Question type 8]`"],
+  ["末段复查","留 2–3 分钟核对题号、词数限制、数字写法与未答项","**策略推断（通识/推断）**"]
+ ],
+ ex:[["I have marked question 27 and will return to it after finishing the section.","先标记后回补；避免单题吃光整段配速（策略推断）。"],
+     ["NO MORE THAN TWO WORDS AND/OR A NUMBER","机考输入前先看清限制，官方明确超词失分 `[S3 §Question type 8]`。"]],
+ pit:[["在一道配对题上耗 8 分钟","设跳过阈值，先做顺序型题目","配对题答案可能不按顺序 `[S3 §Question type 9]`（策略推断）"],
+      ["把答案留到最后统一誊写","机考下直接作答，避免时间不足","2026 年中起全面机考 `[S7]`；具体界面以本地考场为准"]],
+ quiz:[
+  {t:"c",q:"关于 2026 年中起的考试交付变化，哪项已由官方公告证实？",o:["取消写作部分","不再提供纸笔考试、全部改为机考，考查技能与成绩解释不变","阅读题量减半","口语改为笔试"],a:1,e:"`[S7 §Updates to IELTS test delivery]`：2026 年中起停纸笔、全面机考，部分市场可选 Writing on Paper；考查构念与成绩解释不变。"},
+  {t:"c",q:"哪组题型在本页被建议优先完成？",o:["matching headings / matching information","summary / diagram label","multiple choice / sentence completion / short-answer","所有配对题"],a:2,e:"官方写明这三类题目顺序与原文一致 `[S3 §Question type 1 / 8 / 11]`；先做顺序型是策略推断，非官方建议。"},
+  {t:"b",q:"官方要求填空超词会怎样？填两字：____（失分/扣分）",a:["失分"],e:"`[S3 §Question type 8]` You will lose the mark for writing more than the word limit，即该题不得分。"}
+ ]},
+
+{id:"R16",n:16,tag:"速度与闭环",title:"错因归因与训练记录",goal:"能把每次练习的错题归入可处理的错因，并留下可复查记录。",why:"工作计划 W15–W20 要求每周整套模考 + 错题闭环；网页自查记录与工作区题库 `due` 队列是两套机制，需明确区分（规划推断）。",
+ rules:[
+  ["四类错因","定位失败 / 同义替换未识别 / 判据误用 / 时间与字数","每道错题只归一类，便于统计主因"],
+  ["归因动作","定位失败 → 练锚点；替换未识别 → 补 S12 词表；判据误用 → 重做 R03/R05；时间字数 → 用配速计时器","对应本页与 `S12` 的具体章节"],
+  ["记录字段","日期、材料、题号、题型、错因、正确依据（原文定位句）、下次动作","**策略推断（通识/推断）**"],
+  ["两套机制","网页「已掌握」只是自查；正式掌握度仍以工作区题库两次 ≥4 分 + 复述 + 迁移题为准","`notes/mastery-map.md` 的 gate 定义"]
+ ],
+ ex:[["Q14 TFNG / 判据误用 / 把未提及判成 False / 回原文确认无相反信息 / 重做 R03 案例","一条完整归因记录示例（原创，非官方格式）。"],
+     ["Q27 summary / 同义替换未识别 / 题干 expansion 对应原文 growth / 补 S12 词族","替换类错因应回词汇页补词族与改写表。"]],
+ pit:[["只记「粗心」","必须写清定位句与下次动作，否则无法复查","粗心不是可执行的归因（通识/推断）"],
+      ["把网页勾选当作掌握度升级","网页记录只是自查，掌握度 gate 在工作区题库","两套机制独立，见 `mastery-map.md`"]],
+ quiz:[
+  {t:"c",q:"某题把「原文未提」判成 False，应归入哪类错因并做什么？",o:["定位失败 → 练锚点","判据误用 → 重做 R03 的 False/Not Given 判据","时间与字数 → 用配速计时器","无需归因"],a:1,e:"官方判据：`[S3 §Question type 2]` False 需与原文矛盾，未提应为 Not Given；归因分类为本页策略推断。"},
+  {t:"c",q:"网页上的「已掌握」勾选意味着什么？",o:["工作区题库的掌握度已升级","只是本页自查标记，不构成掌握度升级证据","due 队列会自动清除","等于模考达标"],a:1,e:"掌握度升级须两次 ≥4 分 + 自己的复述 + 迁移题（`notes/mastery-map.md`）；网页与题库是两套独立机制。"},
+  {t:"b",q:"一条完整归因记录必须写出正确依据，即 ____ 定位句。（填两字）",a:["原文"],e:"写清原文定位句才能复查；官方 TFNG 也要求只依据原文信息 `[S3 §Question type 2]`。"}
+ ],extra:"errors"}
+];
+
+/* 官方 11 类题型：名称与规则依据 [S3 §Types of question]，中文为对照译名，定位要点为原创策略推断 */
+const QTYPES=[
+["1 · Multiple choice","四选一 / 句尾 / 多选","细节理解与主旨理解","题目顺序与原文一致；可能要求选多个答案","先读清要选几个，再按范围与程度排除"],
+["2 · Identifying information","True/False/Not Given","识别原文给出的具体信息","False=与原文矛盾；Not Given=既不支持也不反驳；禁用已有话题知识","先问有没有相反信息"],
+["3 · Identifying writer's views/claims","Yes/No/Not Given","识别观点或论断","No=与作者观点矛盾；同样禁用已有话题知识","区分作者表态与他人转述"],
+["4 · Matching information","信息 ↔ 段落","扫读定位具体信息","段落可能不用或重复使用，说明会写明","找细节特征，不找段落大意"],
+["5 · Matching headings","标题 ↔ 段落","识别段落主题、区分主旨与支持细节","标题多于段落；每个标题最多用一次；部分段落可能不考","先做最有把握的段，用掉一个少一个"],
+["6 · Matching features","陈述 ↔ 特征列表","识别事实间关系、观点与理论","选项可能不用或重复使用","按人名/年份定位，再比对观点"],
+["7 · Matching sentence endings","句首 ↔ 句尾","理解主旨","句尾多于句首；句首顺序与原文一致","语法成立 + 语义一致双检"],
+["8 · Sentence completion","句子填空","定位细节信息","题目顺序与原文一致；有词数限制，超词失分","先判词性，照抄原文词"],
+["9 · Summary/note/table/flow chart completion","摘要 / 笔记 / 表格 / 流程图填空","理解局部细节与主旨，需判断空格词类","答案可能不按顺序，通常来自同一部分；两种变体","先锁定摘要对应段落"],
+["10 · Diagram label completion","图示标签填空","把文字描述映射到图示","答案可能不按顺序，通常来自同一部分；有词数限制","先定位描述句，再逐标签匹配"],
+["11 · Short-answer questions","简短事实回答","定位并理解具体信息","答案顺序与原文一致；必须取自原文词；数字可用数字或单词","先看字数限制，不自行概括"]
+];
+
+/* 原创 TFNG 案例库：原文片段均为自拟，不来自任何真实考题 */
+const CASES=[
+["Between 1990 and 2000, enrolments rose steadily across all three regions.","1990–2000 年三个地区入学人数稳步上升。","Enrolments fell between 1990 and 2000.","False","方向相反（rose ↔ fell），与原文矛盾 `[S3 §Question type 2]`。"],
+["Between 1990 and 2000, enrolments rose steadily across all three regions.","同上。","The rise was caused by a fall in tuition fees.","Not Given","原文未给原因，既不支持也不反驳；不得用常识推断 `[S3 §Question type 2]`。"],
+["The survey covered 400 households in three coastal cities.","调查覆盖三座沿海城市的 400 户。","The survey was funded by the city council.","Not Given","原文只给范围与样本量，未提资助方 `[S3 §Question type 2]`。"],
+["The survey covered 400 households in three coastal cities.","同上。","The survey covered households nationwide.","False","coastal cities 被放大为 nationwide，与原文范围矛盾 `[S3 §Question type 2]`。"],
+["Only two of the six sites recorded a decline in output.","六个站点中仅两个产量下降。","Most sites recorded a decline.","False","two of six 与 most 冲突，量词被放大 `[S3 §Question type 2]`。"],
+["Only two of the six sites recorded a decline in output.","同上。","The decline was worst at the northern site.","Not Given","原文无站点间比较，不支持也不反驳 `[S3 §Question type 2]`。"],
+["The writer argues that subsidies distort local markets.","作者主张补贴扭曲本地市场。","The writer believes subsidies have harmful effects.","True","distort local markets 与 harmful effects 在该语境下方向一致（同义改写，原创推断）。"],
+["Residents claimed the new timetable was confusing, but the report offered no evaluation of it.","居民称新时刻表令人困惑，报告未作评价。","The report concluded that the timetable was confusing.","False","原文明确说报告未评价，题干却称报告得出结论，矛盾（原创推断）。"],
+["The centre opened in 2004 with a grant from a private trust.","中心 2004 年开业，由私人信托资助。","The centre received private funding.","True","a grant from a private trust ↔ private funding，同义改写 `[S3 §Question type 2]`。"],
+["The centre opened in 2004 with a grant from a private trust.","同上。","The centre opened in 2005.","False","年份冲突，与原文矛盾 `[S3 §Question type 2]`。"],
+["Few respondents reported difficulties with the online form.","很少受访者反映在线表格有问题。","Most respondents struggled with the online form.","False","few 被换成 most，方向相反 `[S3 §Question type 2]`。"],
+["Few respondents reported difficulties with the online form.","同上。","The form was later redesigned.","Not Given","原文未提后续改动；虽符合常识但不得据此作答 `[S3 §Question type 2]`。"],
+["The trial was limited to volunteers aged 18–25.","试验仅限 18–25 岁志愿者。","The findings apply to all age groups.","False","范围被放大，与限定条件矛盾 `[S3 §Question type 2]`。"],
+["The trial was limited to volunteers aged 18–25.","同上。","The volunteers were recruited through universities.","Not Given","原文未提招募渠道 `[S3 §Question type 2]`。"],
+["Initially the scheme was judged a success, although a later review questioned its methodology.","起初方案被视为成功，后续评审质疑其方法。","The scheme was universally praised.","False","universally 与 later review questioned 矛盾 `[S3 §Question type 2]`。"],
+["Initially the scheme was judged a success, although a later review questioned its methodology.","同上。","The scheme was more expensive than an earlier programme.","Not Given","原文未给成本比较，不得用常识补全 `[S3 §Question type 2]`。"]
+];
+
+/* 干扰项四类：本页原创分类，非官方分类 */
+const DISTRACTORS=[
+["Ⅰ 原词复现","照抄原文若干词，但换了主语、时间或对象","原文 1998 的成本 → 选项 1998 的收益","回到该词所在句核对主语与范围"],
+["Ⅱ 范围偷换","some→all、two cities→nationwide、may→must","most respondents ↔ few respondents","把量词与情态词单独圈出比对"],
+["Ⅲ 方向反转","rise↔fall、support↔oppose、before↔after","costs fell ↔ costs rose sharply","与 TFNG 的 False 判据同源 `[S3 §Question type 2]`"],
+["Ⅳ 常识诱导","符合背景知识但原文未给该信息","原文只谈成本 → 选项谈环保效益","官方禁用已有话题知识 `[S3 §Question type 2]`"]
+];
+
+/* 60 分钟配速：官方只给 60 分钟总时长，分段为原创策略推断 */
+const PACING=[
+["第 1 段","0–20 min","Section 1：先做顺序型题目，卡住约 90 秒即标记跳过","完成本段有把握的题，记录未答题号"],
+["第 2 段","20–40 min","Section 2：配对题后置，先扫锚点再回读","段末强制换篇，不追加时间"],
+["第 3 段","40–58 min","Section 3：论证型文本先切主干、找转折","至少留出全部题号已作答或已标记"],
+["复查","58–60 min","核对题号、字数限制、数字写法、未答项","`[S3 §Question type 8 / 11]` 超词失分、数字两种写法均可"]
+];
+
+/* 错因归因：本页原创，对应 W15–W20 错题闭环 */
+const ERRORS=[
+["定位失败","找不到原文对应句，或定位到错误段落","用专有名词/数字/年份做锚点，回读前后句","W15 起模考错因统计"],
+["同义替换未识别","题干词在原文被改写或换词性，误判为未提及","补 `S12` 词族与改写表，每题列 2–3 个候选","W3/W7 词汇积累"],
+["判据误用","把未提判成 False，或把他人观点算作作者观点","重做 R03/R05 案例，先问是否有相反信息","W10 TFNG 30 题"],
+["时间与字数","配对题超时、填空超词、最后一篇未完成","用 60 分钟配速计时器；作答前抄下字数限制","W12/W15–W20 计时模考"]
+];
+
+window.HERO_TEXT={
+ chapter:"按官方 11 类题型逐讲拆解，先立判据、再练定位，最后落到 60 分钟配速与错因闭环。",
+ qtypes:"官方列出的 11 类题型与各自的顺序、字数、复用规则，一表对照。",
+ cases:"16 条原创 TFNG 案例，每条给出原文、题干、答案与理由，抽测不写入进度。",
+ timer:"按 60 分钟三段配速自练；可记录本次答对数，对照 30/40 训练线。"
+};
+window.HERO_DEFAULT="配额 B 要求阅读 7.0，训练线 30/40 来自官方 band 7 整档平均值 `[S6 §Section band scores]`；本页练的是题型判据与限时定位。";
+window.HERO_PILLS=["16 讲 + 5 附录","11 类官方题型","16 条 TFNG 案例","48 道即练题","60 分钟配速计时","原创非真题"];
+
+window.EXTRA_BUTTONS=[
+ {mode:"timer",label:"60 分钟配速",title:"三段计时器，可记录本次答对数"},
+ {mode:"cases",label:"TFNG 案例演练",title:"16 条原创案例，随机抽 10 条即时判分"},
+ {mode:"qtypes",label:"11 类题型",title:"官方题型与顺序、字数、复用规则速查"},
+ {mode:"chapter",label:"返回章节",title:"回到逐讲内容"}
+];
+
+/* ===== 60 分钟配速计时器（状态在内存，切视图不重置） ===== */
+let CLK={running:false,start:0,base:0,seg:0,done:false};
+function clkMs(){return CLK.base+(CLK.running?Date.now()-CLK.start:0);}
+function fmtClock(ms){
+ const s=Math.max(0,Math.floor(ms/1000));
+ const m=Math.floor(s/60),r=s%60;
+ return String(m).padStart(2,"0")+":"+String(r).padStart(2,"0");
+}
+function paintClock(){
+ const e=$("#clockMain");if(!e)return;
+ const used=clkMs(),left=Math.max(0,3600000-used);
+ e.textContent=fmtClock(left);
+ const u=$("#clockUsed");if(u)u.textContent="已用 "+fmtClock(used);
+ const seg=Math.min(2,Math.floor(used/1200000));
+ const sb=$("#segbar");
+ if(sb)sb.querySelectorAll("i").forEach((x,i)=>{x.className=i<seg?"past":(i===seg?"on":"");});
+ const sg=$("#clockSeg");if(sg)sg.textContent="第 "+(seg+1)+" / 3 段 · 每段 20 分钟";
+ const tg=$("#clockToggle");if(tg)tg.textContent=CLK.running?"⏸ 暂停":"▶ 开始 / 继续";
+ if(used>=3600000&&!CLK.done){
+  CLK.done=true;CLK.running=false;CLK.base=3600000;
+  try{toast("60 分钟已到，请核对题号与字数限制");}catch(err){}
+ }
+}
+function clkSet(ms){CLK.base=Math.max(0,ms);if(CLK.running)CLK.start=Date.now();}
+setInterval(function(){if(CLK.running)paintClock();},250);
+
+/* ===== TFNG 案例演练（临时记录，不写 st.ans） ===== */
+let caseList=null,caseAns={};
+function pickCases(){
+ const idx=CASES.map((x,i)=>i);
+ for(let i=idx.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]];}
+ caseList=idx.slice(0,10);caseAns={};
+}
+let qtFilter="全部";
+const QT_FILTERS=["全部","顺序固定","有字数限制","配对类","观点类"];
+function qtPass(row){
+ if(qtFilter==="全部")return true;
+ const hay=(row[3]||"")+" "+(row[4]||"");
+ if(qtFilter==="顺序固定")return /顺序与原文一致|顺序/.test(hay);
+ if(qtFilter==="有字数限制")return /词数限制|超词/.test(hay);
+ if(qtFilter==="配对类")return /matching|配对|标题|句尾/i.test((row[1]||"")+" "+(row[0]||""));
+ if(qtFilter==="观点类")return /观点|论断/i.test(hay);
+ return true;
+}
+
+window.EXTRA_VIEWS={
+ timer:function(){
+  if(!st.extra.log)st.extra.log=[];
+  const log=st.extra.log;
+  let h='<div class="sec"><h2>60 分钟配速计时</h2>'+
+   '<div class="sub">官方只规定总时长 60 分钟 `[S3 §Summary]`；20/20/20 三段与「90 秒跳过」均为<strong>备考策略推断（通识/推断）</strong>，不是官方建议。</div>'+
+   '<div class="clockbox"><div class="clock" id="clockMain">60:00</div>'+
+   '<div><div class="seg" id="clockSeg">第 1 / 3 段 · 每段 20 分钟</div><div class="seg" id="clockUsed">已用 00:00</div></div></div>'+
+   '<div class="segbar" id="segbar"><i class="on"></i><i></i><i></i></div>'+
+   '<div class="chiprow"><button class="chipbtn" data-clk="toggle" id="clockToggle">▶ 开始 / 继续</button>'+
+   '<button class="chipbtn" data-clk="next">跳到下一段 →</button>'+
+   '<button class="chipbtn" data-clk="reset">重置计时</button>'+
+   '<button class="chipbtn" data-mode="qtypes">查看题型速查</button></div>'+
+   '<h3 class="blk">记录本次自练结果</h3>'+
+   '<div class="note">填入答对题数（0–40），对照训练线 <strong>30/40</strong>：该线来自官方 band 7 整档平均值 `[S6 §Section band scores]`，各版本分数线略有浮动，半档线未公布，<strong>不能当作精确换算</strong>。本页无真题集，记录仅用于自查，不等于正式模考成绩。</div>'+
+   '<div class="minirow"><input id="scoreIn" type="number" min="0" max="40" placeholder="答对题数，如 28" style="width:190px;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:7px 10px">'+
+   '<button class="mini wide" data-clk="record">记录本次</button></div>';
+  if(log.length){
+   h+='<h3 class="blk">最近记录</h3><table><thead><tr><th>日期</th><th>答对 / 40</th><th>对照 30/40</th></tr></thead><tbody>';
+   log.slice(-8).reverse().forEach(x=>{h+='<tr><td>'+esc(x.d)+'</td><td>'+esc(x.n)+'</td><td class="'+(x.n>=30?"tagok":"tagbad")+'">'+(x.n>=30?"达到训练线":"低于训练线")+'</td></tr>';});
+   h+='</tbody></table>';
+  }
+  h+='<div class="note" style="margin-top:14px">记录只存本页浏览器本地，<strong>不写入工作区题库的 due 队列</strong>；W15–W20 的整套模考仍须用真题集单独完成。</div></div>';
+  $("#content").innerHTML=h;paintClock();
+ },
+ cases:function(){
+  if(!caseList)pickCases();
+  let n=0;caseList.forEach((ci,i)=>{if(caseAns[i]!==undefined)n++;});
+  const correct=caseList.reduce((m,ci,i)=>m+(caseAns[i]===CASES[ci][3]?1:0),0);
+  let h='<div class="sec"><h2>TFNG 案例演练 · 10 条</h2>'+
+   '<div class="sub">原文片段均为<strong>自拟例句</strong>，不来自真实考题。判据：False 与原文矛盾、Not Given 既不支持也不反驳、不得使用已有话题知识 `[S3 §Question type 2]`。本演练<strong>不写入</strong>本页进度与工作区题库。</div>'+
+   '<div class="statrow"><span>已答 <b>'+n+'</b> / 10</span><span>当前答对 <b>'+correct+'</b></span><span>案例库共 <b>'+CASES.length+'</b> 条</span></div>'+
+   '<div class="chiprow"><button class="chipbtn" data-case="again">再抽一组</button><button class="chipbtn" data-mode="chapter">返回章节</button></div>';
+  caseList.forEach((ci,i)=>{
+   const c=CASES[ci],picked=caseAns[i];
+   h+='<div class="caseline"><div class="t" style="font-weight:600;margin-bottom:5px">'+(i+1)+'. '+esc(c[2])+'</div>'+
+    '<div class="src"><strong>原文：</strong>'+esc(c[0])+'<div style="color:var(--muted);font-size:12px;margin-top:3px">'+esc(c[1])+'</div></div>'+
+    '<div class="chiprow" style="margin:7px 0 0">'+["True","False","Not Given"].map((v,j)=>{
+     let cls="chipbtn";
+     if(picked!==undefined){if(v===c[3])cls+=" on";else if(v===picked)cls='chipbtn';}
+     return '<button class="'+cls+'" data-case="'+i+':'+v+'">'+v+'</button>';
+    }).join("")+'</div>';
+   if(picked!==undefined){
+    h+='<div class="ans '+(picked===c[3]?"tagok":"tagbad")+'" style="margin-top:7px"><strong>'+(picked===c[3]?"✓ 正确":"✗ 应为 "+esc(c[3]))+'</strong> · '+esc(c[4])+'</div>';
+   }
+   h+='</div>';
+  });
+  h+='<div class="masterbar"><span class="mstat">答完可点「再抽一组」；完整案例表见 R03 章节附录。</span></div></div>';
+  $("#content").innerHTML=h;
+ },
+ qtypes:function(){
+  const list=QTYPES.filter(qtPass);
+  let h='<div class="sec"><h2>官方 11 类题型速查 · 筛出 '+list.length+' 类</h2>'+
+   '<div class="sub">题型名称与顺序 / 字数 / 复用规则依据 `[S3 §Types of question]`；中文为对照译名，「定位要点」为本页原创策略推断。</div>'+
+   '<div class="chiprow">'+QT_FILTERS.map(t=>'<button class="chipbtn'+(t===qtFilter?' on':'')+'" data-qt="'+esc(t)+'">'+esc(t)+'</button>').join("")+'</div>'+
+   '<table><thead><tr><th>官方题型</th><th>中文对照</th><th>考查点</th><th>顺序 / 字数 / 复用规则</th><th>定位要点（推断）</th></tr></thead><tbody>';
+  list.forEach(r=>{h+='<tr>'+r.map((x,i)=>'<td>'+esc(x)+'</td>').join("")+'</tr>';});
+  h+='</tbody></table><div class="note" style="margin-top:14px">官方页面为每类题型单列 Question type 1–11；此处把分散的规则合并成一张表，便于对照。<strong>本页不提供真题</strong>。</div></div>';
+  $("#content").innerHTML=h;
+ }
+};
+
+window.EXTRA_RENDER=function(type){
+ const T={
+  pacing:["配速表 · 60 分钟三段",PACING,["阶段","时间","动作","验收"]],
+  qtypes:["官方 11 类题型",QTYPES,["官方题型","中文对照","考查点","规则","定位要点"]],
+  distractors:["干扰项四类",DISTRACTORS,["类型","典型形态","示例","排除动作"]],
+  errors:["错因归因表",ERRORS,["错因","典型表现","归因动作","对应计划"]]
+ };
+ if(type==="cases"){
+  let h='<h3 class="blk">TFNG 案例库 · '+CASES.length+' 条（节选 6 条）</h3>'+
+   '<div class="note">完整可判分演练见顶部「TFNG 案例演练」。原文均为自拟例句，判据依据 `[S3 §Question type 2]`。</div>'+
+   '<table><thead><tr><th>原文片段</th><th>题干</th><th>答案</th><th>理由</th></tr></thead><tbody>';
+  CASES.slice(0,6).forEach(r=>{h+='<tr><td>'+esc(r[0])+'</td><td>'+esc(r[2])+'</td><td>'+esc(r[3])+'</td><td>'+esc(r[4])+'</td></tr>';});
+  return h+'</tbody></table><div class="minirow"><button class="mini wide" data-mode="cases">打开完整演练</button></div>';
+ }
+ const x=T[type];if(!x)return "";
+ let h='<h3 class="blk">'+x[0]+' · '+x[1].length+' 条</h3><table><thead><tr>'+x[2].map(t=>'<th>'+t+'</th>').join("")+'</tr></thead><tbody>';
+ x[1].forEach(r=>{h+='<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join("")+'</tr>';});
+ return h+'</tbody></table>';
+};
+
+window.EXTRA_SEARCH=function(q){
+ const out=[];
+ QTYPES.forEach(r=>{if(r.join(" ").toLowerCase().indexOf(q)>=0)out.push({label:r[0]+" · "+r[1],sub:"题型规则 · "+r[3],mode:"qtypes"});});
+ CASES.forEach(r=>{if(r.join(" ").toLowerCase().indexOf(q)>=0)out.push({label:r[2]+" → "+r[3],sub:"TFNG 案例 · "+r[4],mode:"cases"});});
+ DISTRACTORS.forEach(r=>{if(r.join(" ").toLowerCase().indexOf(q)>=0)out.push({label:r[0]+" · "+r[1],sub:"干扰项 · "+r[2],goto:"R14"});});
+ PACING.forEach(r=>{if(r.join(" ").toLowerCase().indexOf(q)>=0)out.push({label:r[0]+" · "+r[1],sub:"配速 · "+r[2],mode:"timer"});});
+ ERRORS.forEach(r=>{if(r.join(" ").toLowerCase().indexOf(q)>=0)out.push({label:r[0]+" · "+r[1],sub:"错因 · "+r[2],goto:"R16"});});
+ return out;
+};
+
+window.EXTRA_INIT=function(){
+ document.addEventListener("click",function(e){
+  const t=e.target;
+  const k=t.closest("[data-clk]");
+  if(k){
+   const a=k.dataset.clk;
+   if(a==="toggle"){
+    if(CLK.running){CLK.base=clkMs();CLK.running=false;}
+    else{if(CLK.base>=3600000)CLK.base=0;CLK.start=Date.now();CLK.running=true;CLK.done=false;}
+   }else if(a==="next"){
+    const seg=Math.min(2,Math.floor(clkMs()/1200000)+1);
+    CLK.base=seg*1200000;if(CLK.running)CLK.start=Date.now();
+    toast("已切到第 "+(seg+1)+" 段（策略推断，非官方分段）");
+   }else if(a==="reset"){
+    CLK={running:false,start:0,base:0,seg:0,done:false};toast("计时已重置");
+   }else if(a==="record"){
+    const inp=$("#scoreIn"),v=inp?parseInt(inp.value,10):NaN;
+    if(isNaN(v)||v<0||v>40){toast("请填入 0–40 之间的答对题数");return;}
+    if(!st.extra.log)st.extra.log=[];
+    st.extra.log.push({d:new Date().toISOString().slice(0,10),n:v});
+    if(st.extra.log.length>8)st.extra.log=st.extra.log.slice(-8);
+    save();toast("已记录 "+v+" / 40"+(v>=30?"，达到训练线":"，低于 30/40 训练线"));
+   }
+   render();return;
+  }
+  const c=t.closest("[data-case]");
+  if(c){
+   const v=c.dataset.case;
+   if(v==="again"){pickCases();render();return;}
+   const p=v.split(":");caseAns[+p[0]]=p[1];render();return;
+  }
+  const q=t.closest("[data-qt]");
+  if(q){qtFilter=q.dataset.qt;render();return;}
+ });
+};
+
+window.afterRender=function(){
+ const bar=$("#extraBar");
+ if(bar&&window.EXTRA_BUTTONS)bar.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.mode===st.mode));
+ paintClock();
+};
+
+
+const KEY="ielts-reading-v1";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+let st={cur:DATA[0].id,mode:"chapter",q:"",theme:"light",zh:true,pitOnly:false,
+        done:new Set(),ans:{},extra:{}};
+try{
+ const o=JSON.parse(localStorage.getItem(KEY)||"{}");
+ if(o.cur)st.cur=o.cur; if(o.mode)st.mode=o.mode; if(o.theme)st.theme=o.theme;
+ st.q=o.q||""; st.zh=o.zh!==false; st.pitOnly=!!o.pitOnly;
+ st.done=new Set(o.done||[]); st.ans=o.ans||{}; st.extra=o.extra||{};
+}catch(e){}
+function save(){
+ try{localStorage.setItem(KEY,JSON.stringify({cur:st.cur,mode:st.mode,q:st.q,theme:st.theme,zh:st.zh,
+   pitOnly:st.pitOnly,done:[...st.done],ans:st.ans,extra:st.extra}));}catch(e){}
+}
+function toast(m){const t=$("#toast");if(!t)return;t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),1900);}
+function say(t){
+ if(!("speechSynthesis" in window))return;
+ try{const u=new SpeechSynthesisUtterance(t);if(window.IELTS_pickVoice)window.IELTS_pickVoice(u);
+ u.rate=.92;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}
+}
+let tmpAns={},tmpList=[];
+function prog(){
+ const n=st.done.size,t=DATA.length;
+ const x=$("#progTxt");if(x)x.textContent=n+" / "+t+" 讲";
+ const b=$("#progBar");if(b)b.style.width=(t?n/t*100:0)+"%";
+}
+function nav(){
+ let h="",last="";
+ DATA.forEach((c,i)=>{
+  if(c.tag!==last){h+='<div class="group">'+esc(c.tag)+'</div>';last=c.tag;}
+  h+='<button class="nav'+(st.mode==="chapter"&&st.cur===c.id?" on":"")+'" data-goto="'+c.id+'"><span class="n">'+(i+1)+'</span><span>'+esc(c.title)+'</span>'+(st.done.has(c.id)?'<span class="tick">✓</span>':'')+'</button>';
+ });
+ const n=$("#nav");if(n)n.innerHTML=h;
+}
+function hero(){
+ const e=$("#hero");if(!e)return;
+ const m=st.mode,v=window.HERO_TEXT&&window.HERO_TEXT[m];
+ e.innerHTML='<h1>'+esc("阅读题型策略")+'</h1><p>'+(v||window.HERO_DEFAULT||"")+'</p>'+
+  '<div style="margin-top:9px">'+(window.HERO_PILLS||[]).map(p=>'<span class="pill">'+esc(p)+'</span>').join("")+'</div>';
+}
+function quizHTML(list,prefix,ephemeral){
+ return list.map((q,i)=>{
+  const key=prefix+"-"+i;
+  const rec=ephemeral?tmpAns[key]:st.ans[key];
+  let h='<div class="quiz" data-key="'+key+'"><div class="qh">'+esc(q.q)+'</div>';
+  if(q.t==="c"){
+   h+=(q.o||[]).map((o,j)=>{
+    let cls="opt";
+    if(rec){if(j===q.a)cls+=" right";else if(j===rec.i)cls+=" wrong";}
+    return '<button class="'+cls+'" data-opt="'+j+'" data-key="'+key+'" data-correct="'+q.a+'"'+
+      (ephemeral?' data-ephemeral="1"':'')+(rec?' disabled':'')+'>'+esc(o)+'</button>';
+   }).join("");
+  }else{
+   h+='<div class="blankrow"><input data-blank="'+key+'" placeholder="填写答案，多空用 / 分隔" value="'+esc(rec?rec.v:"")+'"'+(rec?' disabled':'')+'>'+
+     (rec?'':'<button class="mini wide" data-submit="'+key+'"'+(ephemeral?' data-ephemeral="1"':'')+'>提交</button>')+'</div>';
+  }
+  if(rec){
+   h+='<div class="fb'+(rec.ok?'':' no')+'" style="display:block"><b>'+(rec.ok?"正确":"再看解析")+'</b> · '+esc(q.e)+'</div>';
+  }
+  h+='<div class="minirow"><button class="mini wide" data-retry="'+key+'">↻ 重做本题</button></div></div>';
+  return h;
+ }).join("");
+}
+function renderChapter(){
+ const c=DATA.find(x=>x.id===st.cur)||DATA[0];
+ let h='<div class="sec"><h2>'+c.n+'. '+esc(c.title)+'</h2><div class="sub">'+esc(c.goal)+'</div>';
+ h+='<div class="lead"><strong>为什么考：</strong>'+esc(c.why)+'</div>';
+ if(!st.pitOnly){
+  h+='<h3 class="blk">规则与用法</h3><table><thead><tr><th>要点</th><th>说明</th><th>例证</th></tr></thead><tbody>';
+  c.rules.forEach(r=>{h+='<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td></tr>';});
+  h+='</tbody></table><h3 class="blk">例句（点 ▶ 朗读）</h3>';
+  c.ex.forEach(e=>{h+='<div class="ex"><div class="l"><div class="en">'+esc(e[0])+'</div>'+(st.zh?'<div class="zh">'+esc(e[1])+'</div>':'')+
+    '</div><button class="mini" data-say="'+esc(e[0])+'">▶</button></div>';});
+ }
+ h+='<h3 class="blk">易错对照</h3>';
+ c.pit.forEach(p=>{h+='<div class="pit"><div class="row"><div class="w">✗ '+esc(p[0])+'</div><div class="r">✓ '+esc(p[1])+'</div></div><div class="why">'+esc(p[2])+'</div></div>';});
+ h+='<h3 class="blk">即练</h3>'+quizHTML(c.quiz,c.id,false);
+ if(c.extra&&window.EXTRA_RENDER)h+=window.EXTRA_RENDER(c.extra);
+ const done=st.done.has(c.id);
+ h+='<div class="masterbar"><button class="bigbtn'+(done?' ghost':'')+'" data-master="'+c.id+'">'+(done?"✓ 已掌握（点击取消）":"标记本讲已掌握")+'</button>'+
+   '<span class="mstat">网页勾选仅作自查，不等于工作区题库的掌握度升级</span></div></div>';
+ $("#content").innerHTML=h;
+}
+function renderRandom(){
+ const pool=[];
+ DATA.forEach(c=>c.quiz.forEach((q,i)=>{if(q.t==="c")pool.push({q:q,key:c.id+"-"+i});}));
+ tmpList=[];tmpAns={};
+ const copy=pool.slice();
+ for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]];}
+ tmpList=copy.slice(0,8);
+ let h='<div class="sec"><h2>随机抽测 · 8 题</h2><div class="sub">临时抽测，<strong>不写入</strong>本页进度，也不影响工作区题库的 due 队列。</div>';
+ h+=quizHTML(tmpList.map(x=>x.q),"tmp",true);
+ h+='<div class="masterbar"><button class="bigbtn ghost" id="againBtn">再抽一组</button><span class="mstat">答完即显解析，可点「↻ 重做本题」</span></div></div>';
+ $("#content").innerHTML=h;
+}
+function renderSearch(term){
+ const q=term.toLowerCase();let hits=[];
+ DATA.forEach(c=>{
+  const hay=[c.title,c.goal,c.why].concat(c.rules.flat(),c.ex.flat(),c.pit.flat(),c.quiz.map(x=>x.q)).join(" ").toLowerCase();
+  if(hay.indexOf(q)>=0)hits.push({label:c.n+". "+c.title,sub:"章节 · "+c.tag,goto:c.id});
+ });
+ if(window.EXTRA_SEARCH)hits=hits.concat(window.EXTRA_SEARCH(q));
+ let h='<div class="sec"><h2>搜索「'+esc(term)+'」</h2><div class="sub">命中 '+hits.length+' 条 · 点结果跳转</div>';
+ h+=hits.length?hits.slice(0,120).map(x=>'<div class="hit" '+(x.goto?'data-goto="'+x.goto+'"':'data-mode="'+x.mode+'"')+'>'+esc(x.label)+'<span>'+esc(x.sub)+'</span></div>').join(""):'<div class="empty">没有命中，换个关键词试试</div>';
+ h+='</div>';
+ $("#content").innerHTML=h;
+}
+function render(){
+ document.documentElement.setAttribute("data-theme",st.theme||"light");
+ const tb=$("#themeBtn");if(tb)tb.textContent=st.theme==="dark"?"浅色":"深色";
+ nav();hero();prog();
+ $("#zhBtn")&&($("#zhBtn").textContent=st.zh?"隐藏中文":"显示中文");
+ $("#pitBtn")&&$("#pitBtn").classList.toggle("on",st.pitOnly);
+ const m=st.mode||"chapter";
+ if(window.EXTRA_VIEWS&&window.EXTRA_VIEWS[m])window.EXTRA_VIEWS[m]();
+ else if(m==="random")renderRandom();
+ else if(m==="search")renderSearch($("#q").value.trim());
+ else renderChapter();
+ if(window.afterRender)window.afterRender();
+}
+function setMode(m){st.mode=m;save();render();}
+document.addEventListener("click",function(e){
+ const t=e.target;
+ const g=t.closest("[data-goto]");if(g){st.cur=g.dataset.goto;st.mode="chapter";save();render();return;}
+ const md=t.closest("[data-mode]");if(md){setMode(md.dataset.mode);return;}
+ const s=t.closest("[data-say]");if(s){say(s.dataset.say);return;}
+ const o=t.closest("[data-opt]");
+ if(o){
+  const key=o.dataset.key,i=+o.dataset.opt,ok=i===+o.dataset.correct;
+  if(o.dataset.ephemeral==="1")tmpAns[key]={i:i,ok:ok};else{st.ans[key]={i:i,ok:ok};save();}
+  render();return;
+ }
+ const sb=t.closest("[data-submit]");
+ if(sb){
+  const key=sb.dataset.key,inp=document.querySelector('[data-blank="'+key+'"]');
+  const v=inp?inp.value.trim():"";
+  const src=(key.indexOf("tmp-")===0?tmpList:DATA.find(c=>key.indexOf(c.id+"-")===0).quiz);
+  const idx=key.indexOf("tmp-")===0?+key.split("-")[1]:+key.split("-").slice(1).join("-");
+  const item=key.indexOf("tmp-")===0?tmpList[idx].q:src[+key.split("-").pop()];
+  const want=(item.a||[]).map(x=>String(x).toLowerCase().replace(/[.\s]/g,""));
+  const got=v.toLowerCase().replace(/[.\s]/g,"").split("/").map(x=>x.trim());
+  /* 每个数组元素对应一个空；元素内部用 | 分隔可接受的等价写法 */
+  const ok=got.length===want.length&&want.every((w,j)=>w.split("|").indexOf(got[j])>=0);
+  if(sb.dataset.ephemeral==="1")tmpAns[key]={v:v,ok:ok};else{st.ans[key]={v:v,ok:ok};save();}
+  render();return;
+ }
+ const ms=t.closest("[data-master]");
+ if(ms){const id=ms.dataset.master;if(st.done.has(id))st.done.delete(id);else st.done.add(id);save();render();return;}
+ if(t.closest("#againBtn")){renderRandom();return;}
+});
+const eb=$("#extraBar");
+if(eb&&window.EXTRA_BUTTONS){
+ eb.innerHTML=window.EXTRA_BUTTONS.map(b=>'<button class="iconbtn" data-mode="'+b.mode+'" id="btn-'+b.mode+'" title="'+esc(b.title||"")+'">'+esc(b.label)+'</button>').join("");
+}
+$("#themeBtn")&&($("#themeBtn").onclick=()=>window.IELTS_setTheme(st.theme==="dark"?"light":"dark",false));
+$("#zhBtn")&&($("#zhBtn").onclick=()=>{st.zh=!st.zh;save();render();});
+$("#pitBtn")&&($("#pitBtn").onclick=()=>{st.pitOnly=!st.pitOnly;save();render();toast(st.pitOnly?"只看易错与练习":"显示全部内容");});
+$("#randBtn")&&($("#randBtn").onclick=()=>{const q=$("#q");if(q)q.value="";setMode("random");});
+$("#resetBtn")&&($("#resetBtn").onclick=()=>{if(!confirm("清空本页已掌握标记与答题记录？不影响工作区题库复习队列。"))return;st.done=new Set();st.ans={};st.extra={};save();render();toast("进度已重置");});
+$("#voiceSel")&&($("#voiceSel").onchange=e=>window.IELTS_setVoice(e.target.value));
+let _qt=null;
+$("#q")&&($("#q").oninput=()=>{clearTimeout(_qt);_qt=setTimeout(()=>{const v=$("#q").value.trim();st.q=v;if(v){st.mode="search";save();render();}else{st.mode="chapter";save();render();}},140);});
+if(window.EXTRA_INIT)window.EXTRA_INIT();
+render();
+
+/* ===== 交互协同层：主题 / 朗读口音 / 搜索 / 重做（2026-11-13 优化） ===== */
+(function(){
+ var p=new URLSearchParams(location.search);
+ var sc=p.get("sharecode");
+ var q=sc?"?sharecode="+encodeURIComponent(sc):"";
+ document.querySelectorAll("a.navlink").forEach(function(a){
+  var h=a.getAttribute("href"),i=h.indexOf("#");
+  a.href=i<0?h+q:h.slice(0,i)+q+h.slice(i);
+ });
+ var embed=p.get("embed")==="1";
+ if(embed)document.body.classList.add("embed");
+
+ /* 清理早期版本随机抽测误写入的临时答题记录 */
+ if(st.ans){
+  var dirty=false;
+  Object.keys(st.ans).forEach(function(k){if(k.indexOf("tmp-")===0){delete st.ans[k];dirty=true;}});
+  if(dirty){try{save();}catch(e){}}
+ }
+
+ /* 朗读口音：三个标签统一，由总览页广播 */
+ var V=p.get("voice");
+ if(!V||!/^en-(GB|US|AU)$/.test(V)){try{V=localStorage.getItem("ielts-hub-voice")||"en-GB";}catch(e){V="en-GB";}}
+ if(!/^en-(GB|US|AU)$/.test(V))V="en-GB";
+ window.IELTS_VOICE=V;window.IELTS_VOICES=[];
+ if(st.voice!==undefined)st.voice=V;
+ var vsel0=document.querySelector("#voiceSel");if(vsel0)vsel0.value=V;
+ function loadV(){try{window.IELTS_VOICES=(window.speechSynthesis&&speechSynthesis.getVoices())||[];}catch(e){window.IELTS_VOICES=[];}}
+ loadV();
+ if(window.speechSynthesis&&"addEventListener" in speechSynthesis)speechSynthesis.addEventListener("voiceschanged",loadV);
+ window.IELTS_pickVoice=function(u){
+  var v=window.IELTS_VOICE||"en-GB";u.lang=v;
+  var all=window.IELTS_VOICES||[],low=v.toLowerCase(),hit=null,i;
+  for(i=0;i<all.length;i++){if(all[i].lang&&all[i].lang.replace("_","-").toLowerCase().indexOf(low)===0){hit=all[i];break;}}
+  if(!hit)for(i=0;i<all.length;i++){if(all[i].lang&&all[i].lang.toLowerCase().indexOf("en")===0){hit=all[i];break;}}
+  if(hit)u.voice=hit;
+ };
+ function setVoice(v,silent){
+  if(!/^en-(GB|US|AU)$/.test(v))return;
+  window.IELTS_VOICE=v;
+  try{localStorage.setItem("ielts-hub-voice",v);}catch(e){}
+  if(st.voice!==undefined)st.voice=v;
+  var sel=document.querySelector("#voiceSel");if(sel)sel.value=v;
+  if(!silent){
+   if(embed&&window.parent!==window)try{window.parent.postMessage({type:"ielts-voice-request",voice:v},"*");}catch(e){}
+   try{toast("朗读口音已设为 "+v);}catch(e){}
+  }
+ }
+
+ /* 主题：子页改动同步总览，总览广播同步子页；按钮文案始终一致 */
+ function setTheme(v,fromHub){
+  if(v!=="dark"&&v!=="light")return;
+  st.theme=v;
+  document.documentElement.setAttribute("data-theme",v);
+  var b=document.querySelector("#themeBtn");if(b)b.textContent=v==="dark"?"浅色":"深色";
+  try{save();}catch(e){}
+  if(!fromHub&&embed&&window.parent!==window){
+   try{window.parent.postMessage({type:"ielts-theme-request",theme:v},"*");}catch(e){}
+  }
+ }
+ window.IELTS_setTheme=setTheme;
+
+ window.IELTS_setTheme=setTheme;
+ window.IELTS_setVoice=setVoice;
+ /* 「重做本题」：清除该题记录并重新渲染当前视图 */
+ document.addEventListener("click",function(e){
+  var b=e.target.closest&&e.target.closest("[data-retry]");
+  if(!b)return;
+  e.stopImmediatePropagation();e.preventDefault();
+  var box=b.closest(".quiz"),key=box&&box.dataset.key;
+  if(key&&st.ans){delete st.ans[key];try{save();}catch(err){}}
+  try{render();}catch(err){location.reload();}
+ });
+
+ window.addEventListener("message",function(e){
+  var d=e.data;
+  if(!d||typeof d!=="object")return;
+  if(d.type==="ielts-theme")setTheme(d.theme,true);
+  else if(d.type==="ielts-voice")setVoice(d.voice,true);
+  else if(d.type==="ielts-stop-speech"){try{speechSynthesis.cancel();}catch(err){}}
+  else if(d.type==="ielts-focus-search"){var i=document.querySelector("#q");if(i){i.focus();i.select();}}
+ });
+ document.addEventListener("keydown",function(e){
+  var t=(e.target&&e.target.tagName||"").toLowerCase();
+  if(e.key==="Escape"){
+   if(t==="input"){
+    e.target.value="";
+    if(st.q!==undefined)st.q="";
+    e.target.dispatchEvent(new Event("input",{bubbles:true}));
+    e.target.blur();
+   }else{try{speechSynthesis.cancel();}catch(err){}}
+   return;
+  }
+  if(["input","textarea","select"].indexOf(t)>=0)return;
+  if(e.key==="/"){e.preventDefault();var i=document.querySelector("#q");if(i)i.focus();return;}
+  if(e.key.toLowerCase()==="t"&&embed&&window.parent!==window){
+   try{window.parent.postMessage({type:"ielts-theme-request",theme:st.theme==="dark"?"light":"dark"},"*");}catch(err){}
+  }
+ });
+ setTheme(st.theme||"light",true);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>雅思对话背诵 · IELTS Dialogue Drill</title>
+<style>
+:root{
+  --bg:#f5f7fc; --panel:#ffffff; --ink:#18202f; --muted:#6c778d; --line:#e2e7f1;
+  --accent:#2f6feb; --accent-soft:#e9f0ff; --chip:#f0f3f9; --ok:#128a5c; --warn:#b96a06;
+  --shadow:0 1px 2px rgba(20,35,70,.05),0 8px 24px rgba(20,35,70,.06);
+}
+html[data-theme="dark"]{
+  --bg:#0f141d; --panel:#171e2a; --ink:#e7edf8; --muted:#98a5bb; --line:#2a3446;
+  --accent:#7aa5ff; --accent-soft:#1e2b45; --chip:#202a3b; --ok:#4ade80; --warn:#fbbf24;
+  --shadow:0 1px 2px rgba(0,0,0,.2),0 8px 24px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:16px;padding:12px 0;flex-wrap:wrap}
+.brand{font-weight:700;font-size:17px;letter-spacing:.2px;white-space:nowrap}
+.brand small{display:block;font-weight:400;font-size:11px;color:var(--muted);letter-spacing:.6px}
+.hd .spacer{flex:1}
+.modebar{display:flex;gap:4px;background:var(--chip);padding:4px;border-radius:10px}
+.modebar button{border:0;background:transparent;padding:6px 12px;border-radius:7px;cursor:pointer;font-size:13px;white-space:nowrap}
+.modebar button.on{background:var(--panel);color:var(--accent);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.iconbtn{border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:7px 11px;cursor:pointer;font-size:13px;white-space:nowrap}
+.iconbtn:hover{border-color:var(--accent)}
+.navlink{border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);border-radius:9px;padding:7px 11px;font-size:12.5px;white-space:nowrap;font-weight:600;text-decoration:none}
+.navlink:hover{background:var(--accent);color:#fff}
+body.embed .navlink{display:none}
+.progline{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted);white-space:nowrap}
+.bar{width:120px;height:6px;background:var(--chip);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .25s}
+.toolbar{display:flex;gap:8px;align-items:center;padding:0 0 11px;flex-wrap:wrap}
+.search{flex:1;min-width:200px;border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:8px 12px;outline:none}
+.search:focus{border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:250px 1fr;gap:22px;padding:20px 0 60px}
+aside{position:sticky;top:118px;align-self:start;max-height:calc(100vh - 140px);overflow:auto}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.sidetitle{font-size:11px;color:var(--muted);letter-spacing:1px;padding:14px 14px 6px;text-transform:uppercase}
+.cat{display:flex;width:100%;border:0;background:transparent;text-align:left;padding:10px 14px;cursor:pointer;gap:10px;align-items:center;border-radius:9px}
+.cat:hover{background:var(--chip)}
+.cat.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.cat .ico{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--chip);font-size:14px;flex:none}
+.cat.on .ico{background:var(--panel)}
+.cat .meta{margin-left:auto;font-size:11px;color:var(--muted);font-weight:400}
+.scenelist{padding:6px 8px 12px;border-top:1px solid var(--line)}
+.scenelist button{display:block;width:100%;border:0;background:transparent;text-align:left;padding:6px 8px;border-radius:7px;cursor:pointer;font-size:12.5px;color:var(--muted)}
+.scenelist button:hover{background:var(--chip);color:var(--ink)}
+.hero{padding:20px 22px;margin-bottom:18px}
+.hero h1{margin:0 0 6px;font-size:23px}
+.hero .scope{font-size:13px;color:var(--muted);margin:0 0 10px}
+.hero .intro{font-size:13.5px;margin:0}
+.pill{display:inline-block;font-size:11px;padding:2px 9px;border-radius:20px;background:var(--accent-soft);color:var(--accent);margin:0 6px 6px 0}
+details.bank{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:18px}
+details.bank summary{cursor:pointer;font-weight:600;font-size:14px}
+.bankgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin-top:12px}
+.bankgrid div{background:var(--chip);border-radius:8px;padding:8px 10px;font-size:13px}
+.bankgrid span{display:block;color:var(--muted);font-size:12px}
+.scene{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);margin-bottom:16px;overflow:hidden}
+.shead{display:flex;align-items:center;gap:10px;padding:13px 16px;cursor:pointer;background:var(--panel)}
+.shead:hover{background:var(--chip)}
+.snum{width:25px;height:25px;border-radius:7px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}
+.shead h3{margin:0;font-size:15px;font-weight:600;flex:1}
+.tag{font-size:11px;color:var(--muted);background:var(--chip);padding:3px 9px;border-radius:20px;white-space:nowrap}
+.sbody{border-top:1px solid var(--line);padding:4px 12px 12px}
+.line{display:flex;gap:10px;padding:10px 8px;border-radius:9px;align-items:flex-start;transition:background .2s}
+.line:hover{background:var(--chip)}
+.line.flash{animation:flash 1.6s ease}
+@keyframes flash{0%,100%{background:transparent}25%,70%{background:var(--accent-soft)}}
+.sp{width:26px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:11px;font-weight:700;flex:none;margin-top:2px}
+.sp.A{background:var(--accent-soft);color:var(--accent)}
+.sp.B{background:var(--chip);color:var(--muted)}
+.lmain{flex:1;min-width:0}
+.en{font-size:15px;line-height:1.6;letter-spacing:.1px}
+.zh{font-size:12.5px;color:var(--muted);margin-top:2px}
+.zh.hide{display:none}
+.lacts{display:flex;flex-direction:column;gap:5px;align-items:center;flex:none}
+.mini{border:1px solid var(--line);background:var(--panel);border-radius:7px;width:28px;height:26px;cursor:pointer;font-size:12px;line-height:1;display:grid;place-items:center}
+.mini:hover{border-color:var(--accent);color:var(--accent)}
+.mini.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.hide-en{background:var(--chip);color:transparent;border-radius:5px;padding:0 3px;cursor:pointer;user-select:none}
+.hide-en.revealed{background:transparent;color:inherit;padding:0;cursor:default}
+.blank{display:inline-block;min-width:62px;text-align:center;background:var(--accent-soft);color:transparent;border-bottom:2px solid var(--accent);border-radius:4px;cursor:pointer;user-select:none}
+.blank.revealed{background:transparent;color:var(--accent);border-bottom:1px dashed var(--accent);min-width:auto;padding:0 2px;cursor:default}
+.hint{font-size:12px;color:var(--muted);background:var(--chip);border-radius:9px;padding:9px 13px;margin-bottom:14px}
+.empty{padding:40px;text-align:center;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:14px}
+footer{border-top:1px solid var(--line);background:var(--panel);padding:26px 0 46px;font-size:13px;color:var(--muted)}
+footer h4{color:var(--ink);font-size:14px;margin:0 0 8px}
+footer ul{margin:0 0 16px;padding-left:20px}
+footer li{margin-bottom:5px}
+.note{background:var(--accent-soft);border-radius:10px;padding:11px 14px;color:var(--ink);margin-bottom:14px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--panel);padding:9px 16px;border-radius:9px;font-size:13px;z-index:99;opacity:0;pointer-events:none;transition:opacity .25s}
+.toast.show{opacity:1}
+@media(max-width:860px){
+  .grid{grid-template-columns:1fr;gap:14px}
+  aside{position:static;max-height:none;display:flex;gap:10px;overflow:auto}
+  aside .panel{flex:none;width:230px}
+  .scenelist{display:none}
+  .hd{gap:8px}.progline{order:5;width:100%}.toolbar{padding-top:8px}
+  .hero{padding:16px}
+}
+
+/* === 手机端布局优化（移动端优先补丁，置于所有规则之后） === */
+@media(max-width:760px){
+  html,body{overflow-x:hidden}
+  header{position:sticky;top:0}
+  .hd{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:6px;padding:7px 0}
+  .hd::-webkit-scrollbar{display:none}
+  .brand{flex:none;font-size:14px;max-width:42vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .brand small{display:none}
+  .hd .progline,.progline{display:none}
+  .iconbtn,.navlink,.sectab,.mini{flex:none;padding:6px 8px;font-size:11.5px}
+  .navlink{font-size:11.5px}
+  .spacer{display:none}
+  .toolbar{flex-wrap:wrap;gap:6px;padding-top:8px}
+  .search{flex:1 1 100%;min-width:0;width:100%;order:-1}
+  .timer{flex:1 1 100%;order:0;justify-content:flex-start;gap:7px;padding:7px 10px}
+  .timer .clock{font-size:18px}
+  select.sel,.tabbar select{flex:none;max-width:46vw}
+  .grid{grid-template-columns:1fr!important;gap:12px;padding:12px 0 48px}
+  aside{position:static!important;max-height:96px!important;overflow-x:auto!important;overflow-y:hidden!important;display:flex!important;gap:7px!important;align-items:flex-start;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  aside::-webkit-scrollbar{display:none}
+  aside .panel{flex:none!important;width:auto!important;min-width:132px;max-width:70vw;padding:6px 8px}
+  aside .sidetitle{padding:3px 6px 5px}
+  aside .nav{padding:5px 7px;font-size:11.5px;white-space:nowrap}
+  aside .nav .n{width:20px;height:19px;font-size:10px}
+  .card,.hero,.sec{padding:13px 15px!important;border-radius:11px}
+  .card h2{font-size:15.5px}
+  .card h3{font-size:13.5px}
+  .passage,.script,.model{font-size:13.5px;line-height:1.78;overflow-wrap:anywhere;word-break:break-word;white-space:pre-wrap}
+  .stem,.q .stem{font-size:13.2px;overflow-wrap:anywhere}
+  .opts{font-size:12.5px}
+  .ans{font-size:12.8px;padding:9px 11px}
+  .acts{gap:5px}
+  .chart,table{border-collapse:collapse;width:100%;display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .chart th,.chart td,table th,table td{white-space:nowrap;padding:6px 8px;font-size:12px}
+  .wordgrid,.pairgrid,.bankgrid,.chiprow{grid-template-columns:1fr!important}
+  .sectabs{gap:5px}
+  .sub{gap:6px;padding:9px 0}
+  .sub .pill{font-size:11px}
+  .toast{bottom:14px;font-size:12px}
+  /* 防止表格/长内容撑开网格，避免手机端显示不全 */
+  .grid>*,main,aside,.panel,.card,.sec,.hero{min-width:0!important;max-width:100%!important}
+  table,.chart{max-width:100%!important}
+  .passage,.script,.model,.stem,.q .stem{overflow-wrap:anywhere!important;word-break:break-word!important}
+}
+
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="hd">
+   <div class="brand">雅思对话背诵<small>IELTS DIALOGUE DRILL · 6 类 / 66 场景</small></div>
+   <div class="spacer"></div>
+   <a class="navlink" target="_top" href="index.html#dialogues">返回总览 ↑</a>
+   <div class="modebar" id="modes">
+     <button data-mode="both" class="on">对照</button>
+     <button data-mode="recite">背诵</button>
+     <button data-mode="cloze">挖空</button>
+   </div>
+   <button class="iconbtn" id="zhBtn">隐藏中文</button>
+   <button class="iconbtn" id="themeBtn">深色</button>
+   <div class="progline"><span id="prog">0 / 0</span><span class="bar"><i id="progbar"></i></span></div>
+  </div>
+  <div class="toolbar">
+   <input class="search" id="q" placeholder="搜索英文 / 中文 / 场景名，例如 refund、延误、check in">
+   <button class="iconbtn" id="randBtn">随机抽查</button>
+   <button class="iconbtn" id="foldBtn">全部收起</button>
+   <button class="iconbtn" id="resetBtn">重置进度</button>
+  </div>
+ </div>
+</header>
+
+<div class="wrap grid">
+ <aside>
+  <div class="panel">
+   <div class="sidetitle">对话类别</div>
+   <div id="cats"></div>
+   <div class="scenelist" id="scenelist"></div>
+  </div>
+ </aside>
+ <main>
+  <div id="hero"></div>
+  <div id="hint"></div>
+  <div id="content"></div>
+ </main>
+</div>
+
+<footer>
+ <div class="wrap">
+  <div class="note"><strong>三 Tab 站点：</strong>本页是「对话背诵」标签页；总览页 <code>index.html</code> 另有「发音教程」与「语法通关」两个标签，点顶部标签切换；三页进度各自独立存于浏览器本地，但同域同源，之前在同一链接下产生的勾选记录仍会保留。<br><strong>原创声明：</strong>全部对话由本学习工作区按雅思官方考试范围原创编写，<strong>不是官方真题、不是官方评分材料</strong>，也不代表考试会考到相同内容。材料登记为 <code>S9</code>。事实性依据均已标注来源编号，未标注的策略与例句属「通识/推断」。</div>
+  <h4>范围依据（官方来源）</h4>
+  <ul>
+   <li>听力 Part 1–2 为日常社会情境（两人对话 / 单人陈述），Part 3–4 为教育与培训情境；共 4 部分 40 题，录音只播一次，题目顺序与录音信息顺序一致 <code>[S2 §What's in the IELTS Listening paper?]</code> <code>[S2 §Summary]</code>。</li>
+   <li>填空题常有字数限制，例如 NO MORE THAN TWO WORDS AND/OR A NUMBER；超出字数不给分，连字符词算一词 <code>[S2 §Question type 4]</code>。故本材料特意在数字、姓名拼写、日期、价格处安排练习。</li>
+   <li>口语 Part 1 为熟悉话题（家庭、工作、学习、兴趣），4–5 分钟；Part 2 给 1 分钟准备、需连续说 2 分钟；Part 3 为更抽象深入的讨论，4–5 分钟 <code>[S5 §Parts 1–3]</code>。</li>
+   <li>阅读 3 个 section、40 题、60 分钟，文本面向非专业读者、至少一篇含详细逻辑论证 <code>[S3 §Summary]</code>。</li>
+   <li>2026 年中起 IELTS 不再提供纸笔考试、全面机考；考查技能与成绩解释不变 <code>[S7 §Updates to IELTS test delivery]</code>。</li>
+  </ul>
+  <h4>背诵方法（3 步，按掌握度门槛）</h4>
+  <ul>
+   <li>对照模式通读一遍 → 背诵模式看中文说英文，逐句点开核对 → 挖空模式补关键词。</li>
+   <li>每句能不看提示复述后勾选右侧「已背」；进度存本地浏览器，换设备不共享。</li>
+   <li>次日回到「随机抽查」做一次召回；说不出的句子取消勾选，隔天再背。</li>
+  </ul>
+  <h4>来源清单</h4>
+  <ul>
+   <li><code>S2</code> <a href="https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-listening" target="_blank" rel="noopener">IELTS Academic: Listening test format</a></li>
+   <li><code>S3</code> <a href="https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-reading" target="_blank" rel="noopener">IELTS Academic: Reading test format</a></li>
+   <li><code>S5</code> <a href="https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-speaking" target="_blank" rel="noopener">IELTS Academic: Speaking test format</a></li>
+   <li><code>S6</code> <a href="https://ielts.org/scores" target="_blank" rel="noopener">IELTS scoring in detail</a>（目标配额依据，见学习计划）</li>
+   <li><code>S7</code> <a href="https://ielts.org/news-and-insights/updates-to-ielts-test-delivery" target="_blank" rel="noopener">Updates to IELTS test delivery</a></li>
+   <li><code>S9</code> 本网页对话材料（原创，本地路径 <code>ielts-study/dialogues/index.html</code>）</li>
+  </ul>
+ </div>
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const DATA = [
+{
+ id:"travel", name:"旅游 Travel", ico:"✈",
+ scope:"听力 Part 1–2 日常社会情境 [S2 §What's in the IELTS Listening paper?] · 口语 Part 1 熟悉话题 / Part 2 个人经历 [S5 §Parts 1–3]",
+ intro:"从订票到退房一条线走完。刻意放入姓名拼写、日期、价格、房号、平台号——这些正是听力填空题最常考的信息类型。",
+ bank:[["I'd like to book a return flight to...","我想订一张去……的往返机票"],["Could you spell that for me?","能拼一下吗？"],["Is breakfast included in the rate?","房价含早餐吗？"],["I'm afraid there's a problem with...","恐怕……有点问题"],["Could I have a late check-out?","可以延迟退房吗？"],["How much is the entrance fee?","门票多少钱？"],["Could you recommend something local?","能推荐点当地特色吗？"],["I'd like to make a complaint about...","我想投诉……"]],
+ scenes:[
+  {t:"订机票 Booking a flight",tag:"L Part 1",lines:[
+   ["A","Good morning, I'd like to book a return flight to Edinburgh for next Friday.","早上好，我想订下周五去爱丁堡的往返机票。"],
+   ["B","Certainly. Could I have your full name and the date you'd like to come back?","好的，请告诉我全名和返程日期。"],
+   ["A","It's Emma Clarke, C-L-A-R-K-E, and I'm coming back on the twenty-second.","我叫 Emma Clarke，C-L-A-R-K-E，22 号回来。"],
+   ["B","There's a direct flight at nine fifteen for a hundred and forty pounds, or a cheaper one with a stopover.","九点一刻有直飞，140 镑；也有便宜一点的中转航班。"]]},
+  {t:"改签与票价 Changing a booking",tag:"L Part 1",lines:[
+   ["A","I'm afraid I need to change my return date to the twenty-fourth.","恐怕我得把返程日期改到 24 号。"],
+   ["B","Let me see. There's a thirty-pound change fee, plus any difference in fare.","我查一下，改签费 30 镑，另补票价差额。"],
+   ["A","Is the morning departure still available, and does it include checked baggage?","早班还有位吗？含托运行李吗？"],
+   ["B","Yes, one twenty-kilo bag is included; extra luggage is fifteen pounds per bag.","含一件 20 公斤行李；超出的每件 15 镑。"]]},
+  {t:"值机与行李 Check-in and baggage",tag:"L Part 1",lines:[
+   ["A","Here's my passport and booking reference. Can I have an aisle seat, please?","这是护照和订票号，可以给我靠走道的座位吗？"],
+   ["B","Of course. Have you packed your bags yourself, and does anyone else have access to them?","可以。行李是您自己收拾的吗？有没有别人接触过？"],
+   ["A","Yes, I packed them myself. I have one suitcase and a small carry-on.","是的，我自己收拾的。一个托运箱加一个小随身包。"],
+   ["B","Your bag is eighteen kilos, so that's fine. Boarding starts at gate twelve at ten to nine.","箱子 18 公斤，没问题。8 点 50 在 12 号登机口开始登机。"]]},
+  {t:"安检与登机 Security and boarding",tag:"L Part 2",lines:[
+   ["A","Excuse me, is this the queue for the security check?","请问这是安检排队处吗？"],
+   ["B","It is. Please remove your laptop and any liquids over a hundred millilitres.","是的，请取出笔记本电脑，超过 100 毫升的液体也要拿出来。"],
+   ["A","Now boarding passengers in rows one to twenty. Please have your boarding pass ready.","现在请 1 到 20 排的旅客登机，请准备好登机牌。"],
+   ["B","Sorry, I'm in row twenty-four. Should I wait for the next announcement?","不好意思，我是 24 排，要等下一次广播吗？"]]},
+  {t:"酒店电话预订 Hotel reservation by phone",tag:"L Part 1",lines:[
+   ["A","I'd like to reserve a double room for three nights from the fourteenth of June.","我想预订 6 月 14 日起三晚的双人房。"],
+   ["B","Would you prefer a room with a sea view? That's an extra twelve pounds a night.","要海景房吗？每晚加 12 镑。"],
+   ["A","Is breakfast included, and is there free Wi-Fi in the rooms?","含早餐吗？房间有免费无线网络吗？"],
+   ["B","Breakfast is included until ten, and Wi-Fi is free throughout the building.","早餐含在内，供应到 10 点；全楼免费无线网络。"]]},
+  {t:"入住登记 Checking in",tag:"L Part 1",lines:[
+   ["A","I have a reservation under the name of Clarke, for three nights.","我用 Clarke 的名字订了三晚。"],
+   ["B","Could I see your passport and a credit card for the incidental deposit?","请出示护照，并给一张信用卡做杂费押金。"],
+   ["A","What time is check-out, and where exactly is the lift?","几点退房？电梯具体在哪儿？"],
+   ["B","Check-out is eleven, and the lift is just past the reception on your left.","11 点退房；电梯在前台往前走、您左手边。"]]},
+  {t:"房间问题与客房服务 Room problems",tag:"L Part 1",lines:[
+   ["A","I'm calling from room three-oh-seven. The air conditioning isn't working.","我是 307 房，空调不制冷。"],
+   ["B","I do apologise. I'll send someone up, or we can move you to a different room.","非常抱歉，我派人上去，或者给您换一间房。"],
+   ["A","Could I also have two extra towels and a wake-up call at six thirty?","能再送两条毛巾吗？另外 6 点半叫醒。"],
+   ["B","Of course. The towels will be with you in ten minutes.","当然，毛巾 10 分钟内送到。"]]},
+  {t:"问路与指路 Asking for directions",tag:"L Part 2",lines:[
+   ["A","Excuse me, how do I get to the castle from here? Is it within walking distance?","请问从这里怎么去城堡？走路能到吗？"],
+   ["B","Go straight along this road, take the second turning on the left, and you'll see it opposite the bank.","沿这条路直走，第二个路口左转，就在银行对面。"],
+   ["A","Roughly how long will that take?","大概要走多久？"],
+   ["B","About fifteen minutes on foot, or you can take the number eight bus, which stops right outside.","步行约 15 分钟，也可以坐 8 路公交，门口就有一站。"]]},
+  {t:"景点购票与导览 Attraction tickets",tag:"L Part 2",lines:[
+   ["A","Two adult tickets, please. Is there a student discount?","买两张成人票，有学生优惠吗？"],
+   ["B","Students pay eight pounds fifty with a valid ID; the standard price is twelve.","凭有效证件学生票 8 镑 50，普通票 12 镑。"],
+   ["A","When does the next guided tour start, and how long does it last?","下一场导览几点开始？多长时间？"],
+   ["B","It starts at quarter past two and lasts about fifty minutes. Photography isn't allowed inside.","2 点 15 开始，约 50 分钟；馆内禁止拍照。"]]},
+  {t:"餐厅点餐与当地菜 Local food",tag:"S Part 1",lines:[
+   ["A","Could we have a table for two by the window, please?","可以给我们一张靠窗的两人桌吗？"],
+   ["B","Certainly. Would you like to see the menu or the set lunch?","当然。要看菜单还是今日套餐？"],
+   ["A","What would you recommend for someone who doesn't eat meat?","对不吃肉的人有什么推荐？"],
+   ["B","The mushroom risotto is very popular, and the soup comes with fresh bread.","蘑菇烩饭很受欢迎，汤还配新鲜面包。"]]},
+  {t:"购物与失物 Souvenirs and lost property",tag:"L Part 1",lines:[
+   ["A","I'm looking for a small souvenir, preferably something made locally.","我想买个小纪念品，最好是本地手工的。"],
+   ["B","These scarves are made by a local workshop. They're twenty-five pounds each.","这些围巾是本地工坊做的，每条 25 镑。"],
+   ["A","Actually, I've lost my wallet. Has anyone handed one in?","其实我钱包丢了，有人捡到交过来吗？"],
+   ["B","Could you describe it? I'll check the lost property register for you.","能描述一下吗？我帮您查失物登记。"]]},
+  {t:"退房与投诉 Check-out and complaint",tag:"L Part 1",lines:[
+   ["A","I'd like to check out, but there's a charge on my bill I don't recognise.","我要退房，但账单上有一项费用我不认得。"],
+   ["B","That's for the minibar. Let me check the date and remove it if it's an error.","那是迷你吧消费。我核对一下日期，如果是误收就取消。"],
+   ["A","I'd also like to make a formal complaint about the noise last night.","我还想正式投诉昨晚的噪音。"],
+   ["B","I'm sorry about that. I'll ask the manager to contact you by email today.","很抱歉，我会请经理今天邮件联系您。"]]}
+ ]
+},
+{
+ id:"daily", name:"日常生活 Daily Life", ico:"⌂",
+ scope:"听力 Part 1–2 日常社会情境 [S2 §What's in the IELTS Listening paper?] · 口语 Part 1 家庭 / 工作 / 学习 / 兴趣 [S5 §Part 1 – Introduction and interview]",
+ intro:"覆盖租房、购物、就医、银行、邮局、邻里。数字、地址、拼写、时间高度密集，对应填空题的信息定位。",
+ bank:[["How much is the rent per month?","月租多少？"],["Does the rent include bills?","房租包水电吗？"],["I'd like to return this, please.","我想退掉这个。"],["Do I need to make an appointment?","需要预约吗？"],["Could you say that again more slowly?","能慢一点再说一遍吗？"],["What are your opening hours?","你们的营业时间是？"],["I'm just looking, thanks.","我随便看看，谢谢。"],["It's a bit out of my price range.","有点超出我的预算。"]],
+ scenes:[
+  {t:"租房看房 Viewing a flat",tag:"L Part 1",lines:[
+   ["A","The flat has two bedrooms, a small kitchen and a shared garden.","这套房有两间卧室、一个小厨房和共用花园。"],
+   ["B","How much is the rent per calendar month, and does it include bills?","每月租金多少？包水电吗？"],
+   ["A","It's nine hundred and fifty pounds, with water included but not electricity.","950 镑，含水费，不含电费。"],
+   ["B","Is it furnished, and how soon could I move in?","带家具吗？最快什么时候能入住？"]]},
+  {t:"租约与押金 Tenancy and deposit",tag:"L Part 1",lines:[
+   ["A","The contract is for twelve months, with a one-month deposit.","合同签 12 个月，押金一个月房租。"],
+   ["B","Is the deposit protected, and what notice do I need to give?","押金有托管保障吗？退租要提前多久通知？"],
+   ["A","It's held in a government scheme, and we ask for one month's notice.","押金由政府认证机构托管，提前一个月通知即可。"],
+   ["B","Could I have a copy of the inventory before I sign?","签字前能给我一份物品清单吗？"]]},
+  {t:"水电与宽带 Utilities and broadband",tag:"L Part 1",lines:[
+   ["A","I'd like to set up an account for electricity and gas at my new address.","我想为新住址开通电和燃气账户。"],
+   ["B","Could I have your postcode and the date you moved in?","请提供邮编和入住日期。"],
+   ["A","It's SW1A 2AA, and I moved in on the third of May.","邮编 SW1A 2AA，5 月 3 日入住。"],
+   ["B","We'll send an engineer on Tuesday between eight and twelve, and broadband takes five working days.","周二 8 点到 12 点派工程师上门；宽带需 5 个工作日。"]]},
+  {t:"超市购物 At the supermarket",tag:"L Part 2",lines:[
+   ["A","Excuse me, where would I find the dairy section?","请问乳制品区在哪儿？"],
+   ["B","It's at the back, next to the frozen food. Are you looking for anything else?","在最里面，冷冻食品旁边。还找别的吗？"],
+   ["A","These are on offer, but the label says the price is different.","这些在促销，但价签价格不一样。"],
+   ["B","Let me check that for you. It's two for three pounds with a loyalty card.","我帮您核对，会员卡是 3 镑两件。"]]},
+  {t:"退换货 Returns and refunds",tag:"L Part 1",lines:[
+   ["A","I'd like to return this jumper. It's the wrong size.","我想退这件毛衣，尺码不对。"],
+   ["B","Do you have the receipt? We can exchange it or give you a refund within twenty-eight days.","有收据吗？28 天内可以换货或退款。"],
+   ["A","I'd prefer a refund, if that's possible.","可以的话我想退款。"],
+   ["B","Of course. The money will go back to your card within three to five working days.","好的，3 到 5 个工作日退回原卡。"]]},
+  {t:"餐厅订位与点餐 Restaurant booking",tag:"L Part 1",lines:[
+   ["A","I'd like to book a table for four at seven thirty on Saturday.","我想订周六 7 点半的四人桌。"],
+   ["B","Under what name, and do you have any dietary requirements?","请问订位姓名？有忌口吗？"],
+   ["A","It's under Patel, and one guest is allergic to nuts.","订在 Patel 名下，有一位对坚果过敏。"],
+   ["B","Noted. We'll hold the table for fifteen minutes after your booking time.","已记录，订位时间后为您保留 15 分钟。"]]},
+  {t:"看医生 At the doctor's",tag:"L Part 1",lines:[
+   ["A","I've had a sore throat and a slight fever since Monday.","我从周一起喉咙痛，还有点低烧。"],
+   ["B","Any other symptoms? Are you taking any medication at the moment?","还有别的症状吗？目前在服药吗？"],
+   ["A","Just a headache. I'm not on any regular medication.","只是头痛，没有长期用药。"],
+   ["B","Rest, drink plenty of fluids, and come back if it lasts more than a week.","多休息、多喝水；超过一周再来复诊。"]]},
+  {t:"药店与处方 At the pharmacy",tag:"L Part 1",lines:[
+   ["A","I'd like to collect a prescription for Ms Clarke, please.","我来取 Clarke 女士的处方药。"],
+   ["B","Could you confirm her date of birth and address?","请核对出生日期和地址。"],
+   ["A","The fourteenth of March, nineteen ninety-eight, twenty-two Bridge Street.","1998 年 3 月 14 日，桥街 22 号。"],
+   ["B","Take one tablet twice a day after food, and finish the whole course.","每天两次、每次一片，饭后服用，吃完整个疗程。"]]},
+  {t:"银行开户 Opening a bank account",tag:"L Part 1",lines:[
+   ["A","I'd like to open a current account as an international student.","我是国际学生，想开一个活期账户。"],
+   ["B","You'll need your passport, a student letter and proof of address.","需要护照、学生证明和住址证明。"],
+   ["A","Is there a monthly fee, and can I set up a standing order?","有月费吗？能设置定期转账吗？"],
+   ["B","The student account is free, and you can set up standing orders in the app.","学生账户免费，可在 App 里设置定期转账。"]]},
+  {t:"邮局与快递 Post office and parcel",tag:"L Part 1",lines:[
+   ["A","I'd like to send this parcel to Manchester, preferably by tracked delivery.","我想把这个包裹寄到曼彻斯特，最好用可追踪服务。"],
+   ["B","It's four pounds eighty for second class, or six twenty for next-day tracked.","二等邮寄 4 镑 80，次日达可追踪 6 镑 20。"],
+   ["A","How long will second class take, and is there compensation if it's lost?","二等要多久？丢了有赔偿吗？"],
+   ["B","Usually three working days, with compensation up to twenty pounds.","通常 3 个工作日，最高赔 20 镑。"]]},
+  {t:"邻里与社区 Neighbours and community",tag:"S Part 1",lines:[
+   ["A","Hi, I've just moved in next door. I hope the noise didn't disturb you.","你好，我刚搬到隔壁，希望没吵到你。"],
+   ["B","Not at all. By the way, the recycling bins are collected on Thursdays.","完全没有。对了，回收桶每周四来收。"],
+   ["A","That's useful to know. Is there a residents' group I could join?","这个很有用，有居民群可以加吗？"],
+   ["B","Yes, there's a community meeting at the library on the first Monday of each month.","有，每月第一个周一在图书馆开社区会。"]]},
+  {t:"Part 1 日常作息 Daily routine",tag:"S Part 1",lines:[
+   ["A","What does a typical weekday look like for you?","你平时工作日一般怎么过？"],
+   ["B","I usually get up around seven, study in the morning and work part-time in the afternoon.","我一般 7 点起，上午学习，下午兼职。"],
+   ["A","And what do you like to do in the evenings?","晚上喜欢做什么？"],
+   ["B","I tend to cook, then go for a short walk. I'd say I'm more of a morning person.","我一般做饭，然后散会儿步。我算比较早起型的人。"]]}
+ ]
+},
+{
+ id:"transport", name:"交通 Transport", ico:"▤",
+ scope:"听力 Part 1–2 日常社会情境 [S2 §What's in the IELTS Listening paper?] · 口语 Part 3 抽象讨论 [S5 §Part 3 – Discussion]",
+ intro:"把问路、购票、换乘、延误、行李、通勤政策串成一条线。时刻表与费用数字密集，适合练听力速记。",
+ bank:[["Which platform does it leave from?","从哪个站台发车？"],["Is this the right stop for...?","去……是在这站下吗？"],["The train has been delayed by...","列车晚点……"],["Could you drop me off at...?","能在……让我下车吗？"],["Is there a direct service?","有直达车吗？"],["How often do the buses run?","公交多久一班？"],["I'd like a single / return ticket.","我要单程 / 往返票。"],["In my view, the main issue is...","我认为主要问题在于……"]],
+ scenes:[
+  {t:"问路与公交 Asking for the bus",tag:"L Part 1",lines:[
+   ["A","Excuse me, which bus goes to the railway station?","请问哪路公交去火车站？"],
+   ["B","The number twelve, from the stop just across the road. It runs every ten minutes.","马路对面的 12 路，每 10 分钟一班。"],
+   ["A","How many stops is it, and can I pay by contactless card?","坐几站？能刷非接触卡吗？"],
+   ["B","About six stops, roughly fifteen minutes. Yes, just tap on when you get on.","约 6 站、15 分钟。可以，上车刷一下就行。"]]},
+  {t:"买火车票 Buying a train ticket",tag:"L Part 1",lines:[
+   ["A","A return ticket to Oxford, please, travelling today.","买一张今天去牛津的往返票。"],
+   ["B","Would you like an off-peak return? It's eighteen forty instead of twenty-six.","要非高峰往返吗？18 镑 40，比 26 镑便宜。"],
+   ["A","What time does the last train back leave?","末班回程车几点开？"],
+   ["B","Twenty past nine from platform four, but it doesn't run on Sundays.","9 点 20 从 4 号站台发车，但周日没有这班。"]]},
+  {t:"车站改签与延误 Delays",tag:"L Part 2",lines:[
+   ["A","We apologise for the delay to the ten fifteen service to Bristol.","很抱歉，10 点 15 分开往布里斯托的列车晚点。"],
+   ["B","Excuse me, will I still make my connection at Reading?","请问还能赶上雷丁的换乘吗？"],
+   ["A","The connection has been held for ten minutes, and a replacement bus is available.","换乘车已延后 10 分钟等待，另有替代大巴。"],
+   ["B","Can I get a refund if I decide not to travel?","如果我决定不走，可以退款吗？"]]},
+  {t:"地铁换乘 Underground interchange",tag:"L Part 2",lines:[
+   ["A","Which line should I take for the museum, and do I need to change?","去博物馆坐哪条线？要换乘吗？"],
+   ["B","Take the Central line eastbound, then change at Tottenham Court Road to the Northern line.","坐中央线往东，在托特纳姆法院路换北线。"],
+   ["A","How many stops after the change?","换乘后坐几站？"],
+   ["B","Three. Mind the gap between the train and the platform, please.","三站。请注意列车与站台之间的空隙。"]]},
+  {t:"公交报站与票务 On the bus",tag:"L Part 2",lines:[
+   ["A","Next stop: High Street. This bus terminates at the bus station.","下一站高街，本车终点为公交总站。"],
+   ["B","Sorry, is this where I get off for the library?","请问去图书馆是在这站下吗？"],
+   ["A","One more stop, actually. The library is a two-minute walk from there.","还要再坐一站，图书馆从那儿走两分钟。"],
+   ["B","Thanks. Do I need to tap off as well on this route?","谢谢，这条线下车也要刷卡吗？"]]},
+  {t:"出租车与网约车 Taxi and ride-hailing",tag:"L Part 1",lines:[
+   ["A","Could you take me to the Hilton on Park Road, please?","请送我去公园路的希尔顿酒店。"],
+   ["B","Sure. Is there anywhere you'd like me to avoid? The ring road is quite busy.","好。有要避开的路线吗？环路很堵。"],
+   ["A","How long will it take, and roughly what will it cost?","大概多久、多少钱？"],
+   ["B","About twenty minutes, twelve to fifteen pounds, depending on traffic.","约 20 分钟，12 到 15 镑，看路况。"]]},
+  {t:"租车与还车 Car hire",tag:"L Part 1",lines:[
+   ["A","I'd like to hire a compact car for four days, starting on the ninth.","我想从 9 号起租一辆小型车，四天。"],
+   ["B","Do you want the additional insurance? It reduces the excess to a hundred pounds.","要加购保险吗？可以把免赔额降到 100 镑。"],
+   ["A","Is mileage unlimited, and what time must I return it?","里程不限吗？几点还车？"],
+   ["B","Unlimited mileage, and it needs to be back by five, with a full tank.","里程不限，5 点前还车，油箱加满。"]]},
+  {t:"机场接送 Airport transfer",tag:"L Part 1",lines:[
+   ["A","Where does the airport shuttle leave from, and how often?","机场班车在哪儿发车？多久一班？"],
+   ["B","From bay three outside arrivals, every twenty minutes until eleven at night.","到达层外 3 号车位，每 20 分钟一班，到晚上 11 点。"],
+   ["A","How long is the journey to Terminal Two?","到 2 号航站楼要多久？"],
+   ["B","Around thirty-five minutes, but allow an hour during rush hour.","约 35 分钟，高峰期请预留一小时。"]]},
+  {t:"行李超重与广播 Excess baggage",tag:"L Part 2",lines:[
+   ["A","Your bag is twenty-four kilos; the allowance is twenty. There's a forty-pound excess charge.","您的箱子 24 公斤，限额 20 公斤，需付 40 镑超重费。"],
+   ["B","Could I move a few things into my hand luggage instead?","我能把一些东西挪到随身行李里吗？"],
+   ["A","Attention please: the gate for flight BA two-four-seven has changed to gate nine.","请注意：BA247 航班登机口改至 9 号。"],
+   ["B","Did they say gate nine or gate nineteen?","刚才是说 9 号还是 19 号口？"]]},
+  {t:"停车与加油 Parking and petrol",tag:"L Part 1",lines:[
+   ["A","How much is parking for the whole day in this car park?","这个停车场停一整天多少钱？"],
+   ["B","Six pounds fifty before nine a.m., or nine pounds after that. Machines take cards only.","早 9 点前 6 镑 50，之后 9 镑；机器只收卡。"],
+   ["A","Is the petrol station open twenty-four hours?","加油站 24 小时营业吗？"],
+   ["B","The pumps are, but the shop closes at ten. Diesel is pump number four.","加油机是，但商店 10 点关门。柴油在 4 号枪。"]]},
+  {t:"骑行与步行 Cycling and walking",tag:"S Part 1",lines:[
+   ["A","Is there a cycle lane along the river, and can I hire a bike nearby?","沿河有自行车道吗？附近能租车吗？"],
+   ["B","Yes, there's a docking station at the bridge; the first thirty minutes are free.","有，桥头有租车点，前 30 分钟免费。"],
+   ["A","Do you cycle to work yourself?","你自己骑车上班吗？"],
+   ["B","I do in summer, though I'd rather walk when the weather's poor.","夏天骑，不过天气差时我更愿意走路。"]]},
+  {t:"Part 3 城市交通讨论 City transport",tag:"S Part 3",lines:[
+   ["A","Do you think cities should invest more in public transport?","你认为城市该加大对公共交通的投入吗？"],
+   ["B","Definitely. In my view, the main issue is reliability rather than the number of lines.","当然。我认为主要问题在可靠性，而不是线路数量。"],
+   ["A","What about charging drivers to enter the city centre?","那对进入市中心的车辆收费呢？"],
+   ["B","It can reduce congestion, but only if affordable alternatives exist first.","能缓解拥堵，但前提是先有可负担的替代方案。"]]}
+ ]
+},
+{
+ id:"study", name:"学习与校园 Study", ico:"✎",
+ scope:"听力 Part 3–4 教育与培训情境 [S2 §What's in the IELTS Listening paper?] · 口语 Part 3 抽象讨论 [S5 §Part 3 – Discussion]",
+ intro:"对应听力 Part 3 的多人讨论与 Part 4 的学术独白。场景含选课、导师面谈、图书馆、小组分工、延期申请。",
+ bank:[["I'd like to enquire about...","我想咨询一下……"],["Could I have an extension on...?","……能延期吗？"],["I'm not entirely convinced that...","我不太认同……"],["Could you clarify what you mean by...?","能解释一下您说的……吗？"],["Shall we divide the work between us?","我们分工一下？"],["According to the reading,...","根据阅读材料……"],["On the whole, I'd argue that...","总体来说，我认为……"],["I'll send you the notes afterwards.","我之后把笔记发给你。"]],
+ scenes:[
+  {t:"选课咨询 Course enrolment",tag:"L Part 3",lines:[
+   ["A","I'd like to enquire about the optional modules for second-year students.","我想咨询二年级的选修模块。"],
+   ["B","You need to choose two, and the deadline is the thirtieth of September.","要选两门，截止日期 9 月 30 日。"],
+   ["A","Is there a prerequisite for the research methods module?","研究方法模块有先修要求吗？"],
+   ["B","Yes, you must have passed the introductory statistics course.","有，须已通过统计学导论。"]]},
+  {t:"导师面谈 Tutor meeting",tag:"L Part 3",lines:[
+   ["A","I'm a bit concerned about the structure of my essay.","我对论文结构有点担心。"],
+   ["B","Your argument is clear, but the evidence in section two needs to be stronger.","论点清楚，但第二部分的证据需要加强。"],
+   ["A","Should I narrow the topic down, or add more case studies?","我该缩小题目，还是增加案例？"],
+   ["B","I'd narrow it. A focused question is easier to answer within two thousand words.","建议缩小题目，问题聚焦更容易在 2000 字内说清。"]]},
+  {t:"图书馆办证 Library registration",tag:"L Part 1",lines:[
+   ["A","I'd like to register for a library card as a new student.","我是新生，想办借书证。"],
+   ["B","Bring your student ID and a proof of address; it takes about five minutes.","带学生证和住址证明，大约 5 分钟办完。"],
+   ["A","How many books can I borrow at one time?","一次能借几本？"],
+   ["B","Undergraduates can borrow eight for three weeks, and renew twice online.","本科生可借 8 本、借期三周，可在线续借两次。"]]},
+  {t:"续借与罚款 Renewals and fines",tag:"L Part 1",lines:[
+   ["A","This book is two days overdue. How much is the fine?","这本书逾期两天，罚款多少？"],
+   ["B","It's twenty pence a day for standard loans, but a pound a day for reserved items.","普通借阅每天 20 便士，预约书每天 1 镑。"],
+   ["A","Can I renew it now, or has someone else reserved it?","现在能续借吗？还是已被别人预约？"],
+   ["B","It has been reserved, so I'm afraid it needs to come back today.","已被预约，恐怕今天必须归还。"]]},
+  {t:"小组讨论 Group discussion",tag:"L Part 3",lines:[
+   ["A","Shall we divide the presentation into three parts?","我们把展示分成三部分？"],
+   ["B","I'm not entirely convinced. Wouldn't it flow better if one person covered the background?","我不太同意。如果由一个人讲背景，会不会更连贯？"],
+   ["A","Fair point. So I'll do the background, you take the data, and Sam covers the conclusion.","有道理。那我讲背景，你讲数据，Sam 讲结论。"],
+   ["B","Agreed. Let's meet on Thursday at two to rehearse the timing.","同意。周四 2 点碰头排练一下时间。"]]},
+  {t:"实验室与机房 Lab and computer room",tag:"L Part 3",lines:[
+   ["A","Remember to sign in before using the equipment and wear safety glasses.","使用设备前请登记并戴护目镜。"],
+   ["B","Is the data already loaded onto the shared drive?","数据已上传到共享盘了吗？"],
+   ["A","Yes, but the software licence expires at the end of the month.","上传了，但软件许可月底到期。"],
+   ["B","I'll back up the results to my own storage as well, just in case.","我也会把结果另存一份，以防万一。"]]},
+  {t:"考试与复习安排 Exams and revision",tag:"L Part 3",lines:[
+   ["A","When is the exam timetable published, and where can I find my room?","考试时间表什么时候公布？在哪儿查考场？"],
+   ["B","It goes up on the noticeboard on Monday; seats are listed alphabetically.","周一贴公告栏，座位按姓氏字母排。"],
+   ["A","Are we allowed to bring a dictionary or handwritten notes?","能带词典或手写笔记吗？"],
+   ["B","Only a plain calculator; notes must be left outside the hall.","只能带普通计算器，笔记须留在考场外。"]]},
+  {t:"延期申请 Extension request",tag:"L Part 3",lines:[
+   ["A","I'd like to request a short extension on the coursework due on Friday.","周五到期的作业，我想申请短期延期。"],
+   ["B","Extensions are only granted for documented reasons. Have you contacted student support?","延期须有证明材料。你联系过学生支持中心吗？"],
+   ["A","I have a medical certificate covering the last ten days.","我有覆盖最近十天的医疗证明。"],
+   ["B","Then submit the form, and you'll normally get five extra working days.","那请提交表格，通常可延长 5 个工作日。"]]},
+  {t:"社团与活动 Clubs and events",tag:"L Part 2",lines:[
+   ["A","The hiking club meets every Saturday at eight outside the main gate.","徒步社每周六 8 点在正门集合。"],
+   ["B","Is there a membership fee, and do I need my own equipment?","有会费吗？要自备装备吗？"],
+   ["A","It's ten pounds a term, and boots can be borrowed from the sports centre.","每学期 10 镑，登山靴可向体育中心借。"],
+   ["B","Sign-ups for the next trip close on the twentieth, so don't leave it too late.","下次活动 20 号截止报名，别拖到最后。"]]},
+  {t:"课程反馈 Course feedback",tag:"L Part 3",lines:[
+   ["A","On the whole, were the lectures useful for your assignment?","总体来说，讲座对作业有帮助吗？"],
+   ["B","Very much so, though I'd have preferred more practical examples.","很有帮助，不过我更希望多一些实操例子。"],
+   ["A","That's useful feedback. Anything about the pace of the course?","这个反馈很有用。课程节奏方面呢？"],
+   ["B","According to the reading, the theory is dense; a slower pace would help.","阅读材料里理论密度较大，放慢一点会更好。"]]}
+ ]
+},
+{
+ id:"work", name:"工作与职场 Work", ico:"▣",
+ scope:"听力 Part 1 / Part 3 社会与培训情境 [S2 §What's in the IELTS Listening paper?] · 口语 Part 1 工作话题 [S5 §Part 1 – Introduction and interview]",
+ intro:"覆盖面试、排班、会议、电话留言、客户投诉、绩效反馈。电话场景尤其贴近听力 Part 1 的信息填空。",
+ bank:[["Could you hold on a moment?","能稍等一下吗？"],["I'm calling to enquire about...","我打电话是想咨询……"],["Would it be possible to swap shifts?","可以换个班吗？"],["I'll pass the message on.","我会转达留言。"],["Could you send that in writing?","能书面发给我吗？"],["I'd like to raise a concern about...","我想提出一个关于……的顾虑。"],["Overall, I'm happy with...","总体上我对……满意。"],["I've attached the document for you.","文件我已附上。"]],
+ scenes:[
+  {t:"求职面试 Job interview",tag:"S Part 1",lines:[
+   ["A","Could you tell me a little about your previous experience?","能介绍一下你之前的工作经历吗？"],
+   ["B","I worked part-time in a bookshop for two years, mostly handling customers and stock.","我在书店兼职两年，主要负责接待顾客和库存。"],
+   ["A","What would you say is your main strength?","你认为自己最大的优势是什么？"],
+   ["B","I'd say I'm reliable under pressure, and I pick up new systems fairly quickly.","我在压力下稳定可靠，学新系统也比较快。"]]},
+  {t:"入职第一天 First day",tag:"L Part 1",lines:[
+   ["A","Welcome aboard. Here's your pass; it also opens the staff room.","欢迎加入。这是你的门禁卡，也能开员工休息室。"],
+   ["B","Thanks. Where do I sign in, and what time is the team briefing?","谢谢。在哪签到？团队简报几点？"],
+   ["A","Sign in at reception, and the briefing starts at nine thirty in room two.","在前台签到，9 点半在 2 号室开简报。"],
+   ["B","Is there a dress code I should know about?","有着装要求吗？"]]},
+  {t:"排班与调班 Rota and shift swap",tag:"L Part 1",lines:[
+   ["A","Could I swap my Saturday shift with someone? I have an exam that morning.","周六的班能跟人换一下吗？我那天上午有考试。"],
+   ["B","Let me check the rota. Anna's on Sunday, so she might agree to a straight swap.","我看下排班表。Anna 周日上班，她可能愿意直接对换。"],
+   ["A","That would be perfect. Do I need to fill in a form?","那太好了，需要填表吗？"],
+   ["B","Just email the manager once you've both confirmed.","两人确认后给经理发封邮件就行。"]]},
+  {t:"会议安排 Arranging a meeting",tag:"L Part 1",lines:[
+   ["A","I'm calling to arrange a meeting about the new timetable.","我打电话是想约个会讨论新时间表。"],
+   ["B","Would Tuesday at eleven suit you, or is the afternoon easier?","周二 11 点方便吗？还是下午更好？"],
+   ["A","Afternoon works better. Could we use the smaller meeting room?","下午更好。能用小会议室吗？"],
+   ["B","It's booked until three, so let's say three fifteen, and I'll send a calendar invite.","小会议室订到 3 点，那就 3 点 15，我发日程邀请。"]]},
+  {t:"电话留言 Phone message",tag:"L Part 1",lines:[
+   ["A","I'm afraid Mr Patel is in a meeting. Can I take a message?"," Patel 先生正在开会，需要留言吗？"],
+   ["B","Yes, could you ask him to call Sarah Hughes about the delivery, before four?","麻烦请他 4 点前给 Sarah Hughes 回电，关于送货的事。"],
+   ["A","Could you spell your surname and give me the number?","能拼一下姓氏、留个号码吗？"],
+   ["B","H-U-G-H-E-S, and the number is oh-two-seven, double four, six-one-nine.","H-U-G-H-E-S，号码 027 44 619。"]]},
+  {t:"客户咨询与投诉 Customer complaint",tag:"L Part 1",lines:[
+   ["A","I'd like to raise a concern about an order that hasn't arrived.","我想反映一个订单一直没到的问题。"],
+   ["B","I'm sorry about that. Could I have the order number and the date you placed it?","很抱歉，请提供订单号和下单日期。"],
+   ["A","It's A-X three-nine-two, placed on the sixth of May.","订单号 AX392，5 月 6 日下单。"],
+   ["B","I'll trace it and offer either a replacement or a full refund within two days.","我会追查，并在两天内提供补发或全额退款。"]]},
+  {t:"请假与病假 Taking leave",tag:"L Part 1",lines:[
+   ["A","I'm afraid I won't be in tomorrow; I've come down with a fever.","恐怕明天不能来上班了，我发烧了。"],
+   ["B","Thanks for letting me know. Could you send in a sick note if it's more than three days?","谢谢告知。超过三天的话，能补交病假条吗？"],
+   ["A","Of course. I'll finish the report tonight so the deadline isn't affected.","当然。我今晚把报告写完，不影响截止日期。"],
+   ["B","Appreciated. Just keep us updated and don't worry about the meeting.","谢谢。随时告知情况，会议不用挂心。"]]},
+  {t:"绩效反馈 Performance feedback",tag:"L Part 3",lines:[
+   ["A","Overall, we're very happy with your progress this quarter.","总体上，我们对你这季度的进展很满意。"],
+   ["B","Thank you. Where would you say I could improve most?","谢谢。您觉得我最需要改进的是哪方面？"],
+   ["A","Perhaps delegating small tasks, so you're not doing everything yourself.","也许是分派一些小任务，别什么都自己做。"],
+   ["B","That's fair. I'll try handing over the weekly summary to a colleague.","说得对，我会试着把周报交给同事。"]]},
+  {t:"远程办公 Remote working",tag:"S Part 3",lines:[
+   ["A","Do you work from home at all, and do you find it productive?","你有在家办公吗？效率如何？"],
+   ["B","Two days a week. It's efficient for focused work, though I miss face-to-face discussion.","每周两天。适合需要专注的工作，不过会想念面对面讨论。"],
+   ["A","What's the biggest drawback, in your opinion?","你认为最大的缺点是什么？"],
+   ["B","On the whole, it's the blurred boundary between work and personal time.","总体来说，是工作与生活的界限变模糊。"]]},
+  {t:"离职与推荐信 Leaving and reference",tag:"L Part 1",lines:[
+   ["A","I'm handing in my notice; my last day will be the thirtieth of June.","我提交辞呈，最后工作日是 6 月 30 日。"],
+   ["B","That's a shame, but I understand. Would you like a written reference?","很遗憾，不过我理解。需要书面推荐信吗？"],
+   ["A","Yes, please. Could it mention the inventory project I led?","需要，能提一下我负责的库存项目吗？"],
+   ["B","Of course. We'll arrange a handover meeting in your final week.","当然。最后一周我们安排交接会。"]]}
+ ]
+},
+{
+ id:"social", name:"社交与抽象话题 Social & Part 3", ico:"☷",
+ scope:"口语 Part 1 熟悉话题、Part 2 个人长回合、Part 3 抽象讨论 [S5 §Parts 1–3]",
+ intro:"从邀约闲聊过渡到观点讨论。Part 3 要给出立场、理由、让步，别只回答一句；每句都可直接改写成自己的答题素材。",
+ bank:[["Would you like to join us?","要不要一起？"],["I'd love to, but I'm afraid I can't.","我很想去，但恐怕不行。"],["I'm quite into...","我挺喜欢……"],["It depends, really.","其实要看情况。"],["There are two sides to it.","这件事有两面。"],["A good example would be...","一个好例子是……"],["I'd say that's largely because...","我想主要是因为……"],["That said, I can see why some people...","话虽如此，我也能理解有些人……"]],
+ scenes:[
+  {t:"发出邀请与婉拒 Invitations",tag:"S Part 1",lines:[
+   ["A","We're having a few people over on Saturday. Would you like to join us?","周六我们请几位朋友来家里，你要一起吗？"],
+   ["B","I'd love to, but I'm afraid I'm away that weekend.","我很想去，但那个周末我不在。"],
+   ["A","No problem. Shall we arrange something for the following week instead?","没关系，那下周约一次？"],
+   ["B","That suits me much better. Text me the details once you've decided.","那样更好，定好了发我信息。"]]},
+  {t:"聚会与介绍 At a party",tag:"S Part 1",lines:[
+   ["A","Hi, I don't think we've met. I'm Daniel, a colleague of Mia's.","你好，我们好像没见过。我是 Daniel，Mia 的同事。"],
+   ["B","Nice to meet you. How do you know the host?","很高兴认识你，你怎么认识主人的？"],
+   ["A","We were at university together. Have you tried the soup?","我们是大学同学。你尝过汤了吗？"],
+   ["B","Not yet, though I've heard it's excellent.","还没，不过听说很不错。"]]},
+  {t:"兴趣爱好 Hobbies",tag:"S Part 1",lines:[
+   ["A","Do you have any hobbies you'd like to spend more time on?","有什么爱好想多花点时间吗？"],
+   ["B","I'm quite into photography, but I barely have time for it these days.","我挺喜欢摄影，不过最近几乎没时间。"],
+   ["A","What got you interested in it in the first place?","最初是怎么感兴趣的？"],
+   ["B","My uncle lent me an old camera when I was twelve, and it just stuck.","12 岁时叔叔借我一台旧相机，后来就一直喜欢。"]]},
+  {t:"天气与节日 Weather and festivals",tag:"S Part 1",lines:[
+   ["A","What's the weather like in your hometown at this time of year?","这个季节你家乡天气怎样？"],
+   ["B","It's fairly mild, though it can get quite wet in November.","挺温和，不过 11 月雨水多。"],
+   ["A","And is there a festival you particularly enjoy?","有特别喜欢的节日吗？"],
+   ["B","Definitely the spring fair; the whole town turns out for it.","当然是春季集市，全镇人都会去。"]]},
+  {t:"志愿服务 Volunteering",tag:"S Part 3",lines:[
+   ["A","Do you think young people should be encouraged to volunteer?","应该鼓励年轻人做志愿吗？"],
+   ["B","Generally yes, though I'd argue it shouldn't feel compulsory.","总体应该，但我认为不该变成强制。"],
+   ["A","What do people gain from it, in your view?","你觉得能收获什么？"],
+   ["B","A good example would be confidence: you have to work with people you'd never otherwise meet.","比如自信：你得和平时完全不会接触的人合作。"]]},
+  {t:"科技与沟通 Technology",tag:"S Part 3",lines:[
+   ["A","Has technology changed the way people communicate?","科技改变了人们的沟通方式吗？"],
+   ["B","Enormously. It's quicker, though I'd say conversations have become shorter.","改变很大。更快了，但我觉得对话也变短了。"],
+   ["A","Is that necessarily a bad thing?","这一定是坏事吗？"],
+   ["B","Not necessarily. That said, I can see why older people miss long phone calls.","不一定。不过我理解为什么长辈会怀念长时间打电话。"]]},
+  {t:"城市生活与交通政策 City life",tag:"S Part 3",lines:[
+   ["A","Why do you think so many people move to large cities?","为什么这么多人搬去大城市？"],
+   ["B","I'd say that's largely because of job opportunities and better transport links.","我想主要是因为工作机会和更便利的交通。"],
+   ["A","And what's the main downside?","主要弊端呢？"],
+   ["B","There are two sides to it, but housing costs are probably the biggest pressure.","这事有两面，但住房成本大概是最大压力。"]]},
+  {t:"环境保护 Environment",tag:"S Part 3",lines:[
+   ["A","Should individuals or governments take more responsibility for the environment?","环保更该由个人还是政府负责？"],
+   ["B","It depends, really. Individuals can cut waste, but only governments can change infrastructure.","其实要看情况。个人能减少浪费，但只有政府能改造基础设施。"],
+   ["A","What change would make the biggest difference?","哪项改变影响最大？"],
+   ["B","In my view, cheaper and more reliable public transport would be the turning point.","我认为更便宜可靠的公共交通才是转折点。"]]},
+  {t:"媒体与阅读 Media and reading",tag:"S Part 3",lines:[
+   ["A","Do you prefer reading news online or in print?","你更喜欢线上还是纸质看新闻？"],
+   ["B","Online for speed, but print for anything I want to think carefully about.","求快用线上，需要细想的内容看纸质。"],
+   ["A","Do you think people read less than they used to?","你觉得人们比过去读得少了吗？"],
+   ["B","Less in long form, certainly; in total volume, I suspect they read more than ever.","长文肯定少了；但总量我怀疑比以往更多。"]]},
+  {t:"代际差异 Generation gap",tag:"S Part 3",lines:[
+   ["A","Do younger and older generations have different attitudes to work?","年轻一代和老一辈对工作的态度不同吗？"],
+   ["B","To some extent. Younger people tend to change jobs more often, and expect flexibility.","某种程度上是。年轻人换工作更频繁，也更期待弹性。"],
+   ["A","Is that a source of conflict in the workplace?","这会在职场引发冲突吗？"],
+   ["B","Occasionally, but I'd say it's more about different assumptions than real disagreement.","偶尔会，但我认为更多是前提不同，而非真正分歧。"]]}
+ ]
+}
+];
+
+const KEY="ielts-dialogue-drill-v1";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+function loadDone(){
+ try{ const v=JSON.parse(localStorage.getItem(KEY+".done")||"[]"); return new Set(Array.isArray(v)?v:[]); }
+ catch(e){ return new Set(); }
+}
+let st={
+ cat:0, mode:"both", showZh:true, theme:"light", q:"",
+ done:loadDone(), collapsed:new Set(), revealed:new Set()
+};
+try{ st.theme=localStorage.getItem(KEY+".theme")||"light"; }catch(e){}
+document.documentElement.dataset.theme=st.theme;
+
+const total=DATA.reduce((n,c)=>n+c.scenes.reduce((m,s)=>m+s.lines.length,0),0);
+const totalScenes=DATA.reduce((n,c)=>n+c.scenes.length,0);
+const STOP=new Set(["about","after","before","could","would","should","there","their","which","where","because","really","please","thanks","sorry","today","tomorrow","morning","evening","anything","something","everything","through","between","without"]);
+
+function save(){
+ try{
+  localStorage.setItem(KEY+".done",JSON.stringify([...st.done]));
+  localStorage.setItem(KEY+".theme",st.theme);
+ }catch(e){ toast("本地存储不可用，进度不会保留"); }
+}
+function toast(msg){
+ const t=$("#toast"); t.textContent=msg; t.classList.add("show");
+ clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove("show"),2200);
+}
+function speak(text){
+ if(!("speechSynthesis" in window)){ toast("当前浏览器不支持朗读"); return; }
+ const u=new SpeechSynthesisUtterance(String(text).replace(/<[^>]+>/g,""));
+ u.rate=0.9; u.pitch=1;
+ if(window.IELTS_pickVoice)window.IELTS_pickVoice(u);else u.lang="en-GB";
+ speechSynthesis.speak(u);
+}
+function cloze(text,rk){
+ const parts=text.split(" ");
+ const cand=[];
+ parts.forEach((w,i)=>{
+  const clean=w.replace(/[^A-Za-z'-]/g,"");
+  if(clean.length>=5 && /^[A-Za-z]/.test(w) && !STOP.has(clean.toLowerCase())) cand.push(i);
+ });
+ const pick=cand.filter((_,i)=>i%2===0).slice(0,3);
+ if(!pick.length) return esc(text);
+ return parts.map((w,i)=>pick.includes(i)
+   ? '<span class="blank'+(st.revealed.has(rk+":"+i)?" revealed":"")+'" data-w="'+esc(w)+'" data-rk="'+rk+":"+i+'">'+(st.revealed.has(rk+":"+i)?esc(w):"______")+'</span>'
+   : esc(w)).join(" ");
+}
+function lineHtml(ci,si,li,line){
+ const key=ci+":"+si+":"+li;
+ const [sp,en,zh]=line;
+ let enHtml;
+ const rk=key+":"+st.mode;
+ if(st.mode==="recite") enHtml='<span class="hide-en'+(st.revealed.has(rk)?" revealed":"")+'" data-rk="'+rk+'">'+esc(en)+'</span>';
+ else if(st.mode==="cloze") enHtml=cloze(en,rk);
+ else enHtml=esc(en);
+ const isDone=st.done.has(key);
+ return '<div class="line" data-key="'+key+'">'
+  +'<span class="sp '+sp+'">'+sp+'</span>'
+  +'<div class="lmain"><div class="en" data-en="'+esc(en)+'">'+enHtml+'</div>'
+  +'<div class="zh'+(st.showZh?"":" hide")+'">'+esc(zh)+'</div></div>'
+  +'<div class="lacts">'
+   +'<button class="mini speak" title="朗读本句">▶</button>'
+   +'<button class="mini chk'+(isDone?" done":"")+'" title="标记已背">'+(isDone?"✓":"○")+'</button>'
+  +'</div></div>';
+}
+function matched(cat,scene){
+ if(!st.q.trim()) return true;
+ const q=st.q.trim().toLowerCase();
+ if(scene.t.toLowerCase().includes(q)) return true;
+ return scene.lines.some(l=>(l[1]+" "+l[2]).toLowerCase().includes(q));
+}
+function render(){
+ // header
+ $("#prog").textContent=st.done.size+" / "+total;
+ $("#progbar").style.width=(total?st.done.size/total*100:0)+"%";
+ $("#zhBtn").textContent=st.showZh?"隐藏中文":"显示中文";
+ $("#themeBtn").textContent=st.theme==="dark"?"浅色":"深色";
+ document.querySelectorAll("#modes button").forEach(b=>b.classList.toggle("on",b.dataset.mode===st.mode));
+ document.querySelector(".brand small").textContent="IELTS DIALOGUE DRILL · "+DATA.length+" 类 / "+totalScenes+" 场景 / "+total+" 句";
+
+ // sidebar
+ $("#cats").innerHTML=DATA.map((c,i)=>{
+  const n=c.scenes.reduce((m,s)=>m+s.lines.length,0);
+  return '<button class="cat'+(i===st.cat?" on":"")+'" data-cat="'+i+'">'
+   +'<span class="ico">'+c.ico+'</span><span>'+esc(c.name)+'</span>'
+   +'<span class="meta">'+c.scenes.length+' 场景</span></button>';
+ }).join("");
+ const cat=DATA[st.cat];
+ $("#scenelist").innerHTML=cat.scenes.map((s,i)=>'<button data-jump="'+i+'">'+(i+1)+". "+esc(s.t)+"</button>").join("");
+
+ $("#hero").innerHTML='<div class="hero panel"><h1>'+cat.ico+" "+esc(cat.name)+'</h1>'
+  +'<p class="scope">'+esc(cat.scope)+'</p><p class="intro">'+esc(cat.intro)+'</p>'
+  +'<div style="margin-top:10px"><span class="pill">'+cat.scenes.length+' 个场景</span>'
+  +'<span class="pill">'+cat.scenes.reduce((m,s)=>m+s.lines.length,0)+' 句对话</span>'
+  +'<span class="pill">原创材料 S9</span></div></div>'
+  +'<details class="bank" open><summary>高频句型库（'+cat.bank.length+' 条，可折叠）</summary>'
+  +'<div class="bankgrid">'+cat.bank.map(p=>'<div>'+esc(p[0])+'<span>'+esc(p[1])+'</span></div>').join("")+'</div></details>';
+
+ const hints={
+  both:"对照模式：中英全显。先通读一遍，把不认识的表达挑出来。",
+  recite:"背诵模式：英文已遮挡。看中文说出英文，再点灰色条逐句核对。",
+  cloze:"挖空模式：关键词被挖掉。先口头补全，再点空白处显示答案。"
+ };
+ $("#hint").innerHTML='<div class="hint">'+hints[st.mode]+'　｜　点 ▶ 逐句朗读，点 ✓ 记已背，进度自动保存。</div>';
+
+ const scenes=cat.scenes.map((s,si)=>({s,si})).filter(o=>matched(cat,o.s));
+ if(!scenes.length){ $("#content").innerHTML='<div class="empty">没有匹配的场景。换个关键词试试。</div>'; return; }
+ $("#content").innerHTML=scenes.map(({s,si})=>{
+  const key=st.cat+":s"+si;
+  const closed=st.q.trim()?false:st.collapsed.has(key);
+  return '<section class="scene" id="scene-'+si+'">'
+   +'<div class="shead" data-fold="'+key+'"><span class="snum">'+(si+1)+'</span>'
+   +'<h3>'+esc(s.t)+'</h3><span class="tag">'+esc(s.tag)+'</span>'
+   +'<button class="mini scene-speak" title="朗读整个场景">▶</button>'
+   +'<span class="tag" style="padding:3px 7px">'+(closed?"展开":"收起")+'</span></div>'
+   +'<div class="sbody"'+(closed?' style="display:none"':'')+'>'
+   +s.lines.map((l,li)=>lineHtml(st.cat,si,li,l)).join("")+'</div></section>';
+ }).join("");
+}
+function foldAll(){
+ const cat=DATA[st.cat], all=cat.scenes.map((_,i)=>st.cat+":s"+i);
+ const shouldClose=all.some(k=>!st.collapsed.has(k));
+ st.collapsed=new Set(shouldClose?all:[]);
+ $("#foldBtn").textContent=shouldClose?"全部展开":"全部收起";
+ render();
+}
+function randomDrill(){
+ const pool=[];
+ DATA.forEach((c,ci)=>c.scenes.forEach((s,si)=>s.lines.forEach((l,li)=>{
+  if(!st.done.has(ci+":"+si+":"+li)) pool.push([ci,si,li,l[1]]);
+ })));
+ if(!pool.length){ toast("全部句子已标记已背，可重置进度再来一轮"); return; }
+ const pick=pool[Math.floor(Math.random()*pool.length)];
+ st.cat=pick[0]; st.q=""; $("#q").value="";
+ st.collapsed=new Set(); $("#foldBtn").textContent="全部收起";
+ render();
+ requestAnimationFrame(()=>{
+  const el=document.querySelector('.line[data-key="'+pick[0]+":"+pick[1]+":"+pick[2]+'"]');
+  if(el){ el.scrollIntoView({behavior:"smooth",block:"center"}); el.classList.add("flash"); }
+  toast("随机抽查 · 第 "+(pick[1]+1)+" 场景 / 第 "+(pick[2]+1)+" 句");
+ });
+}
+
+document.addEventListener("click",e=>{
+ const catBtn=e.target.closest(".cat");
+ if(catBtn){ st.cat=+catBtn.dataset.cat; st.collapsed=new Set(); $("#foldBtn").textContent="全部收起"; render(); window.scrollTo({top:0,behavior:"smooth"}); return; }
+ const jump=e.target.closest("[data-jump]");
+ if(jump){ const i=+jump.dataset.jump; st.collapsed.delete(st.cat+":s"+i); render(); document.getElementById("scene-"+i)?.scrollIntoView({behavior:"smooth",block:"start"}); return; }
+ const modeBtn=e.target.closest("#modes button");
+ if(modeBtn){ st.mode=modeBtn.dataset.mode; render(); return; }
+ const fold=e.target.closest("[data-fold]");
+ if(fold && !e.target.closest(".scene-speak")){
+  const k=fold.dataset.fold;
+  if(st.collapsed.has(k)) st.collapsed.delete(k); else st.collapsed.add(k);
+  render(); return;
+ }
+ const speakScene=e.target.closest(".scene-speak");
+ if(speakScene){ e.stopPropagation(); if("speechSynthesis" in window) speechSynthesis.cancel();
+  speakScene.closest(".scene").querySelectorAll(".en").forEach(n=>speak(n.dataset.en)); return; }
+ const blank=e.target.closest(".blank");
+ if(blank && !blank.classList.contains("revealed")){ st.revealed.add(blank.dataset.rk); blank.textContent=blank.dataset.w; blank.classList.add("revealed"); return; }
+ const hidden=e.target.closest(".hide-en");
+ if(hidden && !hidden.classList.contains("revealed")){ st.revealed.add(hidden.dataset.rk); hidden.classList.add("revealed"); return; }
+ const sp=e.target.closest(".speak");
+ if(sp){ if("speechSynthesis" in window) speechSynthesis.cancel(); speak(sp.closest(".line").querySelector(".en").dataset.en); return; }
+ const chk=e.target.closest(".chk");
+ if(chk){
+  const key=chk.closest(".line").dataset.key;
+  if(st.done.has(key)) st.done.delete(key); else st.done.add(key);
+  save(); render(); return;
+ }
+});
+let _qt=null;
+$("#q").addEventListener("input",e=>{ clearTimeout(_qt); const v=e.target.value; _qt=setTimeout(()=>{st.q=v;render();},120); });
+$("#zhBtn").addEventListener("click",()=>{ st.showZh=!st.showZh; render(); });
+$("#themeBtn").addEventListener("click",()=>window.IELTS_setTheme(st.theme==="dark"?"light":"dark",false));
+$("#foldBtn").addEventListener("click",foldAll);
+$("#randBtn").addEventListener("click",randomDrill);
+$("#resetBtn").addEventListener("click",()=>{
+ if(!confirm("清空全部已背标记？此操作只影响本浏览器的进度。")) return;
+ st.done=new Set(); st.revealed=new Set(); save(); render(); toast("进度已重置");
+});
+render();
+/* ===== 交互协同层：主题 / 朗读口音 / 搜索 / 重做（2026-11-13 优化） ===== */
+(function(){
+ var p=new URLSearchParams(location.search);
+ var sc=p.get("sharecode");
+ var q=sc?"?sharecode="+encodeURIComponent(sc):"";
+ document.querySelectorAll("a.navlink").forEach(function(a){
+  var h=a.getAttribute("href"),i=h.indexOf("#");
+  a.href=i<0?h+q:h.slice(0,i)+q+h.slice(i);
+ });
+ var embed=p.get("embed")==="1";
+ if(embed)document.body.classList.add("embed");
+
+ /* 清理早期版本随机抽测误写入的临时答题记录 */
+ if(st.ans){
+  var dirty=false;
+  Object.keys(st.ans).forEach(function(k){if(k.indexOf("tmp-")===0){delete st.ans[k];dirty=true;}});
+  if(dirty){try{save();}catch(e){}}
+ }
+
+ /* 朗读口音：三个标签统一，由总览页广播 */
+ var V=p.get("voice");
+ if(!V||!/^en-(GB|US|AU)$/.test(V)){try{V=localStorage.getItem("ielts-hub-voice")||"en-GB";}catch(e){V="en-GB";}}
+ if(!/^en-(GB|US|AU)$/.test(V))V="en-GB";
+ window.IELTS_VOICE=V;window.IELTS_VOICES=[];
+ if(st.voice!==undefined)st.voice=V;
+ var vsel0=document.querySelector("#voiceSel");if(vsel0)vsel0.value=V;
+ function loadV(){try{window.IELTS_VOICES=(window.speechSynthesis&&speechSynthesis.getVoices())||[];}catch(e){window.IELTS_VOICES=[];}}
+ loadV();
+ if(window.speechSynthesis&&"addEventListener" in speechSynthesis)speechSynthesis.addEventListener("voiceschanged",loadV);
+ window.IELTS_pickVoice=function(u){
+  var v=window.IELTS_VOICE||"en-GB";u.lang=v;
+  var all=window.IELTS_VOICES||[],low=v.toLowerCase(),hit=null,i;
+  for(i=0;i<all.length;i++){if(all[i].lang&&all[i].lang.replace("_","-").toLowerCase().indexOf(low)===0){hit=all[i];break;}}
+  if(!hit)for(i=0;i<all.length;i++){if(all[i].lang&&all[i].lang.toLowerCase().indexOf("en")===0){hit=all[i];break;}}
+  if(hit)u.voice=hit;
+ };
+ function setVoice(v,silent){
+  if(!/^en-(GB|US|AU)$/.test(v))return;
+  window.IELTS_VOICE=v;
+  try{localStorage.setItem("ielts-hub-voice",v);}catch(e){}
+  if(st.voice!==undefined)st.voice=v;
+  var sel=document.querySelector("#voiceSel");if(sel)sel.value=v;
+  if(!silent){
+   if(embed&&window.parent!==window)try{window.parent.postMessage({type:"ielts-voice-request",voice:v},"*");}catch(e){}
+   try{toast("朗读口音已设为 "+v);}catch(e){}
+  }
+ }
+
+ /* 主题：子页改动同步总览，总览广播同步子页；按钮文案始终一致 */
+ function setTheme(v,fromHub){
+  if(v!=="dark"&&v!=="light")return;
+  st.theme=v;
+  document.documentElement.setAttribute("data-theme",v);
+  var b=document.querySelector("#themeBtn");if(b)b.textContent=v==="dark"?"浅色":"深色";
+  try{save();}catch(e){}
+  if(!fromHub&&embed&&window.parent!==window){
+   try{window.parent.postMessage({type:"ielts-theme-request",theme:v},"*");}catch(e){}
+  }
+ }
+ window.IELTS_setTheme=setTheme;
+
+ window.IELTS_setTheme=setTheme;
+ window.IELTS_setVoice=setVoice;
+ /* 「重做本题」：清除该题记录并重新渲染当前视图 */
+ document.addEventListener("click",function(e){
+  var b=e.target.closest&&e.target.closest("[data-retry]");
+  if(!b)return;
+  e.stopImmediatePropagation();e.preventDefault();
+  var box=b.closest(".quiz"),key=box&&box.dataset.key;
+  if(key&&st.ans){delete st.ans[key];try{save();}catch(err){}}
+  try{render();}catch(err){location.reload();}
+ });
+
+ window.addEventListener("message",function(e){
+  var d=e.data;
+  if(!d||typeof d!=="object")return;
+  if(d.type==="ielts-theme")setTheme(d.theme,true);
+  else if(d.type==="ielts-voice")setVoice(d.voice,true);
+  else if(d.type==="ielts-stop-speech"){try{speechSynthesis.cancel();}catch(err){}}
+  else if(d.type==="ielts-focus-search"){var i=document.querySelector("#q");if(i){i.focus();i.select();}}
+ });
+ document.addEventListener("keydown",function(e){
+  var t=(e.target&&e.target.tagName||"").toLowerCase();
+  if(e.key==="Escape"){
+   if(t==="input"){
+    e.target.value="";
+    if(st.q!==undefined)st.q="";
+    e.target.dispatchEvent(new Event("input",{bubbles:true}));
+    e.target.blur();
+   }else{try{speechSynthesis.cancel();}catch(err){}}
+   return;
+  }
+  if(["input","textarea","select"].indexOf(t)>=0)return;
+  if(e.key==="/"){e.preventDefault();var i=document.querySelector("#q");if(i)i.focus();return;}
+  if(e.key.toLowerCase()==="t"&&embed&&window.parent!==window){
+   try{window.parent.postMessage({type:"ielts-theme-request",theme:st.theme==="dark"?"light":"dark"},"*");}catch(err){}
+  }
+ });
+ setTheme(st.theme||"light",true);
+})();
+</script>
+</body>
+</html>

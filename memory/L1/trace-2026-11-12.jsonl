@@ -1,0 +1,6 @@
+{"ts": "2026-11-12T07:07:12+08:00", "id": "evt-0025", "surface": "quiz", "action": "add_question", "payload": {"qid": "q010", "topic": "考试结构与评分规则", "source": "S6 §Overall band score；S8 用户陈述"}}
+{"ts": "2026-11-12T07:08:33+08:00", "id": "evt-0026", "surface": "plan", "action": "log", "payload": {"text": "完成：据 S8 用户陈述确认 Academic / 无单项门槛 / 同意相对周次重排；主配额改为 B（6.5/7.0/5.5/6.0，四科和>=25.0），同步周任务阈值与风险表；新增迁移题 q010 并重导 10 张 Anki 卡；更新计划、图谱、来源、交接。卡点：仍无作答，due=0；配额 B 容错低。下次起点：判分 q001-q010 + W1 基线诊断，重点看阅读距 30/40 差距。"}}
+{"ts": "2026-11-12T07:39:56+08:00", "id": "evt-0027", "surface": "quiz", "action": "add_question", "payload": {"qid": "q011", "topic": "口语 Part 1–3 应答与连贯", "source": "S9 §日常生活/Part 1 日常作息"}}
+{"ts": "2026-11-12T07:39:56+08:00", "id": "evt-0028", "surface": "quiz", "action": "add_question", "payload": {"qid": "q012", "topic": "听力：题型与定位速记", "source": "S9 §旅游/酒店电话预订"}}
+{"ts": "2026-11-12T07:39:56+08:00", "id": "evt-0029", "surface": "quiz", "action": "add_question", "payload": {"qid": "q013", "topic": "听力：场景词汇与语音辨识", "source": "S9 §交通/行李超重与广播"}}
+{"ts": "2026-11-12T07:39:57+08:00", "id": "evt-0030", "surface": "plan", "action": "log", "payload": {"text": "完成：按 S2/S5 官方范围原创编写 6 类 66 场景 264 句中英对照对话 + 48 条句型，生成自包含背诵网页并部署上线（HTTP 200）；登记为 S9；新增 q011-q013 场景自测题；同步计划、图谱、来源与交接。卡点：网页进度存浏览器本地，与题库 due 队列是两套机制；仍无作答记录。下次起点：先判分 q001-q013，再用网页每日一场景做口语/听力输入。"}}

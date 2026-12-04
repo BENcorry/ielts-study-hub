@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>词汇与同义替换 · 雅思备考工作台</title>
+<style>
+:root{
+  --bg:#f5f7fc; --panel:#ffffff; --ink:#18202f; --muted:#6c778d; --line:#e2e7f1;
+  --accent:#2f6feb; --accent-soft:#e9f0ff; --chip:#f0f3f9; --ok:#128a5c; --warn:#b96a06;
+  --bad:#c0392b; --bad-soft:#fdecec; --ok-soft:#e7f6ee;
+  --shadow:0 1px 2px rgba(20,35,70,.05),0 8px 24px rgba(20,35,70,.06);
+}
+html[data-theme="dark"]{
+  --bg:#0f141d; --panel:#171e2a; --ink:#e7edf8; --muted:#98a5bb; --line:#2a3446;
+  --accent:#7aa5ff; --accent-soft:#1e2b45; --chip:#202a3b; --ok:#4ade80; --warn:#fbbf24;
+  --bad:#ff8a80; --bad-soft:#3a2222; --ok-soft:#16352a;
+  --shadow:0 1px 2px rgba(0,0,0,.2),0 8px 24px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+code{background:var(--chip);padding:1px 5px;border-radius:5px;font-size:12px}
+.ipa{font-family:"Charis SIL","Doulos SIL","Lucida Sans Unicode","Segoe UI",serif;font-size:14px;color:var(--accent);font-weight:600}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:14px;padding:12px 0;flex-wrap:wrap}
+.brand{font-weight:700;font-size:17px;white-space:nowrap}
+.brand small{display:block;font-weight:400;font-size:11px;color:var(--muted);letter-spacing:.6px}
+.hd .spacer{flex:1}
+.iconbtn{border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:7px 11px;cursor:pointer;font-size:12.5px;white-space:nowrap}
+.iconbtn:hover{border-color:var(--accent)}
+.iconbtn.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.navlink{border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);border-radius:9px;padding:7px 11px;font-size:12.5px;white-space:nowrap;font-weight:600;text-decoration:none}
+.navlink:hover{background:var(--accent);color:#fff}
+body.embed .navlink{display:none}
+.progline{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--muted);white-space:nowrap}
+.bar{width:110px;height:6px;background:var(--chip);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .25s}
+.toolbar{display:flex;gap:8px;align-items:center;padding:0 0 11px;flex-wrap:wrap}
+.search{flex:1;min-width:200px;border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:8px 12px;outline:none}
+.search:focus{border-color:var(--accent)}
+select.sel{border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:8px 10px;font-size:12.5px;outline:none}
+.timer{display:none;align-items:center;gap:10px;flex-wrap:wrap;background:var(--accent-soft);border-radius:10px;padding:9px 12px;margin:0 0 11px;font-size:13px}
+.timer.show{display:flex}
+.timer .clock{font-size:23px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:1px}
+.timer .lbl{color:var(--muted);font-size:12.5px}
+.grid{display:grid;grid-template-columns:258px 1fr;gap:22px;padding:20px 0 60px}
+aside{position:sticky;top:112px;align-self:start;max-height:calc(100vh - 134px);overflow:auto}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.sidetitle{font-size:11px;color:var(--muted);letter-spacing:1px;padding:14px 14px 6px;text-transform:uppercase}
+.nav{display:flex;width:100%;border:0;background:transparent;text-align:left;padding:8px 12px;cursor:pointer;gap:9px;align-items:center;border-radius:9px;font-size:13px}
+.nav:hover{background:var(--chip)}
+.nav.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.nav .n{width:26px;height:24px;border-radius:7px;display:grid;place-items:center;background:var(--chip);font-size:11px;font-weight:700;flex:none}
+.nav.on .n{background:var(--panel)}
+.nav .tick{margin-left:auto;font-size:11px;color:var(--ok);font-weight:700}
+.group{font-size:11px;color:var(--muted);padding:12px 14px 4px;letter-spacing:.5px}
+.hero{padding:18px 22px;margin-bottom:16px}
+.hero h1{margin:0 0 6px;font-size:22px}
+.hero p{margin:0;font-size:13px;color:var(--muted)}
+.pill{display:inline-block;font-size:11px;padding:2px 9px;border-radius:20px;background:var(--accent-soft);color:var(--accent);margin:0 6px 6px 0}
+.sec{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:18px 20px;margin-bottom:16px}
+.sec h2{margin:0 0 4px;font-size:21px}
+.sec .sub{font-size:12.5px;color:var(--muted);margin-bottom:14px}
+.lead{background:var(--accent-soft);border-radius:10px;padding:11px 14px;font-size:13.5px;margin-bottom:8px}
+.lead.w{background:var(--chip)}
+h3.blk{font-size:14px;margin:22px 0 9px;padding-left:9px;border-left:3px solid var(--accent)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--chip);font-weight:600;white-space:nowrap}
+td:first-child{white-space:nowrap;font-weight:500}
+.ex{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;display:flex;gap:10px;align-items:flex-start}
+.ex:hover{background:var(--chip)}
+.ex .l{flex:1;min-width:0}
+.ex .en{font-size:14.5px;line-height:1.6}
+.ex .zh{font-size:12.5px;color:var(--muted);margin-top:3px}
+.mini{border:1px solid var(--line);background:var(--panel);border-radius:7px;width:28px;height:26px;cursor:pointer;font-size:12px;line-height:1;display:grid;place-items:center;flex:none}
+.mini:hover{border-color:var(--accent);color:var(--accent)}
+.mini.wide{width:auto;padding:0 10px}
+.pit{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.pit .row{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13.5px}
+.pit .w{color:var(--bad)}
+.pit .r{color:var(--ok)}
+.pit .why{font-size:12.5px;color:var(--muted);margin-top:6px}
+.quiz{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:9px}
+.quiz .qh{font-size:13.5px;font-weight:600;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:7px 11px;margin:5px 0;cursor:pointer;font-size:13px}
+.opt:hover{border-color:var(--accent)}
+.opt.right{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.opt:disabled{cursor:default}
+.fb{font-size:12.5px;margin-top:8px;padding:9px 11px;border-radius:8px;background:var(--chip);display:none}
+.fb b{color:var(--ok)}
+.fb.no b{color:var(--bad)}
+.blankrow{display:flex;gap:8px}
+.blankrow input{flex:1;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:7px 11px;outline:none;font-size:13px}
+.blankrow input:focus{border-color:var(--accent)}
+.masterbar{display:flex;gap:10px;align-items:center;margin-top:22px;padding-top:16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.bigbtn{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:9px;padding:9px 16px;cursor:pointer;font-size:13px;font-weight:600}
+.bigbtn.ghost{background:transparent;color:var(--accent)}
+.mstat{font-size:12.5px;color:var(--muted)}
+.hit{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:13px;cursor:pointer}
+.hit:hover{border-color:var(--accent)}
+.hit span{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.pairgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:9px}
+.pair{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;background:var(--panel)}
+.pair .pw{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-bottom:4px}
+.pair .pw b{font-size:14px}
+.pair .pd{font-size:11.5px;color:var(--muted)}
+.empty{padding:40px;text-align:center;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:14px}
+footer{border-top:1px solid var(--line);background:var(--panel);padding:26px 0 46px;font-size:13px;color:var(--muted)}
+footer h4{color:var(--ink);font-size:14px;margin:0 0 8px}
+footer ul{margin:0 0 16px;padding-left:20px}
+footer li{margin-bottom:5px}
+.note{background:var(--accent-soft);border-radius:10px;padding:11px 14px;color:var(--ink);margin-bottom:14px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--panel);padding:9px 16px;border-radius:9px;font-size:13px;z-index:99;opacity:0;pointer-events:none;transition:opacity .25s}
+.toast.show{opacity:1}
+body.no-zh .zh{display:none}
+body.only-pit .blk-rules,body.only-pit .blk-ex,body.only-pit table,body.only-pit .lead,body.only-pit .ex,body.only-pit .pairgrid{display:none}
+@media(max-width:860px){
+  .grid{grid-template-columns:1fr;gap:14px}
+  aside{position:static;max-height:none;display:flex;gap:10px;overflow:auto}
+  aside .panel{flex:none;width:240px}
+  .hd{gap:8px}.progline{order:5;width:100%}.toolbar{padding-top:8px}
+  .pit .row{grid-template-columns:1fr}
+  .sec{padding:14px}
+}
+
+.wordgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:9px}
+.wordcard{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--panel);cursor:pointer}
+.wordcard:hover{border-color:var(--accent)}
+.wordcard.done{border-color:var(--ok);background:var(--ok-soft)}
+.wordcard .w{font-size:15px;font-weight:600}
+.wordcard .p{font-size:11px;color:var(--muted);margin-left:6px}
+.wordcard .z{font-size:12.5px;color:var(--muted);margin-top:4px}
+.wordcard .more{display:none;font-size:12px;margin-top:7px;border-top:1px solid var(--line);padding-top:7px}
+.wordcard.open .more{display:block}
+.wordcard .more b{color:var(--accent)}
+.chiprow{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chipbtn{border:1px solid var(--line);background:var(--panel);border-radius:20px;padding:5px 11px;cursor:pointer;font-size:12px}
+.chipbtn:hover{border-color:var(--accent)}
+.chipbtn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.statrow{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px;font-size:12.5px;color:var(--muted)}
+.statrow b{color:var(--ink);font-size:15px}
+.score{font-size:28px;font-weight:700}
+.score.ok{color:var(--ok)}.score.no{color:var(--bad)}
+.examq{border:1px solid var(--line);border-radius:10px;padding:11px 13px;margin-bottom:9px}
+.examq .t{font-size:13.5px;font-weight:600;margin-bottom:7px}
+.examq .o{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:6px 10px;margin:4px 0;font-size:13px;cursor:pointer}
+.examq .o.sel{background:var(--accent-soft);border-color:var(--accent)}
+.examq .o.right{background:var(--ok-soft);border-color:var(--ok)}
+.examq .o.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.caseline{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:13px}
+.caseline .src{background:var(--chip);border-radius:7px;padding:7px 10px;margin-bottom:6px}
+.caseline .ans{font-size:12px;color:var(--muted);margin-top:6px}
+.clockbox{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--accent-soft);border-radius:12px;padding:14px 18px;margin-bottom:14px}
+.clockbox .clock{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:1px}
+.clockbox .seg{font-size:13px;color:var(--muted)}
+.segbar{display:flex;gap:6px;margin:10px 0}
+.segbar i{flex:1;height:8px;border-radius:6px;background:var(--chip)}
+.segbar i.on{background:var(--accent)}
+.segbar i.past{background:var(--ok)}
+.minirow{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.tagbad{color:var(--bad)}.tagok{color:var(--ok)}
+
+/* === 手机端布局优化（移动端优先补丁，置于所有规则之后） === */
+@media(max-width:760px){
+  html,body{overflow-x:hidden}
+  header{position:sticky;top:0}
+  .hd{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:6px;padding:7px 0}
+  .hd::-webkit-scrollbar{display:none}
+  .brand{flex:none;font-size:14px;max-width:42vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .brand small{display:none}
+  .hd .progline,.progline{display:none}
+  .iconbtn,.navlink,.sectab,.mini{flex:none;padding:6px 8px;font-size:11.5px}
+  .navlink{font-size:11.5px}
+  .spacer{display:none}
+  .toolbar{flex-wrap:wrap;gap:6px;padding-top:8px}
+  .search{flex:1 1 100%;min-width:0;width:100%;order:-1}
+  .timer{flex:1 1 100%;order:0;justify-content:flex-start;gap:7px;padding:7px 10px}
+  .timer .clock{font-size:18px}
+  select.sel,.tabbar select{flex:none;max-width:46vw}
+  .grid{grid-template-columns:1fr!important;gap:12px;padding:12px 0 48px}
+  aside{position:static!important;max-height:96px!important;overflow-x:auto!important;overflow-y:hidden!important;display:flex!important;gap:7px!important;align-items:flex-start;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  aside::-webkit-scrollbar{display:none}
+  aside .panel{flex:none!important;width:auto!important;min-width:132px;max-width:70vw;padding:6px 8px}
+  aside .sidetitle{padding:3px 6px 5px}
+  aside .nav{padding:5px 7px;font-size:11.5px;white-space:nowrap}
+  aside .nav .n{width:20px;height:19px;font-size:10px}
+  .card,.hero,.sec{padding:13px 15px!important;border-radius:11px}
+  .card h2{font-size:15.5px}
+  .card h3{font-size:13.5px}
+  .passage,.script,.model{font-size:13.5px;line-height:1.78;overflow-wrap:anywhere;word-break:break-word;white-space:pre-wrap}
+  .stem,.q .stem{font-size:13.2px;overflow-wrap:anywhere}
+  .opts{font-size:12.5px}
+  .ans{font-size:12.8px;padding:9px 11px}
+  .acts{gap:5px}
+  .chart,table{border-collapse:collapse;width:100%;display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .chart th,.chart td,table th,table td{white-space:nowrap;padding:6px 8px;font-size:12px}
+  .wordgrid,.pairgrid,.bankgrid,.chiprow{grid-template-columns:1fr!important}
+  .sectabs{gap:5px}
+  .sub{gap:6px;padding:9px 0}
+  .sub .pill{font-size:11px}
+  .toast{bottom:14px;font-size:12px}
+  /* 防止表格/长内容撑开网格，避免手机端显示不全 */
+  .grid>*,main,aside,.panel,.card,.sec,.hero{min-width:0!important;max-width:100%!important}
+  table,.chart{max-width:100%!important}
+  .passage,.script,.model,.stem,.q .stem{overflow-wrap:anywhere!important;word-break:break-word!important}
+}
+
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+ <div class="hd">
+  <div class="brand">词汇与同义替换<small>IELTS VOCAB & PARAPHRASE · S12 · 16 讲</small></div>
+  <div class="spacer"></div>
+  <div class="progline">已掌握 <span id="progTxt">0 / 16 讲</span><span class="bar"><i id="progBar"></i></span></div>
+  <a class="navlink" target="_top" href="index.html#vocab">返回总览 ↑</a>
+  <button class="iconbtn" id="zhBtn">隐藏中文</button>
+  <button class="iconbtn" id="pitBtn">只看易错</button>
+  <button class="iconbtn" id="randBtn">随机抽测</button>
+  <button class="iconbtn" id="resetBtn">重置</button>
+  <button class="iconbtn" id="themeBtn">深色</button>
+ </div>
+ <div class="toolbar">
+  <input class="search" id="q" placeholder="搜索词、规则、题型、例句…（/ 聚焦，Esc 清空）">
+  <select class="sel" id="voiceSel" aria-label="朗读口音">
+   <option value="en-GB">英音 en-GB</option><option value="en-US">美音 en-US</option><option value="en-AU">澳音 en-AU</option>
+  </select>
+  <div id="extraBar" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+ </div>
+</div></header>
+<div class="wrap"><div class="grid">
+ <aside class="panel"><div class="sidetitle">章节目录</div><div id="nav"></div></aside>
+ <main><div id="hero" class="hero panel"></div><div id="content"></div></main>
+</div></div>
+<div class="toast" id="toast"></div>
+<footer><div class="wrap">
+ 
+<div class="note"><strong>五 Tab 站点：</strong>本页是「词汇与同义替换」标签页；总览 <code>index.html</code> 另有发音、语法、对话、阅读题型四个标签。各页进度独立存于浏览器本地，同域同源，之前产生的勾选记录仍保留。</div>
+<h4>原创声明与边界</h4>
+<ul>
+ <li>本页全部词条、例句、对照表与练习题由本学习工作区<strong>原创编写</strong>；<strong>不是官方真题、不是官方指定词汇表、不是官方评分材料</strong>，也不代表考试会考到相同词汇。</li>
+ <li>官方页面只登记了考试结构：阅读 3 sections / 40 题 / 60 分钟 / 11 类题型 / 2150–2750 词 <code>[S3 §Summary]</code>；听力 4 parts / 40 题 / 录音只播一次 <code>[S2 §Summary]</code>；TFNG 只依原文、不得使用已有话题知识 <code>[S3 §Question type 2]</code>；填空有字数限制 <code>[S2 §Question type 4]</code>。</li>
+ <li>「同义替换是听读核心」「三步定位法」「每日 30 词 / 30 题验收 ≥27」等均为<strong>备考策略推断（通识/推断）</strong>，不是官方建议。官方 band descriptors 具体等级描述未登记，本页不作任何 band 6 / 7 级断言。</li>
+ <li>词表是核心词与常见派生，<strong>不替代</strong> W3「每日 ≥30 词」与 W7「累计 ≥500 词」的自行摘录；W8 的 30 题抽测线按本页题库自测，不等于正式模考成绩。</li>
+ <li>朗读使用浏览器内置英文语音合成，音色不代表真人考官；进度存浏览器本地，换设备或清缓存会归零，<strong>与工作区题库 due 队列是两套独立机制</strong>。</li>
+</ul>
+<h4>官方页面 · 完整来源</h4>
+<ul>
+ <li><a href="https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-reading" target="_blank" rel="noopener">S3 · Reading test format</a> · <a href="https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-listening" target="_blank" rel="noopener">S2 · Listening test format</a></li>
+ <li><a href="https://ielts.org/scores" target="_blank" rel="noopener">S6 · IELTS scoring in detail</a> · <a href="https://ielts.org/news-and-insights/updates-to-ielts-test-delivery" target="_blank" rel="noopener">S7 · Updates to test delivery</a></li>
+</ul>
+
+</div></footer>
+
+<script>
+const DATA=[
+{id:"V01",n:1,tag:"机制与词族",title:"同义替换是听读的共同核心",goal:"能区分「定位锚点」与「会被改写的部分」，不再逐词找原词。",why:"阅读 3 sections / 40 题 / 60 分钟、2150–2750 词 `[S3 §Summary]`；听力录音只播放一次 `[S2 §Summary]`。题干与原文表达方式不同是常态，逐词匹配必然来不及。",
+ rules:[
+  ["定位锚点","专有名词、数字、日期、大写词、单位通常原样保留，可先用来定位段落","In 1896, Dr Hale observed... → 题干的 1896 / Hale 可直接扫读"],
+  ["会被改写","普通动词、形容词、名词几乎总被同义替换或换词性","题干 reduce costs → 原文 cut / lower household expenditure"],
+  ["顺序差异","听力题目顺序与录音信息顺序一致 `[S2 §Summary]`；阅读细节题大体跟随段落，配对题不保证（通识/推断）","Part 1 填空第 3 题答案一定在第 4 题之前出现"],
+  ["证据边界","只在原文或录音里找依据，不使用已有话题知识 `[S3 §Question type 2]`","常识认为合理但原文没说 → Not Given"]
+ ],
+ ex:[["The scheme cut household expenditure by a fifth.","该方案把家庭开支削减了五分之一。（cut ↔ reduce；expenditure ↔ costs）"],
+     ["Researchers attribute the decline to stricter regulations.","研究者把下降归因于更严格的监管。（attribute A to B ↔ B causes A）"]],
+ pit:[["题干看到 increase 就只在原文扫 increase","先列出 rise / grow / climb / surge / expand / a rise in 再扫读","同义替换是常态；只找原词会漏掉答案，属策略推断（通识/推断）"]],
+ quiz:[
+  {t:"c",q:"题干为 The policy reduced the number of private cars. 原文哪一句最可能对应？",o:["The policy reduced the number of private cars.","The scheme led to a fall in private vehicle ownership.","The policy was reduced by private car owners.","More private cars were reported after the scheme."],a:1,e:"reduced → led to a fall；the number of private cars → private vehicle ownership，是同义替换加词性改写。A 是原词复现，反而少见；C 改变了施受关系；D 方向相反。（通识/推断）"},
+  {t:"c",q:"下列哪一类词最适合作为扫读定位锚点？",o:["important / significant","年份、人名、大写机构名、单位","increase / decrease","however / therefore"],a:1,e:"数字、专有名词与大写词通常原样保留；其余三类都极易被改写（通识/推断）。"},
+  {t:"b",q:"写出原文 cut expenditure 在题干中常见的两个同义动词（用 / 分隔）。",a:["reduce","lower"],e:"常见改写：reduce / lower / decrease expenditure，或 cut costs。也可写 curb / trim。替换表见附录 C。"}
+ ]},
+{id:"V02",n:2,tag:"机制与词族",title:"词族与词性转换",goal:"看到词根能推出名词、动词、形容词、副词形式，快速识别题干改写。",why:"题干与原文常跨词性替换（原文动词、题干名词），不认识派生形式会把已认识的词判成生词。",
+ rules:[
+  ["名词化","原文动词 → 题干抽象名词是最常见改写","regulate → regulation；investigate → investigation"],
+  ["形容词化","名词/动词加后缀转形容词，常与程度副词连用","significance → significant；vary → various / variable"],
+  ["否定前缀","un- / in- / im- / dis- 会整体反转论断方向","adequate ↔ inadequate；agree ↔ disagree"],
+  ["一族多义","同一词族词义可能分化，不能机械套用","economic（经济的）≠ economical（节省的）"]
+ ],
+ ex:[["The council introduced stricter regulations.","议会出台了更严格的监管。（动词 introduce → 题干 introduction of stricter rules）"],
+     ["There was a substantial variation in results across regions.","各地区结果差异显著。（variation n. ↔ vary v. ↔ various adj.）"]],
+ pit:[["They economised on fuel. 理解为「他们研究经济」","意为「他们节省燃料」；economic 是「经济的」，economical 是「节约的」","同族不同义，属高频熟词僻义"]],
+ quiz:[
+  {t:"c",q:"原文 Governments should regulate emissions. 题干最可能出现的名词化改写是？",o:["the regulation of emissions","the regulation to emit","governments are emitted","emission is regulating"],a:0,e:"regulate v. → regulation n.（the regulation of + 名词）。B 搭配错误；C、D 语义与语法都不成立。"},
+  {t:"c",q:"economical 最接近的意思？",o:["经济的、与经济有关的","节省的、划算的","经济学的","经济衰退的"],a:1,e:"economic = 经济的；economical = 节约的、省钱的。两个形容词同族但含义不同。"},
+  {t:"b",q:"写出 analyse 的名词形式与形容词形式（用 / 分隔）。",a:["analysis","analytical"],e:"analyse v. → analysis n. / analytical adj. / analyst n.（人）。词族速查见附录 B。"}
+ ]},
+{id:"V03",n:3,tag:"核心词域",title:"因果与影响类高频动词",goal:"掌握「导致 / 归因 / 影响 / 阻碍」四类动词及其改写。",why:"阅读议论文与听力 Part 3/4 几乎每段都有因果关系，也是判断题与配对题的高频考点。",
+ rules:[
+  ["A 导致 B","cause / lead to / result in / give rise to / trigger / bring about","Smoking leads to higher rates of respiratory illness."],
+  ["B 源于 A","result from / stem from / arise from / be attributed to","The decline stems from reduced funding."],
+  ["影响","affect / influence / shape / have an impact on / exert pressure on","Policy shapes consumer behaviour."],
+  ["阻碍与促进","hinder / impede / constrain ↔ facilitate / promote / enable","Lack of data constrains accurate forecasting."]
+ ],
+ ex:[["Higher fuel prices contributed to a shift towards public transport.","燃油价格上涨促成出行向公共交通转移。（contribute to ≈ help cause）"],
+     ["The improvement was attributed to better staff training.","改善被归因于更好的员工培训。（被动归因式改写）"]],
+ pit:[["The delay resulted in the strike. 与 The delay resulted from the strike. 混用","result in + 结果；result from + 原因，方向相反","方向反了会直接选错判断题"]],
+ quiz:[
+  {t:"c",q:"The drop in sales ___ poor weather. 应填？",o:["resulted in","resulted from","led to","gave rise to"],a:1,e:"poor weather 是原因，故用 result from + 原因。其余三项后面接结果。"},
+  {t:"c",q:"下列哪一项不是「导致」的同义改写？",o:["give rise to","trigger","stem from","bring about"],a:2,e:"stem from = 源于，后接原因；其余三项后接结果。"},
+  {t:"b",q:"写出「把…归因于」的动词短语（一个词）。",a:["attribute"],e:"attribute A to B / be attributed to B。另有 ascribe A to B。见附录 C 因果类。"}
+ ]},
+{id:"V04",n:4,tag:"核心词域",title:"变化与趋势类高频词",goal:"快速辨认增减、波动、平稳、极值，并能在图表与阅读题之间迁移。",why:"趋势语言同时服务阅读数据段落与写作 Task 1 `[S4 §Academic Writing – Task 1]`，是复用率最高的一组词。",
+ rules:[
+  ["上升","rise / increase / grow / climb / surge / soar / double","Sales doubled between 2010 and 2015."],
+  ["下降","fall / decline / decrease / drop / plunge / halve","Attendance fell by a third."],
+  ["波动与平稳","fluctuate / vary ↔ remain stable / level off / plateau","Prices fluctuated before levelling off."],
+  ["程度与速度","slightly / marginally ↔ sharply / dramatically；gradual ↔ abrupt","a marginal rise 与 a dramatic surge 不可互换"]
+ ],
+ ex:[["Enrolment levelled off at around 4,000 after 2018.","2018 年后入学人数稳定在约 4000 人。（level off ≈ stabilise）"],
+     ["There was a marked decline in paper consumption.","纸张消耗显著下降。（marked ↔ significant / substantial）"]],
+ pit:[["The number of visitors increased dramatically. 写成 The visitors increased dramatically.","前者是「数量增加」，后者语义变成「游客变多/变大」，比较对象错位","Task 1 与阅读数据题都要求数量与对象对齐（通识/推断）"]],
+ quiz:[
+  {t:"c",q:" Prices ___ before remaining stable. 描述先波动后企稳，应填？",o:["levelled off","fluctuated","doubled","plunged"],a:1,e:"fluctuate = 波动；level off / plateau = 趋稳。句意先波动后稳定。"},
+  {t:"c",q:"a marginal increase 表示？",o:["大幅增长","小幅增长","翻倍","先降后升"],a:1,e:"marginal / slight / modest = 小幅；sharp / dramatic / substantial = 大幅。"},
+  {t:"b",q:"写出「趋于平稳」的一个动词短语（一个词，短语用连字符）。",a:["level-off"],e:"level off / plateau / remain stable 均可；本空接受 level off 或 plateau，判分时以 / 分隔多答案。"}
+ ]},
+{id:"V05",n:5,tag:"核心词域",title:"抽象名词与学术名词",goal:"识别题干里由动词名词化而来的抽象概念，避免把熟词当生词。",why:"学术阅读 2150–2750 词 `[S3 §Summary]` 里抽象名词密度高，是定位与配对题的主要障碍。",
+ rules:[
+  ["过程类","analysis / assessment / evaluation / investigation / examination","对应 analyse / assess / evaluate / investigate"],
+  ["结果类","consequence / outcome / implication / finding / evidence","对应 result / mean / find / show"],
+  ["程度类","extent / magnitude / proportion / rate / incidence","注意 proportion 与 percentage 的差别"],
+  ["观点类","assumption / claim / hypothesis / consensus / perspective","判断题里区分「作者观点」与「被引用的观点」"]
+ ],
+ ex:[["The findings lend support to the initial hypothesis.","这些发现支持了最初的假设。（findings ↔ what researchers found）"],
+     ["There is little consensus on the extent of the impact.","对影响程度几乎没有共识。（consensus ↔ general agreement）"]],
+ pit:[["evidence 与 proof 完全等同","evidence 是证据（可强可弱），proof 是确证；学术写作常用 evidence","把 weak evidence 写成 weak proof 属搭配与语义双重错误"]],
+ quiz:[
+  {t:"c",q:"题干 The ___ of the damage was unclear. 表示「损害的程度」，应填？",o:["extent","extending","extend","extensive"],a:0,e:"extent n. = 程度；extensive adj. = 广泛的。空格需名词。"},
+  {t:"c",q:"The researchers' ___ challenged the earlier assumption. 最合适的是？",o:["findings","finding's","found","find"],a:0,e:"findings（复数名词）= 研究发现；found 是过去式动词，不能作主语。"},
+  {t:"b",q:"写出「假设」的名词（一个词）。",a:["hypothesis"],e:"hypothesis（复数 hypotheses）；assumption = 假定，claim = 主张，三者不同。"}
+ ]},
+{id:"V06",n:6,tag:"核心词域",title:"程度形容词与限定副词",goal:"辨认强弱程度词与范围限定词，判断题里的「绝对化」陷阱。",why:"原文说 some / may / in many cases，题干改成 all / always / definitely 是最常见的 False 来源（通识/推断）。",
+ rules:[
+  ["强弱","marginal / slight / modest ↔ substantial / considerable / marked / dramatic","a modest improvement ≠ a dramatic improvement"],
+  ["频率","occasionally / sometimes / often / typically / invariably","typically ≈ usually，不等于 always"],
+  ["范围限定","in many cases / to some extent / among certain groups / relatively","限定语丢失会扩大论断范围"],
+  ["绝对化","all / every / never / always / entirely / definitely / no","出现时先回原文核对是否被限定"]
+ ],
+ ex:[["The effect was relatively modest in rural areas.","该效应在农村地区相对有限。（relatively + in rural areas 双重限定）"],
+     ["Such measures are likely to ease congestion in dense cities.","这类措施可能缓解密集城市的拥堵。（likely to 是概率，不是必然）"]],
+ pit:[["原文 most participants improved，题干 all participants improved 判为 True","限定范围被扩大，题干与原文不一致 → False","判据见 `[S3 §Question type 2]`；范围扩大属推断性错因归类"]],
+ quiz:[
+  {t:"c",q:"原文 The scheme helped many residents. 题干 The scheme helped every resident. 应如何判？",o:["True","False","Not Given","无法判断"],a:1,e:"many → every 扩大范围，与原文信息相矛盾 → False `[S3 §Question type 2]`。Not Given 是原文完全没提，不是范围被改。"},
+  {t:"c",q:"be likely to 表达的是？",o:["必然","概率较高但非确定","已被证明","完全不可能"],a:1,e:"hedging 表达：likely / may / tend to 都留有余地，不能读成 definitely。"},
+  {t:"b",q:"写出一个表示「大幅度」的形容词（一个词）。",a:["substantial"],e:"substantial / considerable / marked / dramatic / significant 均可；与 marginal / slight / modest 相对。"}
+ ]},
+{id:"V07",n:7,tag:"关系与搭配",title:"逻辑关系词的替换",goal:"识别因果、转折、递进、举例在题干与原文之间的不同写法。",why:"逻辑词决定句子关系，配对题与 Summary completion 常靠它们定位。",
+ rules:[
+  ["因果","because / since / as ↔ due to / owing to / thanks to / given","Given the high cost, the plan was abandoned."],
+  ["转折","but / however / yet ↔ nevertheless / nonetheless / despite / whereas","Despite the cost, uptake remained high."],
+  ["递进","moreover / furthermore / in addition / besides","衔接手段属写作四项标准之一 `[S4 §Marking]`"],
+  ["举例","for example / for instance / such as / including / notably","举例项常被用作配对题的干扰项"]
+ ],
+ ex:[["Owing to limited funding, the survey was scaled down.","由于经费有限，调查规模被缩小。（owing to ↔ because of）"],
+     ["The method is cheap; nevertheless, its accuracy is disputed.","该方法便宜，但准确性仍有争议。（nevertheless ↔ however）"]],
+ pit:[["despite 后直接接句子：despite the cost was high","despite + 名词/动名词；although / though + 从句","这是语法与逻辑词的交叉易错点，见 S10 语法页 G09"]],
+ quiz:[
+  {t:"c",q:"___ the high cost, uptake remained high. 应填？",o:["Although","Despite","Because","However"],a:1,e:"空格后是名词短语 the high cost，用 despite；although 后须接从句。"},
+  {t:"c",q:"原文用了 thanks to，题干中哪个词最可能是它的改写？",o:["because of","in contrast to","for instance","in addition"],a:0,e:"thanks to / due to / owing to / because of 都表原因（thanks to 偏正面结果）。"},
+  {t:"b",q:"写出一个表示「然而」且后面必须接逗号的连接副词（一个词）。",a:["however"],e:"however / nevertheless / nonetheless；与 but（连词）、despite（介词）用法不同。"}
+ ]},
+{id:"V08",n:8,tag:"关系与搭配",title:"固定搭配与介词",goal:"掌握高频学术搭配，减少输出错误并提升听读识别速度。",why:"搭配错误会同时影响写作 Lexical resource 与口语 Lexical resource `[S4 §Marking][S5 §Marking]`；听读里搭配也是整体识别单位。",
+ rules:[
+  ["动词 + 名词","pose a threat / play a role / raise concerns / meet a demand","pose a threat to biodiversity"],
+  ["名词 + 介词","impact on / access to / demand for / solution to / increase in","a rise in temperature"],
+  ["形容词 + 介词","responsible for / susceptible to / consistent with / reliant on","consistent with earlier findings"],
+  ["常见误配","discuss about / concern about（动词）/ result of ↔ result from","discuss 是及物动词，不加 about"]
+ ],
+ ex:[["Limited access to clean water remains a pressing concern.","清洁用水获取不足仍是紧迫问题。（access to + concern）"],
+     ["The data are consistent with the earlier hypothesis.","数据与早先假设一致。（consistent with，不用 to）"]],
+ pit:[["discuss about the issue","discuss the issue（及物动词，去掉 about）","中式直译高发；名词形式可说 a discussion about"]],
+ quiz:[
+  {t:"c",q:"The findings are consistent ___ the model. 应填？",o:["to","with","for","on"],a:1,e:"consistent with = 与…一致；consistent in 表示在某方面一贯。"},
+  {t:"c",q:"下列搭配正确的是？",o:["discuss about the results","an impact to growth","access to education","a solution of the problem"],a:2,e:"access to ✓。应为 discuss the results / an impact on growth / a solution to the problem。"},
+  {t:"b",q:"写出 pose a threat ___ biodiversity 中缺失的介词。",a:["to"],e:"pose a threat to + 对象；同类：a danger to / a risk to。"}
+ ]},
+{id:"V09",n:9,tag:"关系与搭配",title:"熟词僻义与学术语境",goal:"辨认日常词在学术语篇里的专门含义。",why:"学术阅读里大量用词是常见词，但含义与日常不同，按日常义理解会误判整句 `[S3 §Summary]`。",
+ rules:[
+  ["subject","日常「科目」；研究里「受试者 / 研究对象」","Fifty subjects completed the questionnaire."],
+  ["significant","日常「重要的」；统计里「显著的」","a statistically significant difference"],
+  ["address","日常「地址」；学术里「处理、论述」","address the problem / address a concern"],
+  ["novel / establish","novel = 新颖的；establish = 确立、证实","establish a link between A and B"]
+ ],
+ ex:[["The study set out to address this gap in the literature.","该研究旨在弥补文献中的这一空白。（address ≠ 写地址）"],
+     ["Subjects were randomly assigned to two groups.","受试者被随机分入两组。（subjects = 参与者）"]],
+ pit:[["a significant finding 一律理解为「重大发现」","在统计语境下指「显著（非偶然）的发现」，可能幅度很小","需看上下文，属语用判断"]],
+ quiz:[
+  {t:"c",q:"Subjects were asked to rate the images. 句中 subjects 指？",o:["学科","受试者","主题","主语"],a:1,e:"研究语境里 subjects = 参与实验的人；对应 participants / respondents。"},
+  {t:"c",q:"The paper addresses this limitation. 句中 addresses 意为？",o:["写地址","处理、论述","邮寄","称呼"],a:1,e:"address a problem / issue / limitation = 着手处理或论述。"},
+  {t:"b",q:"写出「确立 A 与 B 之间的联系」中的动词（一个词）。",a:["establish"],e:"establish a link / demonstrate a correlation / identify a relationship。"}
+ ]},
+{id:"V10",n:10,tag:"四科迁移",title:"题干 → 原文 paraphrase 三步法",goal:"能按固定流程完成一次定位并写出改写链。",why:"把「认识词」变成「能在 60 分钟内用出来」，对应阅读 30/40 的训练线（规划推断）。",
+ rules:[
+  ["第 1 步 · 划锚点","圈出数字、专有名词、大写词、否定词、时间范围","in the 1990s / Dr Hale / not / before 2010"],
+  ["第 2 步 · 列改写","把题干动词、形容词、名词各写 2–3 个同义形式与派生词","reduce → cut / lower / a reduction in"],
+  ["第 3 步 · 回指验证","找到候选句后逐词对齐，检查范围、方向、否定是否被改动","原文 most ≠ 题干 all → False"],
+  ["时间预算","单题定位建议 ≤ 40 秒，超时先标记跳过（通识/推断）","3 篇 60 分钟 `[S3 §Summary]`"]
+ ],
+ ex:[["Q: The 2005 survey found a slight rise in cycling. → P: A 2005 poll recorded a marginal increase in bicycle use.","锚点 2005；rise → increase；slight → marginal；cycling → bicycle use。改写链完整，可对应。"],
+     ["Q: Funding was cut for all regions. → P: Budgets were reduced in several areas.","all → several 范围被缩小，不能判为完全一致。"]],
+ pit:[["找到一句含有同义词的原文就立刻作答","必须回指核对范围、方向、否定与比较对象","定位只是第一步，验证才算完成（通识/推断）"]],
+ quiz:[
+  {t:"c",q:"三步定位法的正确顺序？",o:["列改写 → 划锚点 → 回指验证","划锚点 → 列改写 → 回指验证","回指验证 → 列改写 → 划锚点","列改写 → 回指验证 → 划锚点"],a:1,e:"先找不易被改写的锚点定位，再列同义形式扫读，最后逐项验证范围与方向（通识/推断）。"},
+  {t:"c",q:"原文 Budgets were reduced in several areas，题干 Funding was cut for all regions，结论是？",o:["完全一致","范围被扩大，不一致","只是同义替换","Not Given"],a:1,e:"several → all 扩大范围；Funding / cut 确为同义替换，但范围不一致，属最常见的 False 来源（通识/推断）。"},
+  {t:"b",q:"写出第 2 步的名称（两个字）。",a:["列改写"],e:"三步为：划锚点 / 列改写 / 回指验证。"}
+ ]},
+{id:"V11",n:11,tag:"四科迁移",title:"听力里的同义替换与拼写",goal:"能预判录音说法与题干说法的差异，并守住字数与拼写。",why:"听力 4 parts / 40 题、录音只播放一次 `[S2 §Summary]`；填空有 NO MORE THAN TWO WORDS AND/OR A NUMBER 的字数限制 `[S2 §Question type 4]`。",
+ rules:[
+  ["题干是概括，录音是具体","题干 Time of arrival → 录音 We should get in around a quarter past six","答案按录音实际信息填写"],
+  ["换个说法再确认","录音常先说一个答案再自我更正，或换词复述","Actually, make that the 14th, not the 4th."],
+  ["字数与形式","超字数、复数漏 -s、专有名词拼错都不给分 `[S2 §Question type 4]`","two words maximum；答案写原形不擅加 -s 需核对"],
+  ["数字与字母","-teen / -ty、0 读 oh、姓名逐字母拼读","three oh five；B-R-O-O-K-S"]
+ ],
+ ex:[["We were expecting twenty, but thirteen turned up in the end.","我们原以为 20 人，最终到了 13 人。（自我更正，取 thirteen）"],
+     ["The surname is spelt K-A-T-E, no, sorry, K-A-I-T-E.","姓氏拼作 K-A-I-T-E。（更正后为准）"]],
+ pit:[["听到 first 就写 1st，忽略后面的 actually no","听力常见自我更正；必须听到该空信息结束再落笔","与发音页 P08 数字辨音配合练习"]],
+ quiz:[
+  {t:"c",q:"题干 Meeting on ___；录音 It's on the 14th — actually, make that the 13th. 应填？",o:["14th","13th","both","Not Given"],a:1,e:"以更正后的 13th 为准；录音只播一次，必须在播放中完成判断 `[S2 §Summary]`。"},
+  {t:"c",q:"填空题要求 NO MORE THAN TWO WORDS，下列哪个答案一定不合规？",o:["city centre","bus stop","in the city centre","rail station"],a:2,e:"in the city centre 为 4 个词，超出字数限制 `[S2 §Question type 4]`。"},
+  {t:"b",q:"房间号 305 中 0 在听力里常读成什么（一个英文词）？",a:["oh"],e:"three oh five；zero / nought / nil 属其他语境（通识，非官方规则）。见发音页附录 C。"}
+ ]},
+{id:"V12",n:12,tag:"四科迁移",title:"中式直译与易混词诊断",goal:"清除高频直译错误，避免输出扣分与理解偏差。",why:"写作与口语四项标准均含 Lexical resource `[S4 §Marking][S5 §Marking]`；词汇层面的直译会同时拖累准确性。",
+ rules:[
+  ["数量与人口","population 用 large / small，不用 many / much；number 用 high / low","a large population；a high number of visitors"],
+  ["动词及物性","discuss / affect / lack 直接接宾语；rise 无被动","The price rose，不能写 was risen"],
+  ["不可数与复数","information / advice / research / equipment 不可数","不能写 informations / advices"],
+  ["比较对象","比较需同类对齐，用 that of / those of","The figure for A is higher than that for B."]
+ ],
+ ex:[["The number of applicants was higher than that of the previous year.","申请人数高于上一年。（number 用 high；that of 对齐）"],
+     ["Further information is available on request.","更多信息可按需索取。（information 不可数）"]],
+ pit:[["The price was risen by 10%","The price rose by 10% / The price was raised by 10%","rise 不及物无被动；详见语法页 G03"]],
+ quiz:[
+  {t:"c",q:"下列哪句正确？",o:["The population is many.","The price was risen sharply.","The number of cases was high.","They gave me many advices."],a:2,e:"number 用 high / low ✓。population 用 large / small；rise 无被动；advice 不可数。"},
+  {t:"c",q:"The figure for 2010 is higher than ___. 哪项错误？",o:["that for 2015","that of 2015","2015","the 2015 figure"],a:2,e:"直接与年份比较属对象错位；须用 that of / that for / the 2015 figure 对齐（通识/推断）。"},
+  {t:"b",q:"改正：The price was risen. 写出正确的一个动词过去式。",a:["rose"],e:"rose（不及物）；若保留被动须换及物动词 raised / increased。见语法页 G03。"}
+ ]},
+{id:"V13",n:13,tag:"附录",title:"附录 A · 核心学术词表",goal:"按主题浏览与检索 160 个核心词及其派生与改写，支持每日 30 词打卡。",why:"对应 W3「每日 ≥30 词」与 W7「累计 ≥500 词」；本表为核心词与派生，不替代自行摘录。",
+ rules:[["筛选","按主题或词性筛选，也可直接搜索","下方工具条与顶部搜索框均可定位词条"],
+        ["翻卡","点词条展开派生形式与常见同义改写","已记词条会变绿并计入本页进度"]],
+ ex:[["analysis n. → analyse v. → analytical adj.","一个词条通常带 3–4 个可识别的派生形式"]],
+ pit:[["把背词表等同于完成 W3/W7 任务","词表只是核心清单；计划要求自行摘录并做错因归因","摘录与默写记录仍须落到学习工作区（规划推断）"]],
+ extra:"words",
+ quiz:[
+  {t:"c",q:"词表里 analyse 所属的主题是？",o:["环境","教育 / 学术方法","健康","文化媒体"],a:1,e:"分析、评估、假设等归入「教育 / 学术方法」主题；可在词表页按主题筛选验证。"},
+  {t:"c",q:"「每日 30 词」按钮的作用是？",o:["随机抽 30 个词并直接判分","按序取 30 个词供当日记忆打卡","自动生成 30 道新题","把 30 个词写入工作区题库"],a:1,e:"按序取词、点卡展开、勾选已记；进度只存本页浏览器本地，不写入工作区题库。"}
+ ]},
+{id:"V14",n:14,tag:"附录",title:"附录 B · 词族变形速查",goal:"按后缀快速判断词性与派生方向。",why:"词性判断直接决定题干与原文能否对齐，也影响填空该填哪种形式。",
+ rules:[["名词后缀","-tion / -ment / -ance / -ity / -ness / -sis","regulate → regulation；analyse → analysis"],
+        ["形容词后缀","-ive / -al / -able / -ic / -ful / -less","effect → effective；economy → economic"]],
+ ex:[["assess → assessment → assessable","同一词根可连续派生，注意重音与拼写变化"]],
+ pit:[["见 -ly 就一律当副词","friendly / likely / costly 是形容词","-ly 是必要非充分条件"]],
+ extra:"suffix",
+ quiz:[
+  {t:"c",q:"-tion 通常构成什么词性？",o:["动词","名词","形容词","副词"],a:1,e:"-tion / -sion / -ment / -ity 多为名词后缀。"},
+  {t:"c",q:"下列哪个是形容词而非副词？",o:["quickly","friendly","carefully","significantly"],a:1,e:"friendly 以 -ly 结尾但为形容词；其余为副词。"}
+ ]},
+{id:"V15",n:15,tag:"附录",title:"附录 C · 题干↔原文同义替换 60 组",goal:"把高频改写当检索表用，做题前先扫一遍可能的说法。",why:"同义替换是听读定位的核心机制（策略推断），集中记忆可减少现场回忆负担。",
+ rules:[["用法","题干中文化 → 在表中查可能改写 → 回原文扫读","先想「这一类」而不是「这一个词」"],
+        ["分类","因果 / 趋势 / 程度 / 关系 / 名词化 / 口语化","按类型记忆比按字母表更有效"]],
+ ex:[["reduce → cut / lower / curb / a reduction in","同一题干词对应一组改写"]],
+ pit:[["把对照表当作官方固定对应","英语改写依赖语境，本表是常见可能性，不是穷举或官方规则","属原创整理（通识/推断）"]],
+ extra:"para",
+ quiz:[
+  {t:"c",q:"题干用 demonstrate，原文最可能出现哪个改写？",o:["show / provide evidence for","deny / reject","ignore / overlook","delay / postpone"],a:0,e:"demonstrate ≈ show / indicate / provide evidence for；其余方向相反或无关。"},
+  {t:"c",q:"对照表的正确定位是？",o:["官方规定的固定替换","常见改写可能性清单，需回原文验证","真题答案","评分标准"],a:1,e:"本表为原创整理，不是官方材料；任何替换都要回指验证范围与方向。"}
+ ]},
+{id:"V16",n:16,tag:"附录",title:"附录 D · 高频搭配 40 条",goal:"按整体记忆搭配，减少逐词翻译造成的错误。",why:"搭配是 Lexical resource 的组成部分 `[S4 §Marking][S5 §Marking]`，也是听读里的整体识别单位。",
+ rules:[["整体记","动词 + 名词、名词 + 介词、形容词 + 介词成组记","pose a threat / access to / consistent with"],
+        ["输出校验","写完后专门查介词与及物性","discuss 后不加 about"]],
+ ex:[["have an impact on","对…产生影响（介词 on，不用 to）"]],
+ pit:[["把搭配拆成单词逐个翻译","搭配意义常不等于字面相加","如 raise concerns 不是「举起担忧」"]],
+ extra:"colloc",
+ quiz:[
+  {t:"c",q:"have an impact ___ growth 应填？",o:["to","on","for","with"],a:1,e:"impact on / influence on / effect on；注意 affect 是及物动词，不加介词。"},
+  {t:"c",q:"下列哪一项是正确搭配？",o:["a solution of the problem","access for education","a rise in prices","discuss about the issue"],a:2,e:"a rise in prices ✓。应为 solution to / access to / discuss the issue。"}
+ ]}
+];
+
+window.HERO_DEFAULT="按配额 B，阅读目标 7.0（30/40）是四科里最高的一档；同义替换是听读共用的底层机制。本页把「认识词」练成「能在限时里定位」。";
+window.HERO_TEXT={
+ chapter:"逐讲推进：规则表 → 英中例句（可朗读） → 易错对照 → 即练判分；点右上角可标记本讲已掌握。",
+ words:"核心词表：按主题筛选、点击翻卡展开派生与改写、勾选已记。对应 W3 每日 30 词与 W7 累计 500 词的核心清单。",
+ daily:"今日 30 词：按序取 30 个词条，点开核对派生与改写，勾选「已记」。进度只存本页浏览器本地。",
+ exam:"30 题验收：一次抽 30 道选择题，交卷后给出得分与 ≥27 达标判定，对应 W8 阶段验收线（规划推断）。",
+ search:"全文搜索：章节、规则、例句、易错、题干，以及词表 / 替换表 / 搭配表一起检索。",
+ random:"随机抽测 8 题，临时记录，不写入本页进度，也不影响工作区题库 due 队列。"
+};
+window.HERO_PILLS=["S12 原创材料","非官方真题 / 非官方词表","16 讲 + 4 附录","160 核心词","60 组改写","每日 30 词 / 30 题验收"];
+
+const WORDS=[
+["analyse","v.","分析","analysis / analytical / analyst","examine, investigate","教育"],
+["assess","v.","评估","assessment / assessor","evaluate, gauge","教育"],
+["evaluate","v.","评价","evaluation / evaluative","assess, judge","教育"],
+["investigate","v.","调查","investigation / investigator","look into, examine","教育"],
+["hypothesis","n.","假设","hypotheses / hypothetical","assumption, proposition","教育"],
+["curriculum","n.","课程","curricula / curricular","syllabus, programme","教育"],
+["pedagogy","n.","教学法","pedagogical / pedagogue","teaching method","教育"],
+["literacy","n.","读写能力","literate / illiteracy","reading ability","教育"],
+["attainment","n.","成绩、达成","attain / attainable","achievement, outcome","教育"],
+["assessment","n.","评估","assess / assessable","evaluation, testing","教育"],
+["feedback","n.","反馈","feed back","comment, response","教育"],
+["tuition","n.","教学、学费","tutor / tutorial","instruction, fees","教育"],
+["dissertation","n.","学位论文","dissertate","thesis, long essay","教育"],
+["placement","n.","实习安排、分班","place / placed","internship, allocation","教育"],
+["credential","n.","资历证明","credentialed","qualification, certificate","教育"],
+["cohort","n.","同期群体","cohortal","group, year group","教育"],
+["retention","n.","保持、留存","retain / retentive","keeping, memory","教育"],
+["scaffold","v.","搭支架、分步支持","scaffolding","support, structure","教育"],
+["rotes","n.","死记硬背","rote","memorisation","教育"],
+["discipline","n.","学科、纪律","disciplinary / disciplined","subject, self-control","教育"],
+["innovation","n.","创新","innovate / innovative","invention, novelty","科技"],
+["automation","n.","自动化","automate / automated","mechanisation","科技"],
+["algorithm","n.","算法","algorithmic","procedure, rule set","科技"],
+["deploy","v.","部署","deployment","roll out, implement","科技"],
+["obsolete","adj.","过时的","obsolescence","out of date, outdated","科技"],
+["prototype","n.","原型","prototypical","model, trial version","科技"],
+["bandwidth","n.","带宽","broadband","capacity, data rate","科技"],
+["surveillance","n.","监控","surveil / surveillance","monitoring, observation","科技"],
+["encrypt","v.","加密","encryption / encrypted","encode, secure","科技"],
+["interface","n.","界面、接口","interfacial","point of contact","科技"],
+["latency","n.","延迟","latent","delay, lag","科技"],
+["simulate","v.","模拟","simulation / simulated","model, imitate","科技"],
+["calibrate","v.","校准","calibration","adjust, standardise","科技"],
+["redundant","adj.","冗余的","redundancy","duplicate, unnecessary","科技"],
+["scalable","adj.","可扩展的","scale / scalability","expandable","科技"],
+["throughput","n.","吞吐量","through","output rate, capacity","科技"],
+["prototype","n.","样机","prototypic","pilot model","科技"],
+["obsolescent","adj.","渐被淘汰的","obsolescence","dying out","科技"],
+["interoperable","adj.","可互操作的","interoperability","compatible","科技"],
+["digitise","v.","数字化","digital / digitisation","convert to digital","科技"],
+["emission","n.","排放","emit / emitter","discharge, output","环境"],
+["biodiversity","n.","生物多样性","biodiverse","species variety","环境"],
+["deforestation","n.","森林砍伐","deforest","forest clearance","环境"],
+["sustainable","adj.","可持续的","sustainability / sustain","durable, viable","环境"],
+["contamination","n.","污染","contaminate / contaminant","pollution, taint","环境"],
+["erosion","n.","侵蚀","erode","wearing away","环境"],
+["drought","n.","干旱","dry","water shortage","环境"],
+["habitat","n.","栖息地","habitation","living environment","环境"],
+["conservation","n.","保护","conserve / conservationist","preservation","环境"],
+["renewable","adj.","可再生的","renew / renewal","replenishable","环境"],
+["carbon","n.","碳","carbonised","CO2-related","环境"],
+["effluent","n.","污水、流出物","effluence","wastewater","环境"],
+["mitigate","v.","缓解","mitigation","ease, reduce","环境"],
+["resilience","n.","韧性、恢复力","resilient","ability to recover","环境"],
+["depletion","n.","耗竭","deplete","exhaustion","环境"],
+["ecosystem","n.","生态系统","ecological","biological community","环境"],
+["landfill","n.","垃圾填埋","landfill","waste site","环境"],
+["irrigation","n.","灌溉","irrigate","watering","环境"],
+["sediment","n.","沉积物","sedimentary","deposit, silt","环境"],
+["vulnerable","adj.","脆弱的","vulnerability","at risk, susceptible","环境"],
+["chronic","adj.","慢性的","chronically","long-term, persistent","健康"],
+["prevalence","n.","患病率、普遍度","prevalent","commonness, rate","健康"],
+["incidence","n.","发病率","incident","occurrence rate","健康"],
+["obesity","n.","肥胖","obese","being overweight","健康"],
+["sedentary","adj.","久坐的","sedentariness","inactive, sitting","健康"],
+["nutrition","n.","营养","nutrient / nutritious","diet, nourishment","健康"],
+["diagnose","v.","诊断","diagnosis / diagnostic","identify a condition","健康"],
+["symptom","n.","症状","symptomatic","sign, indicator","健康"],
+["immunity","n.","免疫","immune / immunise","resistance","健康"],
+["prescribe","v.","开处方","prescription","order medication","健康"],
+["wellbeing","n.","身心健康","well","welfare, health","健康"],
+["mortality","n.","死亡率","mortal","death rate","健康"],
+["placebo","n.","安慰剂","placebic","dummy treatment","健康"],
+["rehabilitation","n.","康复","rehabilitate","recovery programme","健康"],
+["dosage","n.","剂量","dose","amount prescribed","健康"],
+["contagious","adj.","接触传染的","contagion","infectious","健康"],
+["adverse","adj.","不利的","adversely","harmful, negative","健康"],
+["deteriorate","v.","恶化","deterioration","worsen, decline","健康"],
+["screening","n.","筛查","screen","testing, checking","健康"],
+["metabolic","adj.","代谢的","metabolism","relating to metabolism","健康"],
+["inflation","n.","通货膨胀","inflate / inflationary","rising prices","经济"],
+["revenue","n.","营收","revenuer","income, takings","经济"],
+["expenditure","n.","支出","expend / expendable","spending, outlay","经济"],
+["subsidy","n.","补贴","subsidise / subsidised","grant, financial support","经济"],
+["deregulation","n.","放松管制","deregulate","removal of rules","经济"],
+["recession","n.","衰退","recessive","downturn","经济"],
+["productivity","n.","生产率","productive / produce","output per worker","经济"],
+["disposable","adj.","可支配的","dispose / disposal","available to spend","经济"],
+["equity","n.","公平、股权","equitable / inequity","fairness, shares","经济"],
+["levy","v.","征收","levied","impose a tax","经济"],
+["tariff","n.","关税","tariffs","import duty","经济"],
+["surplus","n.","盈余","surplusage","excess, extra","经济"],
+["deficit","n.","赤字","deficient","shortfall","经济"],
+["elasticity","n.","弹性","elastic","responsiveness","经济"],
+["commodity","n.","大宗商品","commodities","raw product","经济"],
+["fluctuation","n.","波动","fluctuate","variation, instability","经济"],
+["incentive","n.","激励","incentivise","motivation, reward","经济"],
+["diversify","v.","多元化","diversification","branch out, vary","经济"],
+["outsource","v.","外包","outsourcing","contract out","经济"],
+["aggregate","adj.","总量的","aggregation","total, combined","经济"],
+["demographic","adj.","人口的","demography","population-related","社会"],
+["inequality","n.","不平等","inequitable / unequal","disparity, gap","社会"],
+["migration","n.","迁移","migrate / migrant","movement of people","社会"],
+["urbanisation","n.","城市化","urbanise / urban","city growth","社会"],
+["cohesion","n.","凝聚力","cohesive","social unity","社会"],
+["marginalised","adj.","被边缘化的","marginalise","excluded, disadvantaged","社会"],
+["stigma","n.","污名","stigmatise","social disapproval","社会"],
+["participation","n.","参与","participate / participant","involvement","社会"],
+["household","n.","家庭户","householder","family unit","社会"],
+["volunteering","n.","志愿服务","volunteer / voluntary","unpaid work","社会"],
+["legislation","n.","立法","legislate / legislative","law, regulation","社会"],
+["enforce","v.","执行","enforcement","implement, apply","社会"],
+["compliance","n.","遵守","comply / compliant","adherence, observance","社会"],
+["accountability","n.","问责","accountable","responsibility","社会"],
+["disparity","n.","差距","disparate","gap, inequality","社会"],
+["welfare","n.","福利","welfarism","social support","社会"],
+["demand","n.","需求","demanding","need, requirement","社会"],
+["allocate","v.","分配","allocation","distribute, assign","社会"],
+["scheme","n.","方案、计划","schemed","programme, initiative","社会"],
+["survey","n.","调查","surveyor","poll, questionnaire","社会"],
+["congestion","n.","拥堵","congested","traffic jams","城市交通"],
+["commute","v.","通勤","commuter / commuting","travel to work","城市交通"],
+["infrastructure","n.","基础设施","infrastructural","basic facilities","城市交通"],
+["pedestrian","n.","行人","pedestrianised","walker","城市交通"],
+["freight","n.","货运","freighter","goods transport","城市交通"],
+["transit","n.","公共交通、转运","transitory","public transport","城市交通"],
+["capacity","n.","容量","capable / capacious","maximum load","城市交通"],
+["detour","n.","绕行","detour","diversion","城市交通"],
+["junction","n.","路口","juncture","intersection","城市交通"],
+["itinerary","n.","行程","itinerant","travel plan","城市交通"],
+["terminal","n.","终点站","terminate","station, end point","城市交通"],
+["fare","n.","票价","fared","ticket price","城市交通"],
+["occupancy","n.","占用率","occupy / occupant","rate of use","城市交通"],
+["emission","n.","排放","emit","exhaust output","城市交通"],
+["accessible","adj.","可到达的、无障碍的","access / accessibility","reachable","城市交通"],
+["gridlock","n.","交通瘫痪","gridlocked","complete jam","城市交通"],
+["interchange","n.","换乘站","interchangeable","transfer point","城市交通"],
+["zoning","n.","分区规划","zone / zoned","land-use planning","城市交通"],
+["modal","adj.","出行方式的","mode / modality","relating to transport mode","城市交通"],
+["curb","v.","抑制","curbing","restrain, limit","城市交通"],
+["divert","v.","改道、转移","diversion","reroute, redirect","城市交通"],
+["heritage","n.","遗产","heritages","legacy, inheritance","文化媒体"],
+["artefact","n.","文物","artefactual","historical object","文化媒体"],
+["exhibition","n.","展览","exhibit / exhibitor","display, show","文化媒体"],
+["narrative","n.","叙事","narrate / narrator","story, account","文化媒体"],
+["interpret","v.","解读","interpretation","explain, read","文化媒体"],
+["bias","n.","偏见","biased","prejudice, slant","文化媒体"],
+["coverage","n.","报道","cover","reporting","文化媒体"],
+["audience","n.","受众","audiences","viewers, readership","文化媒体"],
+["censorship","n.","审查","censor / censored","content control","文化媒体"],
+["disseminate","v.","传播","dissemination","spread, circulate","文化媒体"],
+["archive","n.","档案","archivist / archival","record collection","文化媒体"],
+["authentic","adj.","真实的","authenticity","genuine, original","文化媒体"],
+["depict","v.","描绘","depiction","portray, show","文化媒体"],
+["genre","n.","体裁","generic","category, type","文化媒体"],
+["oral","adj.","口述的","orally","spoken","文化媒体"],
+["preservation","n.","保存","preserve","conservation","文化媒体"],
+["iconic","adj.","标志性的","icon","symbolic","文化媒体"],
+["testimony","n.","证言","testify","first-hand account","文化媒体"],
+["curator","n.","策展人","curate / curation","exhibition organiser","文化媒体"],
+["plurality","n.","多元性","plural","diversity","文化媒体"]
+];
+
+const PARA=[
+["increase","rise / grow / climb / surge / expand / a rise in","趋势"],["decrease","fall / decline / drop / plummet / a reduction in","趋势"],
+["cause","lead to / result in / give rise to / trigger","因果"],["because of","due to / owing to / thanks to / given","因果"],
+["result from","stem from / arise from / be attributed to","因果"],["affect","influence / shape / have an impact on","因果"],
+["show","demonstrate / indicate / reveal / provide evidence for","论证"],["prove","confirm / establish / verify","论证"],
+["think","argue / claim / contend / maintain","论证"],["assumption","premise / presupposition / hypothesis","名词化"],
+["analyse","examine / investigate / look into","同义动词"],["assess","evaluate / gauge / appraise","同义动词"],
+["reduce","cut / lower / curb / trim / lessen","同义动词"],["improve","enhance / boost / strengthen / refine","同义动词"],
+["worsen","deteriorate / decline / degrade","同义动词"],["limit","constrain / restrict / cap / curb","同义动词"],
+["help","facilitate / enable / support / aid","同义动词"],["hinder","impede / obstruct / hold back","同义动词"],
+["use","utilise / employ / draw on / adopt","同义动词"],["choose","select / opt for / pick","同义动词"],
+["collect","gather / compile / assemble","同义动词"],["measure","quantify / gauge / record","同义动词"],
+["important","significant / crucial / vital / key","程度"],["big","substantial / considerable / marked / large-scale","程度"],
+["small","marginal / slight / modest / minimal","程度"],["very","highly / considerably / markedly","程度"],
+["often","frequently / in many cases / typically","程度"],["always","invariably / without exception","绝对化"],
+["many","numerous / a wide range of / a multitude of","数量"],["some","a number of / certain / a proportion of","数量"],
+["all","every / each and every / universal","绝对化"],["about","approximately / roughly / around","数量"],
+["but","however / nevertheless / yet / whereas","转折"],["also","moreover / furthermore / in addition","递进"],
+["for example","for instance / such as / including / notably","举例"],["therefore","thus / hence / consequently / as a result","因果"],
+["people","individuals / residents / participants / the public","名词化"],["workers","employees / staff / the workforce","名词化"],
+["children","young people / minors / pupils","名词化"],["money","funding / budget / resources / finance","名词化"],
+["cost","expenditure / outlay / price / expense","名词化"],["jobs","employment / posts / positions","名词化"],
+["rules","regulations / restrictions / requirements","名词化"],["problem","issue / challenge / difficulty / concern","名词化"],
+["solution","remedy / measure / approach / response","名词化"],["effect","impact / consequence / implication / outcome","名词化"],
+["reason","factor / cause / driver / explanation","名词化"],["result","finding / outcome / consequence / evidence","名词化"],
+["study","research / investigation / survey / analysis","名词化"],["change","shift / transition / transformation / variation","名词化"],
+["growth","expansion / increase / upturn","名词化"],["decline","downturn / reduction / contraction","名词化"],
+["opinion","view / perspective / stance / position","观点"],["agree","concur / be in favour of / share the view","观点"],
+["disagree","dispute / challenge / take issue with","观点"],["likely","probable / expected / in most cases","限定"],
+["maybe","possibly / potentially / may / might","限定"],["in cities","in urban areas / in densely populated areas","范围"],
+["worldwide","globally / across countries / internationally","范围"],["cheap","low-cost / affordable / inexpensive","口语化"],
+["get worse","deteriorate / decline","口语化"],["find out","discover / establish / identify","口语化"]
+];
+
+const COLLOC=[
+["pose a threat to","对…构成威胁","Air pollution poses a threat to children."],
+["play a role in","在…中起作用","Diet plays a role in long-term health."],
+["raise concerns","引发担忧","The findings raise concerns about safety."],
+["meet a demand","满足需求","New routes were added to meet demand."],
+["have an impact on","对…产生影响","Screen time has an impact on sleep."],
+["gain access to","获得…的使用权","Rural pupils gained access to libraries."],
+["a demand for","对…的需求","There is growing demand for flexible work."],
+["a solution to","…的解决办法","A solution to congestion is still debated."],
+["a rise in","…的上升","A rise in fuel prices was recorded."],
+["consistent with","与…一致","The data are consistent with the model."],
+["responsible for","对…负责、是…的原因","Traffic is responsible for much of the noise."],
+["susceptible to","易受…影响","Older residents are susceptible to heat."],
+["reliant on","依赖…","The system is reliant on manual input."],
+["in response to","为回应…","Rules were tightened in response to complaints."],
+["in line with","与…相符","The results are in line with earlier work."],
+["in contrast to","与…相反","In contrast to 2010, costs fell."],
+["on average","平均而言","On average, commuters spend 40 minutes."],
+["to some extent","在某种程度上","The policy helped to some extent."],
+["a proportion of","一部分","A proportion of respondents disagreed."],
+["a wide range of","广泛的","A wide range of factors were considered."],
+["take into account","考虑到","The model takes account of seasonality."],
+["give rise to","引起","Delays give rise to further costs."],
+["lead to","导致","Better signage led to fewer errors."],
+["result in","导致","The change resulted in shorter queues."],
+["stem from","源于","The gap stems from unequal funding."],
+["be attributed to","归因于","The decline was attributed to cost."],
+["draw a conclusion","得出结论","It is too early to draw a conclusion."],
+["provide evidence for","为…提供证据","The trial provides evidence for the claim."],
+["establish a link","确立联系","Researchers established a link between the two."],
+["address an issue","处理问题","The paper addresses this issue directly."],
+["conduct a survey","开展调查","A survey was conducted in 2019."],
+["collect data","收集数据","Data were collected over six months."],
+["carry out research","开展研究","Research was carried out in three cities."],
+["allocate resources","分配资源","Resources were allocated to primary schools."],
+["implement a policy","实施政策","The council implemented the policy in 2015."],
+["enforce a rule","执行规定","Staff enforced the new rule strictly."],
+["comply with","遵守","All sites must comply with the standard."],
+["level off","趋于平稳","Enrolment levelled off after 2018."],
+["account for","解释、占比","Exports account for a third of revenue."]
+];
+
+const SUFFIX=[
+["-tion / -sion","名词","regulate → regulation","表示动作或过程"],
+["-ment","名词","assess → assessment","表示结果或状态"],
+["-ance / -ence","名词","resist → resistance","表示性质或状态"],
+["-ity","名词","equal → equality","抽象性质"],
+["-ness","名词","aware → awareness","抽象状态"],
+["-sis","名词","analyse → analysis","多用于希腊词源"],
+["-ive","形容词","effect → effective","具有…倾向"],
+["-al / -ic","形容词","economy → economic","与…相关"],
+["-able / -ible","形容词","access → accessible","可…的"],
+["-less","形容词","care → careless","无…的"],
+["-ise / -ize","动词","digital → digitise","使…化"],
+["-en","动词","wide → widen","使变…"],
+["-ly","副词（多数）","significant → significantly","方式；但 friendly 是形容词"],
+["un- / in- / im- / dis-","否定前缀","adequate → inadequate","整体反转论断方向"]
+];
+
+window.EXTRA_BUTTONS=[
+ {mode:"words",label:"核心词表",title:"按主题浏览 160 个核心词与派生、改写"},
+ {mode:"daily",label:"今日 30 词",title:"对应 W3 每日 ≥30 词打卡"},
+ {mode:"exam",label:"30 题验收",title:"对应 W8 抽测 30 题 ≥27 正确"},
+ {mode:"chapter",label:"返回章节",title:"回到逐讲内容"}
+];
+
+const TOPICS=["全部","教育","科技","环境","健康","经济","社会","城市交通","文化媒体"];
+let topic="全部",examList=null,examAns={},examDone=false;
+
+function wordDone(){return new Set(st.extra.doneWords||[]);}
+function setWordDone(w,on){
+ const s=wordDone();if(on)s.add(w);else s.delete(w);
+ st.extra.doneWords=[...s];save();
+}
+function topicList(){
+ return topic==="全部"?WORDS:WORDS.filter(x=>x[5]===topic);
+}
+function wordCard(x,compact){
+ const w=x[0],d=wordDone().has(w);
+ return '<div class="wordcard'+(d?' done':'')+(compact?'':'')+'" data-word="'+esc(w)+'">'+
+  '<div><span class="w">'+esc(w)+'</span><span class="p">'+esc(x[1])+'</span>'+
+  '<button class="mini wide" data-wdone="'+esc(w)+'" style="float:right">'+(d?'✓ 已记':'标为已记')+'</button></div>'+
+  '<div class="z">'+esc(x[2])+' · '+esc(x[5])+'</div>'+
+  '<div class="more"><div><b>派生：</b>'+esc(x[3])+'</div><div style="margin-top:4px"><b>常见改写：</b>'+esc(x[4])+'</div>'+
+  '<div style="margin-top:6px"><button class="mini wide" data-say="'+esc(w)+'">▶ 朗读</button></div></div></div>';
+}
+function chipHTML(){
+ return '<div class="chiprow">'+TOPICS.map(t=>'<button class="chipbtn'+(t===topic?' on':'')+'" data-topic="'+esc(t)+'">'+esc(t)+'</button>').join("")+'</div>';
+}
+
+window.EXTRA_VIEWS={
+ words:function(){
+  const q=(st.q||"").trim().toLowerCase();
+  let list=topicList();
+  if(q)list=list.filter(x=>x.join(" ").toLowerCase().indexOf(q)>=0);
+  const d=wordDone().size;
+  let h='<div class="sec"><h2>核心学术词表 · '+list.length+' 条</h2>'+
+   '<div class="sub">点词条展开派生与常见改写；「标为已记」写入本页进度。共 '+WORDS.length+' 个核心词，配合派生可识别约 3–4 倍词形。</div>'+chipHTML()+
+   '<div class="statrow"><span>核心词 <b>'+WORDS.length+'</b></span><span>当前筛选 <b>'+list.length+'</b></span><span>已记 <b>'+d+'</b> / '+WORDS.length+'</span><span>目标 W7 累计 ≥500 词（自行摘录，本表不替代）</span></div>'+
+   (list.length?'<div class="wordgrid">'+list.map(x=>wordCard(x)).join("")+'</div>':'<div class="empty">该筛选下没有词条</div>')+
+   '<div class="note" style="margin-top:14px"><strong>边界：</strong>本表为原创整理的核心词与常见派生，<strong>不是官方指定词汇表</strong>，也不代表考试会考到相同词。W3 每日 30 词与 W7 累计 500 词仍须自行摘录并做错因归因（规划推断）。</div></div>';
+  $("#content").innerHTML=h;
+ },
+ daily:function(){
+  const all=WORDS,per=30,max=Math.ceil(all.length/per);
+  let day=Math.min(Math.max(0,st.extra.day||0),max-1);
+  const list=all.slice(day*per,(day+1)*per);
+  const done=wordDone(),n=list.filter(x=>done.has(x[0])).length;
+  let h='<div class="sec"><h2>今日 30 词 · 第 '+(day+1)+' / '+max+' 批</h2>'+
+   '<div class="sub">对应 W3「每日 ≥30 词」；点卡片展开派生与改写，逐条点「标为已记」。这批完成 '+n+' / '+list.length+'。</div>'+
+   '<div class="chiprow"><button class="chipbtn" data-day="-1">← 上一批</button><button class="chipbtn" data-day="1">下一批 →</button>'+
+   '<button class="chipbtn" data-mode="words">打开完整词表</button><button class="chipbtn" data-dayall="1">整批标为已记</button></div>'+
+   '<div class="statrow"><span>累计已记 <b>'+done.size+'</b> / '+WORDS.length+'</span><span>每批 <b>30</b> 词</span><span>共 <b>'+max+'</b> 批可循环</span></div>'+
+   '<div class="wordgrid">'+list.map(x=>wordCard(x)).join("")+'</div>'+
+   '<div class="note" style="margin-top:14px">打卡只存本页浏览器 localStorage，<strong>不写入学习工作区题库</strong>；换设备或清缓存会归零。自行摘录与默写记录仍需落到工作区（规划推断）。</div></div>';
+  $("#content").innerHTML=h;
+ },
+ exam:function(){
+  if(!examList){
+   const pool=[];
+   DATA.forEach(c=>c.quiz.forEach((q,i)=>{if(q.t==="c")pool.push({q:q,key:c.id+"-"+i});}));
+   const copy=pool.slice();
+   for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]];}
+   examList=copy.slice(0,30);examAns={};examDone=false;
+  }
+  let h='<div class="sec"><h2>30 题验收 · W8 阶段线</h2>'+
+   '<div class="sub">计划 W8 要求「词汇抽测 30 题 ≥27 正确」。本验收从本页题库随机抽 30 道选择题，交卷后给出得分与达标判定；<strong>不写入工作区题库</strong>，也不等于正式模考成绩（规划推断）。</div>'+
+   '<div class="statrow"><span>已作答 <b>'+Object.keys(examAns).length+'</b> / 30</span><span>历史最好 <b>'+(st.extra.bestScore||"—")+'</b> / 30</span></div>';
+  if(examDone){
+   const score=examList.reduce((m,x,i)=>m+(examAns[i]===x.q.a?1:0),0);
+   const pass=score>=27;
+   h+='<div class="clockbox"><div class="score '+(pass?'ok':'no')+'">'+score+' / 30</div><div><strong>'+(pass?'达标（≥27）':'未达标（< 27）')+'</strong><div class="seg">按 W8 阶段验收线判定，属规划推断，非官方标准。</div></div></div>';
+  }
+  examList.forEach((x,i)=>{
+   h+='<div class="examq"><div class="t">'+(i+1)+'. '+esc(x.q.q)+'</div>';
+   h+=x.q.o.map((o,j)=>{
+    let cls="o";
+    if(examDone){if(j===x.q.a)cls+=" right";else if(examAns[i]===j)cls+=" wrong";}
+    else if(examAns[i]===j)cls+=" sel";
+    return '<button class="'+cls+'" data-examopt="'+i+':'+j+'"'+(examDone?' disabled':'')+'>'+esc(o)+'</button>';
+   }).join("");
+   if(examDone)h+='<div class="caseline" style="margin-top:7px"><div class="ans">'+esc(x.q.e)+'</div></div>';
+   h+='</div>';
+  });
+  h+='<div class="masterbar">'+(examDone
+    ?'<button class="bigbtn" data-examagain="1">重新抽一组</button>'
+    :'<button class="bigbtn" data-examsubmit="1">交卷（已答 '+Object.keys(examAns).length+' / 30）</button>')+
+    '<span class="mstat">未答完也可交卷，未作答计为错误</span></div></div>';
+  $("#content").innerHTML=h;
+ }
+};
+
+window.EXTRA_RENDER=function(type){
+ if(type==="words"){
+  return '<h3 class="blk">词表速览</h3><div class="note">完整可筛选词表见顶部「核心词表」：'+WORDS.length+' 个核心词，按 8 个主题分类，含派生与常见同义改写。</div>'+
+   '<div class="wordgrid">'+WORDS.slice(0,6).map(x=>wordCard(x)).join("")+'</div>'+
+   '<div class="minirow"><button class="mini wide" data-mode="words">打开完整词表</button><button class="mini wide" data-mode="daily">今日 30 词</button></div>';
+ }
+ if(type==="suffix"){
+  let h='<h3 class="blk">词族后缀速查 · '+SUFFIX.length+' 类</h3><table><thead><tr><th>后缀 / 前缀</th><th>词性</th><th>示例</th><th>说明</th></tr></thead><tbody>';
+  SUFFIX.forEach(r=>{h+='<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td><td>'+esc(r[3])+'</td></tr>';});
+  return h+'</tbody></table>';
+ }
+ if(type==="para"){
+  let h='<h3 class="blk">题干 ↔ 原文同义替换 · '+PARA.length+' 组</h3><div class="note">按类型记忆常见改写可能性；<strong>不是官方对应表</strong>，任何替换都要回原文核对范围、方向与否定（通识/推断）。</div>'+
+   '<table><thead><tr><th>题干常见表述</th><th>原文可能出现的写法</th><th>类型</th></tr></thead><tbody>';
+  PARA.forEach(r=>{h+='<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td></tr>';});
+  return h+'</tbody></table>';
+ }
+ if(type==="colloc"){
+  let h='<h3 class="blk">高频搭配 · '+COLLOC.length+' 条</h3><table><thead><tr><th>搭配</th><th>中文</th><th>例句</th></tr></thead><tbody>';
+  COLLOC.forEach(r=>{h+='<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td></tr>';});
+  return h+'</tbody></table>';
+ }
+ return "";
+};
+
+window.EXTRA_SEARCH=function(q){
+ const out=[];
+ WORDS.forEach(x=>{if(x.join(" ").toLowerCase().indexOf(q)>=0)out.push({label:x[0]+" · "+x[2],sub:"词表 · "+x[5]+" · "+x[3],mode:"words"});});
+ PARA.forEach(x=>{if(x.join(" ").toLowerCase().indexOf(q)>=0)out.push({label:x[0]+" → "+x[1],sub:"同义替换 · "+x[2],mode:"chapter",goto:"V15"});});
+ COLLOC.forEach(x=>{if(x.join(" ").toLowerCase().indexOf(q)>=0)out.push({label:x[0]+" · "+x[1],sub:"搭配 · "+x[2],mode:"chapter",goto:"V16"});});
+ SUFFIX.forEach(x=>{if(x.join(" ").toLowerCase().indexOf(q)>=0)out.push({label:x[0]+" · "+x[1],sub:"词族后缀 · "+x[2],mode:"chapter",goto:"V14"});});
+ return out;
+};
+
+window.EXTRA_INIT=function(){
+ document.addEventListener("click",function(e){
+  const t=e.target;
+  const w=t.closest("[data-word]");
+  if(w&&!t.closest("[data-wdone]")&&!t.closest("[data-say]")){w.classList.toggle("open");return;}
+  const wd=t.closest("[data-wdone]");
+  if(wd){const k=wd.dataset.wdone;setWordDone(k,!wordDone().has(k));render();return;}
+  const tp=t.closest("[data-topic]");if(tp){topic=tp.dataset.topic;render();return;}
+  const dy=t.closest("[data-day]");
+  if(dy){const max=Math.ceil(WORDS.length/30);st.extra.day=Math.min(Math.max(0,(st.extra.day||0)+(+dy.dataset.day)),max-1);save();render();return;}
+  const da=t.closest("[data-dayall]");
+  if(da){const s=wordDone();WORDS.slice((st.extra.day||0)*30,(st.extra.day||0)*30+30).forEach(x=>s.add(x[0]));st.extra.doneWords=[...s];save();render();toast("整批已标为已记");return;}
+  const eo=t.closest("[data-examopt]");
+  if(eo){const p=eo.dataset.examopt.split(":");examAns[+p[0]]=+p[1];render();return;}
+  const es=t.closest("[data-examsubmit]");
+  if(es){
+   examDone=true;
+   const score=examList.reduce((m,x,i)=>m+(examAns[i]===x.q.a?1:0),0);
+   if(score>(st.extra.bestScore||0)){st.extra.bestScore=score;save();}
+   render();toast("得分 "+score+" / 30");return;
+  }
+  const ea=t.closest("[data-examagain]");
+  if(ea){examList=null;render();return;}
+ });
+};
+
+window.afterRender=function(){
+ const bar=$("#extraBar");
+ if(!bar||!window.EXTRA_BUTTONS)return;
+ bar.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.mode===st.mode));
+};
+
+
+const KEY="ielts-vocab-v1";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+let st={cur:DATA[0].id,mode:"chapter",q:"",theme:"light",zh:true,pitOnly:false,
+        done:new Set(),ans:{},extra:{}};
+try{
+ const o=JSON.parse(localStorage.getItem(KEY)||"{}");
+ if(o.cur)st.cur=o.cur; if(o.mode)st.mode=o.mode; if(o.theme)st.theme=o.theme;
+ st.q=o.q||""; st.zh=o.zh!==false; st.pitOnly=!!o.pitOnly;
+ st.done=new Set(o.done||[]); st.ans=o.ans||{}; st.extra=o.extra||{};
+}catch(e){}
+function save(){
+ try{localStorage.setItem(KEY,JSON.stringify({cur:st.cur,mode:st.mode,q:st.q,theme:st.theme,zh:st.zh,
+   pitOnly:st.pitOnly,done:[...st.done],ans:st.ans,extra:st.extra}));}catch(e){}
+}
+function toast(m){const t=$("#toast");if(!t)return;t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),1900);}
+function say(t){
+ if(!("speechSynthesis" in window))return;
+ try{const u=new SpeechSynthesisUtterance(t);if(window.IELTS_pickVoice)window.IELTS_pickVoice(u);
+ u.rate=.92;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}
+}
+let tmpAns={},tmpList=[];
+function prog(){
+ const n=st.done.size,t=DATA.length;
+ const x=$("#progTxt");if(x)x.textContent=n+" / "+t+" 讲";
+ const b=$("#progBar");if(b)b.style.width=(t?n/t*100:0)+"%";
+}
+function nav(){
+ let h="",last="";
+ DATA.forEach((c,i)=>{
+  if(c.tag!==last){h+='<div class="group">'+esc(c.tag)+'</div>';last=c.tag;}
+  h+='<button class="nav'+(st.mode==="chapter"&&st.cur===c.id?" on":"")+'" data-goto="'+c.id+'"><span class="n">'+(i+1)+'</span><span>'+esc(c.title)+'</span>'+(st.done.has(c.id)?'<span class="tick">✓</span>':'')+'</button>';
+ });
+ const n=$("#nav");if(n)n.innerHTML=h;
+}
+function hero(){
+ const e=$("#hero");if(!e)return;
+ const m=st.mode,v=window.HERO_TEXT&&window.HERO_TEXT[m];
+ e.innerHTML='<h1>'+esc("词汇与同义替换")+'</h1><p>'+(v||window.HERO_DEFAULT||"")+'</p>'+
+  '<div style="margin-top:9px">'+(window.HERO_PILLS||[]).map(p=>'<span class="pill">'+esc(p)+'</span>').join("")+'</div>';
+}
+function quizHTML(list,prefix,ephemeral){
+ return list.map((q,i)=>{
+  const key=prefix+"-"+i;
+  const rec=ephemeral?tmpAns[key]:st.ans[key];
+  let h='<div class="quiz" data-key="'+key+'"><div class="qh">'+esc(q.q)+'</div>';
+  if(q.t==="c"){
+   h+=(q.o||[]).map((o,j)=>{
+    let cls="opt";
+    if(rec){if(j===q.a)cls+=" right";else if(j===rec.i)cls+=" wrong";}
+    return '<button class="'+cls+'" data-opt="'+j+'" data-key="'+key+'" data-correct="'+q.a+'"'+
+      (ephemeral?' data-ephemeral="1"':'')+(rec?' disabled':'')+'>'+esc(o)+'</button>';
+   }).join("");
+  }else{
+   h+='<div class="blankrow"><input data-blank="'+key+'" placeholder="填写答案，多空用 / 分隔" value="'+esc(rec?rec.v:"")+'"'+(rec?' disabled':'')+'>'+
+     (rec?'':'<button class="mini wide" data-submit="'+key+'"'+(ephemeral?' data-ephemeral="1"':'')+'>提交</button>')+'</div>';
+  }
+  if(rec){
+   h+='<div class="fb'+(rec.ok?'':' no')+'" style="display:block"><b>'+(rec.ok?"正确":"再看解析")+'</b> · '+esc(q.e)+'</div>';
+  }
+  h+='<div class="minirow"><button class="mini wide" data-retry="'+key+'">↻ 重做本题</button></div></div>';
+  return h;
+ }).join("");
+}
+function renderChapter(){
+ const c=DATA.find(x=>x.id===st.cur)||DATA[0];
+ let h='<div class="sec"><h2>'+c.n+'. '+esc(c.title)+'</h2><div class="sub">'+esc(c.goal)+'</div>';
+ h+='<div class="lead"><strong>为什么考：</strong>'+esc(c.why)+'</div>';
+ if(!st.pitOnly){
+  h+='<h3 class="blk">规则与用法</h3><table><thead><tr><th>要点</th><th>说明</th><th>例证</th></tr></thead><tbody>';
+  c.rules.forEach(r=>{h+='<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td></tr>';});
+  h+='</tbody></table><h3 class="blk">例句（点 ▶ 朗读）</h3>';
+  c.ex.forEach(e=>{h+='<div class="ex"><div class="l"><div class="en">'+esc(e[0])+'</div>'+(st.zh?'<div class="zh">'+esc(e[1])+'</div>':'')+
+    '</div><button class="mini" data-say="'+esc(e[0])+'">▶</button></div>';});
+ }
+ h+='<h3 class="blk">易错对照</h3>';
+ c.pit.forEach(p=>{h+='<div class="pit"><div class="row"><div class="w">✗ '+esc(p[0])+'</div><div class="r">✓ '+esc(p[1])+'</div></div><div class="why">'+esc(p[2])+'</div></div>';});
+ h+='<h3 class="blk">即练</h3>'+quizHTML(c.quiz,c.id,false);
+ if(c.extra&&window.EXTRA_RENDER)h+=window.EXTRA_RENDER(c.extra);
+ const done=st.done.has(c.id);
+ h+='<div class="masterbar"><button class="bigbtn'+(done?' ghost':'')+'" data-master="'+c.id+'">'+(done?"✓ 已掌握（点击取消）":"标记本讲已掌握")+'</button>'+
+   '<span class="mstat">网页勾选仅作自查，不等于工作区题库的掌握度升级</span></div></div>';
+ $("#content").innerHTML=h;
+}
+function renderRandom(){
+ const pool=[];
+ DATA.forEach(c=>c.quiz.forEach((q,i)=>{if(q.t==="c")pool.push({q:q,key:c.id+"-"+i});}));
+ tmpList=[];tmpAns={};
+ const copy=pool.slice();
+ for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]];}
+ tmpList=copy.slice(0,8);
+ let h='<div class="sec"><h2>随机抽测 · 8 题</h2><div class="sub">临时抽测，<strong>不写入</strong>本页进度，也不影响工作区题库的 due 队列。</div>';
+ h+=quizHTML(tmpList.map(x=>x.q),"tmp",true);
+ h+='<div class="masterbar"><button class="bigbtn ghost" id="againBtn">再抽一组</button><span class="mstat">答完即显解析，可点「↻ 重做本题」</span></div></div>';
+ $("#content").innerHTML=h;
+}
+function renderSearch(term){
+ const q=term.toLowerCase();let hits=[];
+ DATA.forEach(c=>{
+  const hay=[c.title,c.goal,c.why].concat(c.rules.flat(),c.ex.flat(),c.pit.flat(),c.quiz.map(x=>x.q)).join(" ").toLowerCase();
+  if(hay.indexOf(q)>=0)hits.push({label:c.n+". "+c.title,sub:"章节 · "+c.tag,goto:c.id});
+ });
+ if(window.EXTRA_SEARCH)hits=hits.concat(window.EXTRA_SEARCH(q));
+ let h='<div class="sec"><h2>搜索「'+esc(term)+'」</h2><div class="sub">命中 '+hits.length+' 条 · 点结果跳转</div>';
+ h+=hits.length?hits.slice(0,120).map(x=>'<div class="hit" '+(x.goto?'data-goto="'+x.goto+'"':'data-mode="'+x.mode+'"')+'>'+esc(x.label)+'<span>'+esc(x.sub)+'</span></div>').join(""):'<div class="empty">没有命中，换个关键词试试</div>';
+ h+='</div>';
+ $("#content").innerHTML=h;
+}
+function render(){
+ document.documentElement.setAttribute("data-theme",st.theme||"light");
+ const tb=$("#themeBtn");if(tb)tb.textContent=st.theme==="dark"?"浅色":"深色";
+ nav();hero();prog();
+ $("#zhBtn")&&($("#zhBtn").textContent=st.zh?"隐藏中文":"显示中文");
+ $("#pitBtn")&&$("#pitBtn").classList.toggle("on",st.pitOnly);
+ const m=st.mode||"chapter";
+ if(window.EXTRA_VIEWS&&window.EXTRA_VIEWS[m])window.EXTRA_VIEWS[m]();
+ else if(m==="random")renderRandom();
+ else if(m==="search")renderSearch($("#q").value.trim());
+ else renderChapter();
+ if(window.afterRender)window.afterRender();
+}
+function setMode(m){st.mode=m;save();render();}
+document.addEventListener("click",function(e){
+ const t=e.target;
+ const g=t.closest("[data-goto]");if(g){st.cur=g.dataset.goto;st.mode="chapter";save();render();return;}
+ const md=t.closest("[data-mode]");if(md){setMode(md.dataset.mode);return;}
+ const s=t.closest("[data-say]");if(s){say(s.dataset.say);return;}
+ const o=t.closest("[data-opt]");
+ if(o){
+  const key=o.dataset.key,i=+o.dataset.opt,ok=i===+o.dataset.correct;
+  if(o.dataset.ephemeral==="1")tmpAns[key]={i:i,ok:ok};else{st.ans[key]={i:i,ok:ok};save();}
+  render();return;
+ }
+ const sb=t.closest("[data-submit]");
+ if(sb){
+  const key=sb.dataset.key,inp=document.querySelector('[data-blank="'+key+'"]');
+  const v=inp?inp.value.trim():"";
+  const src=(key.indexOf("tmp-")===0?tmpList:DATA.find(c=>key.indexOf(c.id+"-")===0).quiz);
+  const idx=key.indexOf("tmp-")===0?+key.split("-")[1]:+key.split("-").slice(1).join("-");
+  const item=key.indexOf("tmp-")===0?tmpList[idx].q:src[+key.split("-").pop()];
+  const want=(item.a||[]).map(x=>String(x).toLowerCase().replace(/[.\s]/g,""));
+  const got=v.toLowerCase().replace(/[.\s]/g,"").split("/").map(x=>x.trim());
+  /* 每个数组元素对应一个空；元素内部用 | 分隔可接受的等价写法 */
+  const ok=got.length===want.length&&want.every((w,j)=>w.split("|").indexOf(got[j])>=0);
+  if(sb.dataset.ephemeral==="1")tmpAns[key]={v:v,ok:ok};else{st.ans[key]={v:v,ok:ok};save();}
+  render();return;
+ }
+ const ms=t.closest("[data-master]");
+ if(ms){const id=ms.dataset.master;if(st.done.has(id))st.done.delete(id);else st.done.add(id);save();render();return;}
+ if(t.closest("#againBtn")){renderRandom();return;}
+});
+const eb=$("#extraBar");
+if(eb&&window.EXTRA_BUTTONS){
+ eb.innerHTML=window.EXTRA_BUTTONS.map(b=>'<button class="iconbtn" data-mode="'+b.mode+'" id="btn-'+b.mode+'" title="'+esc(b.title||"")+'">'+esc(b.label)+'</button>').join("");
+}
+$("#themeBtn")&&($("#themeBtn").onclick=()=>window.IELTS_setTheme(st.theme==="dark"?"light":"dark",false));
+$("#zhBtn")&&($("#zhBtn").onclick=()=>{st.zh=!st.zh;save();render();});
+$("#pitBtn")&&($("#pitBtn").onclick=()=>{st.pitOnly=!st.pitOnly;save();render();toast(st.pitOnly?"只看易错与练习":"显示全部内容");});
+$("#randBtn")&&($("#randBtn").onclick=()=>{const q=$("#q");if(q)q.value="";setMode("random");});
+$("#resetBtn")&&($("#resetBtn").onclick=()=>{if(!confirm("清空本页已掌握标记与答题记录？不影响工作区题库复习队列。"))return;st.done=new Set();st.ans={};st.extra={};save();render();toast("进度已重置");});
+$("#voiceSel")&&($("#voiceSel").onchange=e=>window.IELTS_setVoice(e.target.value));
+let _qt=null;
+$("#q")&&($("#q").oninput=()=>{clearTimeout(_qt);_qt=setTimeout(()=>{const v=$("#q").value.trim();st.q=v;if(v){st.mode="search";save();render();}else{st.mode="chapter";save();render();}},140);});
+if(window.EXTRA_INIT)window.EXTRA_INIT();
+render();
+
+/* ===== 交互协同层：主题 / 朗读口音 / 搜索 / 重做（2026-11-13 优化） ===== */
+(function(){
+ var p=new URLSearchParams(location.search);
+ var sc=p.get("sharecode");
+ var q=sc?"?sharecode="+encodeURIComponent(sc):"";
+ document.querySelectorAll("a.navlink").forEach(function(a){
+  var h=a.getAttribute("href"),i=h.indexOf("#");
+  a.href=i<0?h+q:h.slice(0,i)+q+h.slice(i);
+ });
+ var embed=p.get("embed")==="1";
+ if(embed)document.body.classList.add("embed");
+
+ /* 清理早期版本随机抽测误写入的临时答题记录 */
+ if(st.ans){
+  var dirty=false;
+  Object.keys(st.ans).forEach(function(k){if(k.indexOf("tmp-")===0){delete st.ans[k];dirty=true;}});
+  if(dirty){try{save();}catch(e){}}
+ }
+
+ /* 朗读口音：三个标签统一，由总览页广播 */
+ var V=p.get("voice");
+ if(!V||!/^en-(GB|US|AU)$/.test(V)){try{V=localStorage.getItem("ielts-hub-voice")||"en-GB";}catch(e){V="en-GB";}}
+ if(!/^en-(GB|US|AU)$/.test(V))V="en-GB";
+ window.IELTS_VOICE=V;window.IELTS_VOICES=[];
+ if(st.voice!==undefined)st.voice=V;
+ var vsel0=document.querySelector("#voiceSel");if(vsel0)vsel0.value=V;
+ function loadV(){try{window.IELTS_VOICES=(window.speechSynthesis&&speechSynthesis.getVoices())||[];}catch(e){window.IELTS_VOICES=[];}}
+ loadV();
+ if(window.speechSynthesis&&"addEventListener" in speechSynthesis)speechSynthesis.addEventListener("voiceschanged",loadV);
+ window.IELTS_pickVoice=function(u){
+  var v=window.IELTS_VOICE||"en-GB";u.lang=v;
+  var all=window.IELTS_VOICES||[],low=v.toLowerCase(),hit=null,i;
+  for(i=0;i<all.length;i++){if(all[i].lang&&all[i].lang.replace("_","-").toLowerCase().indexOf(low)===0){hit=all[i];break;}}
+  if(!hit)for(i=0;i<all.length;i++){if(all[i].lang&&all[i].lang.toLowerCase().indexOf("en")===0){hit=all[i];break;}}
+  if(hit)u.voice=hit;
+ };
+ function setVoice(v,silent){
+  if(!/^en-(GB|US|AU)$/.test(v))return;
+  window.IELTS_VOICE=v;
+  try{localStorage.setItem("ielts-hub-voice",v);}catch(e){}
+  if(st.voice!==undefined)st.voice=v;
+  var sel=document.querySelector("#voiceSel");if(sel)sel.value=v;
+  if(!silent){
+   if(embed&&window.parent!==window)try{window.parent.postMessage({type:"ielts-voice-request",voice:v},"*");}catch(e){}
+   try{toast("朗读口音已设为 "+v);}catch(e){}
+  }
+ }
+
+ /* 主题：子页改动同步总览，总览广播同步子页；按钮文案始终一致 */
+ function setTheme(v,fromHub){
+  if(v!=="dark"&&v!=="light")return;
+  st.theme=v;
+  document.documentElement.setAttribute("data-theme",v);
+  var b=document.querySelector("#themeBtn");if(b)b.textContent=v==="dark"?"浅色":"深色";
+  try{save();}catch(e){}
+  if(!fromHub&&embed&&window.parent!==window){
+   try{window.parent.postMessage({type:"ielts-theme-request",theme:v},"*");}catch(e){}
+  }
+ }
+ window.IELTS_setTheme=setTheme;
+
+ window.IELTS_setTheme=setTheme;
+ window.IELTS_setVoice=setVoice;
+ /* 「重做本题」：清除该题记录并重新渲染当前视图 */
+ document.addEventListener("click",function(e){
+  var b=e.target.closest&&e.target.closest("[data-retry]");
+  if(!b)return;
+  e.stopImmediatePropagation();e.preventDefault();
+  var box=b.closest(".quiz"),key=box&&box.dataset.key;
+  if(key&&st.ans){delete st.ans[key];try{save();}catch(err){}}
+  try{render();}catch(err){location.reload();}
+ });
+
+ window.addEventListener("message",function(e){
+  var d=e.data;
+  if(!d||typeof d!=="object")return;
+  if(d.type==="ielts-theme")setTheme(d.theme,true);
+  else if(d.type==="ielts-voice")setVoice(d.voice,true);
+  else if(d.type==="ielts-stop-speech"){try{speechSynthesis.cancel();}catch(err){}}
+  else if(d.type==="ielts-focus-search"){var i=document.querySelector("#q");if(i){i.focus();i.select();}}
+ });
+ document.addEventListener("keydown",function(e){
+  var t=(e.target&&e.target.tagName||"").toLowerCase();
+  if(e.key==="Escape"){
+   if(t==="input"){
+    e.target.value="";
+    if(st.q!==undefined)st.q="";
+    e.target.dispatchEvent(new Event("input",{bubbles:true}));
+    e.target.blur();
+   }else{try{speechSynthesis.cancel();}catch(err){}}
+   return;
+  }
+  if(["input","textarea","select"].indexOf(t)>=0)return;
+  if(e.key==="/"){e.preventDefault();var i=document.querySelector("#q");if(i)i.focus();return;}
+  if(e.key.toLowerCase()==="t"&&embed&&window.parent!==window){
+   try{window.parent.postMessage({type:"ielts-theme-request",theme:st.theme==="dark"?"light":"dark"},"*");}catch(err){}
+  }
+ });
+ setTheme(st.theme||"light",true);
+})();
+</script>
+</body>
+</html>

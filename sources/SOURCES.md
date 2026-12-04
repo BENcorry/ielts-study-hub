@@ -1,0 +1,34 @@
+# 来源索引
+
+编号 | 材料 | 类型 | 加入日期 | 备注
+--- | --- | --- | --- | ---
+S0 | 用户陈述（本会话问卷） | oral | 2026-11-11 | 目标总分 6.5；未考过、水平未测；备考周期 4–6 个月；每日 1–2 小时
+S1 | https://ielts.org/take-a-test/test-types/ielts-academic-test | 网页（官方） | 2026-11-11 | IELTS Academic 总览：总时长 2h45、四部分时长
+S2 | https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-listening | 网页（官方） | 2026-11-11 | 听力 4 parts / 40 题 / 约 30 分钟 / 6 类题型
+S3 | https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-reading | 网页（官方） | 2026-11-11 | 阅读 3 sections / 40 题 / 60 分钟 / 11 类题型 / 2150–2750 词
+S4 | https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-writing | 网页（官方） | 2026-11-11 | 写作 Task 1/2 字数与时间、四项评分标准、Task 2 双倍权重
+S5 | https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-speaking | 网页（官方） | 2026-11-11 | 口语 11–14 分钟、Part 1–3 时长、四项评分标准
+S6 | https://ielts.org/scores | 网页（官方） | 2026-11-11 | 总分四科平均就近半档、.25/.75 进位规则、40 分制原始分对照
+S7 | https://ielts.org/news-and-insights/updates-to-ielts-test-delivery | 网页（官方公告） | 2026-11-11 | 发布日期 2026-03-05；2026 年中起停纸笔、全面机考；部分市场可选 Writing on Paper
+S8 | 用户陈述（2026-11-12 追问确认） | oral | 2026-11-12 | 考试类别 = IELTS Academic；目标院校/项目无单项分数门槛；同意「考试日期未定则沿用相对周次，确定后重排」
+S9 | 原创雅思对话背诵网页 `ielts-study/dialogues/index.html` | 原创学习材料 / 网页 | 2026-11-12 | 6 类 66 场景 264 句中英对照对话 + 48 条句型；**非官方真题、非官方评分材料**；按 S2/S5 官方范围编写。线上：https://ielts-dialogue-drill.app.workbuddy.host/?sharecode=UXYAWT2ETX 。**访问须知**：必须保存含 `?sharecode=UXYAWT2ETX` 的完整链接，裸域名与无效 sharecode 实测返回 403；首访种下 `__wb_rsc` cookie，`Max-Age=2592000`（30 天），凭证过期后重新打开完整链接即可续期。官方文档「网站应用开发与发布 / 轻量发布」全文未提及发布链接有固定有效期；「产物分享」页的 30 天规则属另一套文件分享功能，不适用于本站。2026-11-13 起该链接先是双页站点，同日再升级为**三 Tab 站点**：入口 `index.html` 为总览页（三个标签），本对话页位于 `/dialogues.html`，语法页 `/grammar.html`，发音页 `/pronunciation.html`；标签切换不重载页面，三页进度各自独立。
+S10 | 原创雅思语法通关网页 `ielts-study/grammar/index.html`（同目录 `dialogues.html` 为对话页部署副本） | 原创学习材料 / 网页 | 2026-11-13 | 15 讲 + 4 附录：156 条规则、62 条英中例句、47 组中式英语易错对照、46 道可判分练习题；**非官方真题、非官方评分细则**；范围依据 S2/S3/S4/S5 官方页面，评分标准只引用 S4/S5 §Marking 公布的四项名称。线上：https://ielts-dialogue-drill.app.workbuddy.host/?sharecode=UXYAWT2ETX （对话页：https://ielts-dialogue-drill.app.workbuddy.host/dialogues.html?sharecode=UXYAWT2ETX ）。**官方 band descriptors 的具体等级描述尚未登记**，故本材料不作任何「band 6 / 7 语法要求」断言。2026-11-13 起并入三 Tab 站点，语法页路径改为 `/grammar.html`（入口让位给总览页）。
+S11 | 原创雅思发音教程 + 三 Tab 合并站点 `ielts-study/hub/` | 原创学习材料 / 网页 | 2026-11-13 | 发音教程 12 讲 + 4 附录：44 音素全表、49 组最小对立对、12 条数字/日期/姓名速查、25 条中式发音诊断、115 条规则、51 条例句、38 组易错、44 道即练题（含 3 道听辨题）；含逐句朗读（TTS）、英/美/澳口音切换、Part 2 两段式计时器、随机抽测、搜索、进度。**非官方真题、非官方评分细则、非官方发音评分描述**；范围依据 S2/S4/S5/S6/S7，口语四项标准只引用 S5 §Marking 公布的名称，官方 band descriptors 具体等级描述未登记，不作 band 级断言。合并站点 `hub/index.html` 用三个 iframe 标签承载 `S11` / `S10` / `S9`，共用一个分享链接且 sharecode 自动透传。线上：https://ielts-dialogue-drill.app.workbuddy.host/?sharecode=UXYAWT2ETX （发音页 `/pronunciation.html`、语法页 `/grammar.html`、对话页 `/dialogues.html`，均需带 `?sharecode=UXYAWT2ETX`）。四页均零外部依赖，本地 `ielts-study/hub/` 可离线双击。**2026-11-15 站点再次扩展**：入口总览页改为「基础能力（S11 / S10 / S9）＋ 题型实战（S12 / S13）」两组共 5 个 Tab，六个 HTML 同属 `ielts-study/hub/`，链接与 sharecode 不变；子页「返回总览」统一改为顶层导航，避免 iframe 内嵌套。**2026-11-13 08:00 交互修订（S11-rev，非新材料，不另占编号）**：修复返回键直接离开站点（改 pushState + popstate）、主题跨页不同步与按钮文案错乱、朗读口音三页不统一、对话页点开答案后被重渲染复原、练习题无法重做、随机抽测误写进度；新增加载提示、刷新当前页、统一口音下拉、停止朗读、键盘快捷键、移动端顶栏精简。实测（Chrome CDP）与模拟 DOM 冒烟测试均通过，线上四页重新部署后 HTTP 200。
+
+S12 | 原创雅思词汇与同义替换网页 `ielts-study/hub/vocabulary.html` | 原创学习材料 / 网页 | 2026-11-15 | 16 讲 + 4 类附录：161 个核心学术词（含派生与常见改写）、62 组题干↔原文同义替换、39 条高频搭配、14 类词族后缀、44 道即练题（32 选择 / 12 填空）；含「今日 30 词」分批打卡、「30 题验收 ≥27」、全文搜索、随机抽测与已掌握进度。**非官方真题、非官方指定词汇表、非官方评分材料**；结构依据 `[S2 §Summary]` `[S3 §Summary]`，判定边界依据 `[S3 §Question type 2]`，词表、同义替换配对、三步定位法与阈值均为原创策略推断（通识/推断）。线上：https://ielts-dialogue-drill.app.workbuddy.host/vocabulary.html?sharecode=UXYAWT2ETX
+S13 | 原创雅思阅读题型策略网页 `ielts-study/hub/reading.html` | 原创学习材料 / 网页 | 2026-11-15 | 16 讲 + 5 类附录：官方 11 类题型速查（名称、顺序、字数与复用规则依据 `[S3 §Types of question]` Question type 1–11）、16 条原创 TFNG 案例、4 类干扰项、4 段配速表、4 类错因归因表、48 道即练题（34 选择 / 14 填空）；含 60 分钟三段配速计时器与自练成绩记录、案例演练、题型筛选。**非官方真题、非官方题型解析、非官方评分细则**；30/40 训练线来自 `[S6 §Section band scores]` 的 band 7 整档平均值（半档线未公布，属推断），20/20/20 配速与错题分类为原创策略推断。官方 band descriptors 具体等级描述未登记，不作 band 级断言。线上：https://ielts-dialogue-drill.app.workbuddy.host/reading.html?sharecode=UXYAWT2ETX
+
+S14 | 原创雅思每周试题（W1 基线诊断卷）`ielts-study/hub/weekly.html`，数据源 `hub/papers.json`，生成器 `hub/gen_w1.py` + `hub/build_weekly.py` | 原创学习材料 / 网页 | 2026-11-21 | 听力 20（Form completion / Multiple choice / Matching / Short answer / Note completion）、阅读 20（TFNG / Matching headings / Sentence completion / Short answer / Multiple choice）、写作 2（Task 1 柱状图 + Task 2 议论文）、口语 7（Part 1–3）；逐题附答案、详解与易错点，含 30/60/11 分钟计时与「已做」标记。**非官方真题、非官方答案、非官方 band 断言**；题型名称与作答要求依据 `[S2 §Listening]`、`[S3 §Types of question]`、`[S4 §Academic Writing]`、`[S5 §Parts 1–3]`，训练线依据 `[S6 §Section band scores]`。作为第 6 个标签并入 `hub/index.html` 的「每周任务」组（6 标签 / 3 组，快捷键 1–6）。线上待用户确认后发布，本地零外部依赖。 | 
+
+S15 | 原创雅思听力题型策略网页 `ielts-study/hub/listening.html`，数据生成器 `hub/gen_listening.py` + 框架渲染器 `hub/build_strategy.py` | 原创学习材料 / 网页 | 2026-11-22 | 12 讲 + 3 附录：官方 6 类题型速查（Form/note/table completion、Multiple choice、Matching、Labelling a map/diagram/plan、Short answer、Diagram/flow-chart completion，依据 `[S2 §Types of question]`）、地图方位表、四类错因归因表、24 道即练题；练字数、答案顺序与预读定位，含多种口音提示。**非官方真题、非官方题型解析、非官方评分细则**；录音片段描述均为自拟，本页无音频文件、朗读用 TTS。四段式/错因四类/训练周节奏为「通识/推断」。作为第 6 个标签并入 `hub/index.html` 的「题型实战」组（9 标签 / 3 组，快捷键 1–9）。已整包同步到资料库节点 `8Vul31SJ5SHnh5WgL06eOD`（10 页，version 1）；零外部依赖。 |
+S16 | 原创雅思写作题型策略网页 `ielts-study/hub/writing.html`，数据生成器 `hub/gen_writing.py` + `hub/build_strategy.py` | 原创学习材料 / 网页 | 2026-11-22 | 12 讲 + 4 附录：Task 1 六类图形（柱状/折线/饼图/表格/流程/地图）+ Task 2 五类题型（opinion/discussion/advantages-disadvantages/two-part/direct）、官方四项评分标准名称对照、Task 1 四段式骨架、七项自检清单、24 道即练题。字数与时间依据 `[S4 §Academic Writing]`、四项标准名称与 Task 2 双倍权重依据 `[S4 §Marking]`、机考变化依据 `[S7]`。**非官方真题、非官方范文、非官方 band descriptors**；四段式/PEEL/自检清单为「通识/推断」，不作 band 级断言。已整包同步到资料库节点 `8Vul31SJ5SHnh5WgL06eOD`；零外部依赖。 |
+S17 | 原创雅思口语题型策略网页 `ielts-study/hub/speaking.html`，数据生成器 `hub/gen_speaking.py` + `hub/build_strategy.py` | 原创学习材料 / 网页 | 2026-11-22 | 12 讲 + 4 附录：Part 1/2/3 全覆盖、官方四项评分标准名称对照、三 Part 时长结构、cue card 展开流程、Part 3 五类功能（原因/影响/比较/解决/未来）答案框架、24 道即练题。时长与结构依据 `[S5 §Summary / §Part 1 / §Part 2 / §Part 3]`、四标准名称依据 `[S5 §Marking]`。**非官方真题、非官方参考答案、非官方 band descriptors**；短答长度/cue card 流程/功能分类/训练安排为「通识/推断」，不作 band 级断言。已整包同步到资料库节点 `8Vul31SJ5SHnh5WgL06eOD`；零外部依赖。 |
+
+## 引用与边界
+
+- 引用格式 `[S<n> <locator>]`，locator 取页面实际出现的章节标题（如 `[S4 §Marking]`、`[S6 §Overall band score]`）。
+- 网页无页码，未逐字核对原文位置的陈述一律标 `[S<n> 位置未核对]`。
+- 官方页面之外的判断（分数配额、周任务、时长分配、策略建议）一律标注「通识/推断」，不得写成官方结论。
+- 尚未登记的材料：剑桥雅思真题、官方写作/口语 band descriptors PDF、系统词汇/语法/发音教材（`S10`/`S11`/`S12` 为自编提纲，不替代教材）、本地考场机考细则、具体考试日期。**这些是证据缺口**，涉及它们的结论目前不成立。新增材料从 `S18` 起编号（当前已登记至 `S17`）。
+- 已消除的缺口：考试类别（Academic）与单项门槛（无），均由 `S8 用户陈述` 确认；目标院校要求材料不再需要。
+- 编号只增不复用；删除材料时保留行并标记 retired。

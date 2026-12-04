@@ -1,0 +1,24 @@
+{"ts": "2026-11-11T22:44:34+08:00", "id": "evt-0001", "surface": "plan", "action": "init", "payload": {"subject": "雅思 IELTS 6.5"}}
+{"ts": "2026-11-11T22:46:14+08:00", "id": "evt-0002", "surface": "plan", "action": "set_topic", "payload": {"topic": "考试结构与评分规则", "state": "unstarted", "evidence": ""}}
+{"ts": "2026-11-11T22:46:14+08:00", "id": "evt-0003", "surface": "plan", "action": "set_topic", "payload": {"topic": "机考环境与作答习惯", "state": "unstarted", "evidence": ""}}
+{"ts": "2026-11-11T22:46:14+08:00", "id": "evt-0004", "surface": "plan", "action": "set_topic", "payload": {"topic": "核心语法与句法", "state": "unstarted", "evidence": ""}}
+{"ts": "2026-11-11T22:46:14+08:00", "id": "evt-0005", "surface": "plan", "action": "set_topic", "payload": {"topic": "高频词汇与同义替换", "state": "unstarted", "evidence": ""}}
+{"ts": "2026-11-11T22:46:15+08:00", "id": "evt-0006", "surface": "plan", "action": "set_topic", "payload": {"topic": "听力：场景词汇与语音辨识", "state": "unstarted", "evidence": ""}}
+{"ts": "2026-11-11T22:46:15+08:00", "id": "evt-0007", "surface": "plan", "action": "set_topic", "payload": {"topic": "听力：题型与定位速记", "state": "unstarted", "evidence": ""}}
+{"ts": "2026-11-11T22:46:15+08:00", "id": "evt-0008", "surface": "plan", "action": "set_topic", "payload": {"topic": "阅读：速读定位与长难句", "state": "unstarted", "evidence": ""}}
+{"ts": "2026-11-11T22:46:15+08:00", "id": "evt-0009", "surface": "plan", "action": "set_topic", "payload": {"topic": "阅读：题型策略与 TFNG", "state": "unstarted", "evidence": ""}}
+{"ts": "2026-11-11T22:46:15+08:00", "id": "evt-0010", "surface": "plan", "action": "set_topic", "payload": {"topic": "写作 Task 1 图表描述", "state": "unstarted", "evidence": ""}}
+{"ts": "2026-11-11T22:46:15+08:00", "id": "evt-0011", "surface": "plan", "action": "set_topic", "payload": {"topic": "写作 Task 2 论证结构", "state": "unstarted", "evidence": ""}}
+{"ts": "2026-11-11T22:46:15+08:00", "id": "evt-0012", "surface": "plan", "action": "set_topic", "payload": {"topic": "口语 Part 1–3 应答与连贯", "state": "unstarted", "evidence": ""}}
+{"ts": "2026-11-11T22:46:16+08:00", "id": "evt-0013", "surface": "plan", "action": "set_topic", "payload": {"topic": "整套模考与时间管理", "state": "unstarted", "evidence": ""}}
+{"ts": "2026-11-11T22:46:16+08:00", "id": "evt-0014", "surface": "plan", "action": "set_topic", "payload": {"topic": "考试结构与评分规则", "state": "learning", "evidence": ""}}
+{"ts": "2026-11-11T22:46:41+08:00", "id": "evt-0015", "surface": "quiz", "action": "add_question", "payload": {"qid": "q001", "topic": "考试结构与评分规则", "source": "S1 §IELTS Academic test"}}
+{"ts": "2026-11-11T22:46:41+08:00", "id": "evt-0016", "surface": "quiz", "action": "add_question", "payload": {"qid": "q002", "topic": "考试结构与评分规则", "source": "S6 §Overall band score"}}
+{"ts": "2026-11-11T22:46:41+08:00", "id": "evt-0017", "surface": "quiz", "action": "add_question", "payload": {"qid": "q003", "topic": "机考环境与作答习惯", "source": "S7 §Updates to IELTS test delivery"}}
+{"ts": "2026-11-11T22:46:42+08:00", "id": "evt-0018", "surface": "quiz", "action": "add_question", "payload": {"qid": "q004", "topic": "听力：题型与定位速记", "source": "S2 §Summary；S2 §Types of question"}}
+{"ts": "2026-11-11T22:46:42+08:00", "id": "evt-0019", "surface": "quiz", "action": "add_question", "payload": {"qid": "q005", "topic": "阅读：题型策略与 TFNG", "source": "S3 §Question type 2 – Identifying information"}}
+{"ts": "2026-11-11T22:46:42+08:00", "id": "evt-0020", "surface": "quiz", "action": "add_question", "payload": {"qid": "q006", "topic": "写作 Task 1 图表描述", "source": "S4 §Summary；S4 §Academic Writing – Task 1"}}
+{"ts": "2026-11-11T22:46:42+08:00", "id": "evt-0021", "surface": "quiz", "action": "add_question", "payload": {"qid": "q007", "topic": "写作 Task 2 论证结构", "source": "S4 §Marking；S4 §Academic Writing – Task 2"}}
+{"ts": "2026-11-11T22:46:42+08:00", "id": "evt-0022", "surface": "quiz", "action": "add_question", "payload": {"qid": "q008", "topic": "口语 Part 1–3 应答与连贯", "source": "S5 §Part 2 – Long turn；S5 §Marking"}}
+{"ts": "2026-11-11T22:46:42+08:00", "id": "evt-0023", "surface": "quiz", "action": "add_question", "payload": {"qid": "q009", "topic": "考试结构与评分规则", "source": "S6 §Section band scores"}}
+{"ts": "2026-11-11T22:48:22+08:00", "id": "evt-0024", "surface": "plan", "action": "log", "payload": {"text": "完成：建立 IELTS 工作区、登记 S0-S7、拆 12 知识点、入库 q001-q009、生成 20 周计划与掌握度图谱、写会话交接。卡点：尚无作答记录，due=0；考试类别/日期/单项门槛未确认。下次起点：先判分 q001-q009 并做 W1 基线诊断。"}}

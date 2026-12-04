@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>雅思备考工作台 · IELTS Study Hub</title>
+<meta name="theme-color" content="#2f6feb">
+<meta name="description" content="雅思备考工作台：发音、语法、对话、词汇、阅读、听力、写作、口语与每两周试题">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<style>
+:root{
+  --bg:#f5f7fc; --panel:#ffffff; --ink:#18202f; --muted:#6c778d; --line:#e2e7f1;
+  --accent:#2f6feb; --accent-soft:#e9f0ff; --chip:#f0f3f9; --ok:#128a5c;
+  --shadow:0 1px 2px rgba(20,35,70,.05),0 8px 24px rgba(20,35,70,.06);
+}
+html[data-theme="dark"]{
+  --bg:#0f141d; --panel:#171e2a; --ink:#e7edf8; --muted:#98a5bb; --line:#2a3446;
+  --accent:#7aa5ff; --accent-soft:#1e2b45; --chip:#202a3b; --ok:#4ade80;
+  --shadow:0 1px 2px rgba(0,0,0,.2),0 8px 24px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box}
+html,body{height:100%;height:100dvh}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column}
+a{color:var(--accent);text-decoration:none}
+button,select{font:inherit;color:inherit}
+code{background:var(--chip);padding:1px 5px;border-radius:5px;font-size:12px}
+.wrap{max-width:1400px;margin:0 auto;padding:0 18px;width:100%}
+header{flex:none;background:var(--panel);border-bottom:1px solid var(--line);box-shadow:var(--shadow);z-index:5}
+.hd{display:flex;align-items:center;gap:12px;padding:10px 0;flex-wrap:wrap}
+.brand{font-weight:700;font-size:17px;white-space:nowrap;margin-right:2px}
+.brand small{display:block;font-weight:400;font-size:11px;color:var(--muted);letter-spacing:.6px}
+/* 顶部标题栏：当前面板名 + 分组 */
+.titlebar{display:flex;align-items:baseline;gap:9px;min-width:0}
+.titlebar .cur{font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.titlebar .grp{font-size:11.5px;color:var(--muted);white-space:nowrap}
+/* 顶部导航：分组切换 + 搜索；底栏负责九个面板，功能不重复 */
+.topnav{flex:none;position:relative;z-index:4;background:var(--panel);border-bottom:1px solid var(--line)}
+.topnav .wrap{display:flex;align-items:center;gap:8px;padding-top:6px;padding-bottom:6px}
+.gbtns{display:flex;align-items:center;gap:6px;flex:1;min-width:0}
+.gbtn{border:1px solid transparent;background:transparent;border-radius:9px;padding:4px 9px;display:inline-flex;align-items:center;gap:5px;color:var(--muted);font-size:12.5px;line-height:1.2;white-space:nowrap;cursor:pointer;transition:.15s;-webkit-tap-highlight-color:transparent}
+.gbtn:hover{background:var(--chip);color:var(--ink)}
+.gbtn:focus-visible,.gsearch:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.gbtn.on{color:var(--accent);background:var(--accent-soft);border-color:var(--accent)}
+.gbtn .g-short{display:none}
+.g-count{font-size:10.5px;opacity:.7}
+.gsearch{border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:4px 10px;display:inline-flex;align-items:center;gap:5px;color:var(--muted);font-size:12.5px;line-height:1.2;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.gsearch:hover{border-color:var(--accent);color:var(--accent)}
+.gsearch svg{width:15px;height:15px;display:block}
+/* 底部 App 风格标签栏：常驻，点击即切，横向可滚 */
+.tabs{ position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;gap:2px;align-items:stretch;
+  background:var(--panel);border-top:1px solid var(--line);box-shadow:0 -2px 14px rgba(20,35,70,.07);
+  padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));margin:0;
+  overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none }
+.tabs::-webkit-scrollbar{display:none}
+.tabgroup{display:contents}
+.glabel{display:none}
+.tab{flex:1 0 60px;min-width:60px;max-width:128px;border:0;background:transparent;border-radius:11px;
+  padding:5px 3px 4px;cursor:pointer;transition:.15s;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:2px;color:var(--muted);line-height:1.2;text-align:center;-webkit-tap-highlight-color:transparent }
+.tab:hover{background:var(--chip)}
+.tab:focus-visible,.iconbtn:focus-visible,.tabbar select:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.tab.on{color:var(--accent)}
+.tab .ico{width:21px;height:21px;display:block;line-height:0}
+.tab .ico svg{width:21px;height:21px;display:block}
+.tab .lbl{font-size:11px;font-weight:600;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.tab.on .lbl{font-weight:700}
+.tab .cnt,.tab .kbd{display:none}
+.tab.on .ico{transform:translateY(-1px)}
+.hd .spacer{flex:1}
+.tabbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.iconbtn,.tabbar select{border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:7px 10px;cursor:pointer;font-size:12.5px;white-space:nowrap}
+.iconbtn:hover,.tabbar select:hover{border-color:var(--accent)}
+.iconbtn.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.tabbar label{font-size:12px;color:var(--muted);white-space:nowrap}
+.more-cb{display:none}
+.more-btn{display:none}
+.infobar{flex:none;border-bottom:1px solid var(--line);background:var(--accent-soft);font-size:12.8px;color:var(--ink)}
+.infobar .wrap{display:flex;gap:12px;align-items:center;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
+.infobar strong{color:var(--accent)}
+.infobar .sep{color:var(--muted)}
+.infobar .flex{flex:1;min-width:260px}
+body.compact .infobar{display:none}
+body.compact .brand small{display:none}
+.stage{position:relative;flex:1;min-height:0;display:flex;padding-bottom:62px}
+iframe{flex:1;border:0;width:100%;height:100%;background:var(--bg)}
+iframe[hidden]{display:none!important}
+#loading{position:absolute;inset:0;display:none;align-items:center;justify-content:center;gap:10px;background:var(--bg);color:var(--muted);font-size:13.5px;z-index:2}
+#loading.show{display:flex}
+.spin{width:15px;height:15px;border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.about{display:none;flex:none;border-top:1px solid var(--line);background:var(--panel);font-size:12.8px;color:var(--muted);max-height:38vh;overflow:auto}
+.about.show{display:block}
+.about .wrap{padding-top:16px;padding-bottom:20px}
+.about h4{color:var(--ink);font-size:14px;margin:0 0 7px}
+.about ul{margin:0 0 13px;padding-left:20px}
+.about li{margin-bottom:4px}
+.about .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 4px;background:var(--chip);font-size:11px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--panel);padding:9px 16px;border-radius:9px;font-size:13px;z-index:99;opacity:0;pointer-events:none;transition:opacity .25s;max-width:88vw;text-align:center}
+.toast.show{opacity:1}
+@media(max-width:760px){
+  .wrap{padding:0 12px}
+  .hd{gap:8px;padding:8px 0;flex-wrap:nowrap}
+  .brand{font-size:13px;width:auto;flex:none;max-width:34vw;overflow:hidden;text-overflow:ellipsis}
+  .brand small{display:none}
+  .titlebar{flex:1 1 auto;min-width:0;flex-direction:row;align-items:center;gap:6px}
+  .titlebar .cur{font-size:13px}
+  .titlebar .grp{display:none}
+  .more-btn{display:inline-flex;align-items:center;flex:none;padding:6px 9px;font-size:12px;order:1}
+  .more-cb:checked~.more-btn{background:var(--accent);border-color:var(--accent);color:#fff}
+  .hd .spacer{display:none}
+  .tabbar{display:none;position:absolute;right:12px;top:100%;z-index:30;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:9px;gap:6px;flex-wrap:wrap;max-width:calc(100vw - 24px);width:max-content}
+  .more-cb:checked~.tabbar{display:flex}
+  .topnav .wrap{gap:5px;padding-top:4px;padding-bottom:4px}
+  .gbtns{gap:4px}
+  .gbtn{flex:1;justify-content:center;padding:4px 3px;font-size:11.5px;border-radius:8px}
+  .gbtn .g-label{display:none}
+  .gbtn .g-short{display:inline}
+  .g-count{display:none}
+  .gsearch{padding:4px 7px;font-size:11.5px;border-radius:8px}
+  .gsearch svg{width:13px;height:13px}
+  .tabbar label{display:none}
+  .iconbtn,.tabbar select{padding:7px 9px;font-size:12px}
+  /* 底部 App 标签栏：手机端每项更紧凑，9 项横向滚动 */
+  .tabs{padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px))}
+  .tab{flex:0 0 58px;min-width:58px;padding:4px 2px 3px}
+  .tab .ico,.tab .ico svg{width:19px;height:19px}
+  .tab .lbl{font-size:10px}
+  .stage{padding-bottom:54px}
+  /* 说明栏在手机端默认隐藏（信息已进「关于」），点工具栏「精简顶栏」可再切换 */
+  .infobar{display:none}
+  body:not(.compact) .infobar.show-mobile{display:block}
+  .infobar .wrap{gap:5px;padding-top:5px;padding-bottom:5px}
+  .infobar .flex{min-width:100%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:11.5px}
+  body.compact .stage{min-height:0}
+  .about{max-height:50vh}
+  header .wrap{position:relative}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="hd">
+   <div class="brand">雅思备考工作台<small>IELTS STUDY HUB · 9 个面板 / 3 组 · 同一链接</small></div>
+   <div class="titlebar"><span class="grp" id="crumbGroup">基础能力</span><span class="cur" id="crumbCur">发音教程</span></div>
+   <div class="spacer"></div>
+   <input type="checkbox" id="moreCb" class="more-cb" aria-label="展开更多工具">
+   <label for="moreCb" class="iconbtn more-btn" title="展开工具菜单">更多 ▾</label>
+   <div class="tabbar">
+    <label for="voiceSel">朗读口音</label>
+    <select id="voiceSel" aria-label="朗读口音">
+     <option value="en-GB">英音 en-GB</option>
+     <option value="en-US">美音 en-US</option>
+     <option value="en-AU">澳音 en-AU</option>
+    </select>
+    <button class="iconbtn" id="stopBtn" title="停止当前朗读">停止朗读</button>
+    <button class="iconbtn" id="reloadBtn" title="重新加载当前标签（不影响其他标签）">刷新本页</button>
+    <button class="iconbtn" id="compactBtn" title="隐藏顶部说明栏，扩大阅读区域">精简顶栏</button>
+    <button class="iconbtn" id="copyBtn">复制链接</button>
+    <button class="iconbtn" id="newBtn">新窗口</button>
+    <button class="iconbtn" id="themeBtn">深色</button>
+    <button class="iconbtn" id="aboutBtn">关于 / 来源</button>
+   </div>
+  </div>
+ </div>
+</header>
+
+<nav class="topnav" id="topnav" role="tablist" aria-label="顶部导航：分组切换与搜索"><div class="wrap"><div class="gbtns" id="groupBtns" role="group" aria-label="分组切换"></div><button class="gsearch" id="topSearchBtn" type="button" title="搜索当前面板（快捷键 /）" aria-label="搜索当前面板"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4.35-4.35"></path></svg>搜索</button></div></nav>
+
+<div class="infobar"><div class="wrap">
+ <span class="flex" id="info"></span>
+ <span class="sep">｜</span><span>九页进度各自独立，存浏览器本地</span>
+ <span class="sep">｜</span><span>务必保存含 <code>?sharecode=</code> 的完整链接</span>
+ <span class="sep">｜</span><span>快捷键 <kbd>1</kbd>–<kbd>9</kbd> 切标签 · <kbd>/</kbd> 搜索 · <kbd>T</kbd> 主题</span>
+</div></div>
+
+<div class="stage" id="stage"><div id="loading"><span class="spin"></span><span>正在加载标签内容…</span></div></div>
+
+<div class="about" id="about"><div class="wrap"><div class="cols">
+ <div>
+  <h4>九个标签分别是什么（分三组）</h4>
+  <ul>
+   <li><strong>基础能力组</strong>｜<strong>发音教程</strong> <code>S11</code>：12 讲 + 4 附录、44 音素全表、49 组最小对立对、25 条中式发音诊断、44 道即练题、逐句朗读、听辨题、Part 2 计时器。</li>
+   <li><strong>基础能力组</strong>｜<strong>语法通关</strong> <code>S10</code>：15 讲 + 4 附录、156 条规则、62 条英中例句、47 组易错对照、46 道即练题。</li>
+   <li><strong>基础能力组</strong>｜<strong>对话背诵</strong> <code>S9</code>：6 类 66 场景 264 句中英对照、48 条高频句型，支持对照 / 背诵 / 挖空三模式。</li>
+   <li><strong>题型实战组</strong>｜<strong>词汇与同义替换</strong> <code>S12</code>：16 讲、161 个核心词与派生、62 组题干↔原文改写、39 条搭配、14 类词族后缀、44 道即练题；含「今日 30 词」打卡与 W8「30 题验收 ≥27」。</li>
+   <li><strong>题型实战组</strong>｜<strong>阅读题型策略</strong> <code>S13</code>：16 讲、官方 11 类题型速查、16 条原创 TFNG 案例、4 类干扰项、48 道即练题；含 60 分钟三段配速计时与自练成绩记录。</li>
+   <li><strong>题型实战组</strong>｜<strong>听力题型策略</strong> <code>S15</code>：12 讲、官方 6 类题型速查、地图方位表、四类错因归因、24 道即练题；练字数、顺序与预读定位，含多种口音提示。</li>
+   <li><strong>题型实战组</strong>｜<strong>写作题型策略</strong> <code>S16</strong>：12 讲、Task 1 六类图形 + Task 2 五类题型、官方四项评分标准名称、四段式骨架、七项自检清单、24 道即练题；不作 band 级断言。</li>
+   <li><strong>题型实战组</strong>｜<strong>口语题型策略</strong> <code>S17</strong>：12 讲、Part 1–3 全覆盖、官方四项评分标准名称、cue card 展开流程、Part 3 五类功能、24 道即练题；不作 band 级断言。</li>
+   <li><strong>每周任务组</strong>｜<strong>每周试题</strong> <code>S14</code>：按当前备考周次生成的诊断卷，题型对齐官方听力 / 阅读 / 写作 / 口语格式，逐题附答案、详解与易错点，含 30/60/11 分钟计时与「已做」标记。当前 <code>W1 基线诊断卷</code>：听力 20 + 阅读 20 + 写作 2 + 口语 7。</li>
+  </ul>
+  <p style="margin:0 0 12px;color:var(--muted)">分组依据：基础能力提高语言上限，题型实战组按四科覆盖官方题型（阅读 S13 / 听力 S15 / 写作 S16 / 口语 S17，词汇 S12 为跨科基础），直接兑换配额 B 的四科目标分；每周试题按进度固定产出可判分的实战卷。此为依据 <code>S2</code>–<code>S5</code> 结构的<strong>备考策略推断（通识/推断）</strong>，非官方建议。</p>
+  <h4>进度与状态</h4>
+  <ul>
+   <li>九个标签各自用独立的 localStorage 键保存「已掌握 / 已背」与答题记录；<strong>同一浏览器同一域名下会保留</strong>，换设备或清缓存会归零。</li>
+   <li>切换标签不会重新加载页面，各页当前浏览位置、已点开的答案与搜索状态在本次会话内保留。答过的题可用「重做本题」再练。</li>
+   <li>主题与朗读口音由总览页统一管理，切换后九个标签同步；点子页的主题按钮也会同步全局。</li>
+   <li>网页勾选只是自查标记，<strong>不等于学习工作区题库的掌握度升级</strong>；后者以 <code>due</code> 队列的判分记录为准，两套机制独立。</li>
+  </ul>
+  <h4>交互说明（2026-11-23 更新）</h4>
+  <ul>
+   <li>采用 App 式切换：<strong>顶部只做分组切换与搜索，底部标签栏负责九个面板</strong>，两栏不再重复；点分组会进入该组上次浏览的面板，底栏当前项自动居中。顶栏右侧「搜索」直接聚焦当前面板搜索框，手机端也常驻。</li>
+   <li>切面板会写入浏览器历史，<strong>按返回键可回到上一个面板</strong>，不再直接离开站点。</li>
+   <li>首次打开某个面板时显示加载提示；「刷新本页」只重载当前面板，其他面板状态不丢。</li>
+   <li>快捷键：<kbd>1</kbd>–<kbd>9</kbd> 直接切换面板，<kbd>←</kbd>/<kbd>→</kbd> 相邻切换（可跨组），<kbd>/</kbd> 聚焦当前页搜索框，<kbd>T</kbd> 切换深浅主题。</li>
+   <li>桌面与手机端统一为「顶部标题栏 + 分组/搜索顶栏 + 面板底栏」布局；<strong>手机端工具按钮收进「更多 ▾」下拉，说明栏默认隐藏，标题栏压成单行</strong>，上下栏常驻但不重复，正文区尽量占满屏幕。子页侧栏改为横向 chip 条、搜索框全宽、长文本自动换行。</li>
+  </ul>
+ </div>
+ <div>
+  <h4>官方依据与原创声明</h4>
+  <ul>
+   <li>范围依据：<code>[S2]</code> 听力格式、<code>[S3]</code> 阅读格式、<code>[S4]</code> 写作格式与四项评分标准、<code>[S5]</code> 口语 Part 1–3 与四项评分标准、<code>[S6]</code> 总分进位规则、<code>[S7]</code> 2026 年中全面机考公告。完整 URL 见工作区 <code>sources/SOURCES.md</code>。</li>
+   <li>九页内容<strong>全部为本学习工作区原创</strong>，不是官方真题、不是官方评分细则、不是官方指定词表，也不代表考试会考到相同内容。仅考试结构、题型名称、字数限制、判定定义与评分标准名称引自 <code>S2</code>–<code>S7</code>；<strong>官方 band descriptors 的具体等级描述尚未登记</strong>，故不作任何 band 6 / 7 级断言。每周试题 <code>S14</code> 同为原创仿真题，题型与作答要求对齐官方格式，但答案与范文非官方答案。</li>
+   <li>所有训练步骤、题型策略、错因归因、判定阈值均标注为「通识/推断」。<code>S12</code>/<code>S13</code> 的题型名称按 <code>[S3 §Types of question]</code> 的 11 类整理；<code>S15</code> 听力 6 类按 <code>[S2 §Types of question]</code>、<code>S16</code>/<code>S17</code> 四项评分标准名称按 <code>[S4 §Marking]</code>/<code>[S5 §Marking]</code>，解题方法均为原创。</li>
+   <li>朗读使用浏览器内置英文语音合成；优先选取与所选口音匹配的英文语音包，没有对应语音包时回退到默认英文语音，音色不代表真人考官。</li>
+  </ul>
+  <h4>链接与离线</h4>
+  <ul>
+   <li>分享链接本身没有官方公布的到期日，直到主动下线或删除；但首访会种下 <strong>30 天</strong>的访问凭证，过期后用完整链接重开一次即可刷新。<strong>裸域名与无效 sharecode 返回 403</strong>。</li>
+   <li>本地源文件在 <code>ielts-study/hub/</code>，十个 HTML（总览 + 九个子页）均为零外部依赖单文件，双击可离线使用；<code>ielts-study/grammar/</code> 与 <code>ielts-study/dialogues/</code> 保留原始单页副本。每周试题用 <code>build_weekly.py</code> 生成；听力 / 写作 / 口语三页由 <code>gen_listening.py</code> / <code>gen_writing.py</code> / <code>gen_speaking.py</code> 出数据、<code>build_strategy.py</code> 套统一框架渲染。</li>
+  </ul>
+  <h4>官方文档 · 完整来源</h4>
+  <ul>
+   <li><a href="https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-listening" target="_blank" rel="noopener">S2 · Listening test format</a></li>
+   <li><a href="https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-reading" target="_blank" rel="noopener">S3 · Reading test format</a></li>
+   <li><a href="https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-writing" target="_blank" rel="noopener">S4 · Writing test format</a></li>
+   <li><a href="https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-speaking" target="_blank" rel="noopener">S5 · Speaking test format</a></li>
+   <li><a href="https://ielts.org/scores" target="_blank" rel="noopener">S6 · IELTS scoring in detail</a> · <a href="https://ielts.org/news-and-insights/updates-to-ielts-test-delivery" target="_blank" rel="noopener">S7 · Updates to test delivery</a></li>
+  </ul>
+ </div>
+</div></div></div>
+
+<nav class="tabs" id="tabs" role="tablist" aria-label="切换学习面板"></nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const TABS={
+ pron:{key:"pron",label:"发音教程",cnt:"12 讲 + 4 附录",page:"pronunciation.html",
+   info:"<strong>发音教程 S11</strong> · 44 音素全表 / 49 组最小对立对 / 25 条中式发音诊断 / 44 道即练题 · 点 ▶ 逐句朗读，顶部「Part 2 计时」按官方 1 分钟准备 + 2 分钟连续说设计"},
+ grammar:{key:"grammar",label:"语法通关",cnt:"15 讲 + 4 附录",page:"grammar.html",
+   info:"<strong>语法通关 S10</strong> · 156 条规则 / 62 条例句 / 47 组易错对照 / 46 道即练题 · 句子骨架 → 从句 → 非谓语 → 长难句 → 四科应用"},
+ dialogues:{key:"dialogues",label:"对话背诵",cnt:"66 场景",page:"dialogues.html",
+   info:"<strong>对话背诵 S9</strong> · 旅游 / 生活 / 交通 / 学习 / 工作 / 社交 6 类 66 场景 264 句 · 对照 → 背诵 → 挖空三模式，可逐句朗读"},
+ vocab:{key:"vocab",label:"词汇与同义替换",cnt:"161 词",page:"vocabulary.html",
+   info:"<strong>词汇与同义替换 S12</strong>（题型实战组）· 16 讲 / 161 核心词与派生 / 62 组改写 / 44 道即练题 · 对应 W3 每日 30 词、W7 累计 500 词、W8 抽测 30 题 ≥27"},
+ reading:{key:"reading",label:"阅读题型策略",cnt:"11 类题型",page:"reading.html",
+   info:"<strong>阅读题型策略 S13</strong>（题型实战组）· 16 讲 / 官方 11 类题型 / 16 条 TFNG 案例 / 48 道即练题 · 训练线 30/40 来自官方 band 7 整档平均值，含 60 分钟三段配速计时"},
+ listening:{key:"listening",label:"听力题型策略",cnt:"6 类题型",page:"listening.html",
+   info:"<strong>听力题型策略 S15</strong>（题型实战组）· 12 讲 / 官方 6 类题型 / 地图方位表 / 错因归因 / 24 道即练题 · 字数、顺序与预读定位，多种口音提示"},
+ writing:{key:"writing",label:"写作题型策略",cnt:"Task1+2",page:"writing.html",
+   info:"<strong>写作题型策略 S16</strong>（题型实战组）· 12 讲 / Task 1 六类图形 + Task 2 五类题型 / 四项标准名称 / 自检清单 / 24 道即练题 · 不作 band 级断言"},
+ speaking:{key:"speaking",label:"口语题型策略",cnt:"Part1-3",page:"speaking.html",
+   info:"<strong>口语题型策略 S17</strong>（题型实战组）· 12 讲 / Part 1–3 全覆盖 / cue card 流程 / Part 3 功能分类 / 24 道即练题 · 四标准只引官方名称"},
+ weekly:{key:"weekly",label:"每周试题",cnt:"W1 卷",page:"weekly.html",
+   info:"<strong>每周试题 S14</strong>（每周任务组）· 按当前进度生成的诊断卷，题型对齐官方四科格式 · 当前 W1：听力 20 + 阅读 20 + 写作 2 + 口语 7，逐题附答案 / 详解 / 易错点"}
+};
+const ORDER=["pron","grammar","dialogues","vocab","reading","listening","writing","speaking","weekly"];
+const ICO={
+ pron:'<path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/>',
+ grammar:'<path d="M8 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3"/><path d="M16 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M12 8v8"/>',
+ dialogues:'<path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-4-.9L3 21l1.9-4.9A8.4 8.4 0 0 1 4 11.5 8.5 8.5 0 0 1 12.5 3 8.5 8.5 0 0 1 21 11.5z"/>',
+ vocab:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+ reading:'<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+ listening:'<path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>',
+ writing:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+ speaking:'<path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/>',
+ weekly:'<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>'
+};
+const META={
+ pron:{short:"发音"},grammar:{short:"语法"},dialogues:{short:"对话"},
+ vocab:{short:"词汇"},reading:{short:"阅读"},listening:{short:"听力"},
+ writing:{short:"写作"},speaking:{short:"口语"},weekly:{short:"试题"}
+};
+const svgIco=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICO[k]||ICO.weekly)+'</svg>';
+const GROUPS=[
+ {label:"基础能力",tabs:["pron","grammar","dialogues"]},
+ {label:"题型实战",tabs:["vocab","reading","listening","writing","speaking"]},
+ {label:"每周任务",tabs:["weekly"]}
+];
+const G_SHORT={"基础能力":"基础","题型实战":"实战","每周任务":"每周"};
+const LAST_GROUP={};
+GROUPS.forEach(g=>LAST_GROUP[g.label]=g.tabs[0]);
+const stage=document.getElementById("stage");
+const $=s=>document.querySelector(s);
+let cur="pron",theme="light",voice="en-GB",compact=false,loadTimer=null;
+try{theme=localStorage.getItem("ielts-hub-theme")||"light";}catch(e){}
+try{voice=localStorage.getItem("ielts-hub-voice")||"en-GB";}catch(e){}
+try{compact=localStorage.getItem("ielts-hub-compact")==="1";}catch(e){}
+if(!["en-GB","en-US","en-AU"].includes(voice))voice="en-GB";
+
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),1900);}
+function qs(){
+ const p=new URLSearchParams(location.search);
+ const out=new URLSearchParams();
+ const sc=p.get("sharecode");
+ if(sc)out.set("sharecode",sc);
+ out.set("embed","1");
+ out.set("voice",voice);
+ return out.toString();
+}
+function src(page){return page+"?"+qs();}
+function tabFromHash(){
+ const h=(location.hash||"").replace(/^#/,"");
+ return TABS[h]?h:"pron";
+}
+function showLoading(on){
+ clearTimeout(loadTimer);
+ $("#loading").classList.toggle("show",!!on);
+ if(on)loadTimer=setTimeout(()=>$("#loading").classList.remove("show"),9000); // 兜底：加载失败不卡死
+}
+const TAB_GROUP={};
+GROUPS.forEach(g=>g.tabs.forEach(k=>TAB_GROUP[k]=g.label));
+function buildTopNav(){
+ $("#groupBtns").innerHTML=GROUPS.map(g=>
+  '<button class="gbtn" type="button" role="tab" aria-selected="false" data-g="'+g.label+'" title="切换到'+g.label+'组"><span class="g-label">'+g.label+'</span><span class="g-short">'+(G_SHORT[g.label]||g.label)+'</span><span class="g-count">'+g.tabs.length+'</span></button>'
+ ).join("");
+ $("#groupBtns").querySelectorAll(".gbtn").forEach(b=>b.onclick=()=>{
+  const g=GROUPS.find(x=>x.label===b.dataset.g);
+  if(g)setTab(LAST_GROUP[g.label]||g.tabs[0]);
+ });
+ $("#topSearchBtn").onclick=()=>{post(cur,{type:"ielts-focus-search"});toast("已定位到当前面板搜索框");};
+}
+function buildTabs(){
+ $("#tabs").innerHTML=GROUPS.map(g=>{
+  const inner=g.tabs.map(k=>{
+   const i=ORDER.indexOf(k),m=META[k];
+   return '<button class="tab" role="tab" aria-selected="false" aria-controls="frame-'+k+'" data-k="'+k+'" title="'+TABS[k].label+'（'+g.label+'，快捷键 '+(i+1)+'）"><span class="ico">'+svgIco(k)+'</span><span class="lbl">'+m.short+'</span></button>';
+  }).join("");
+  return '<div class="tabgroup" role="group" aria-label="'+g.label+'"><span class="glabel">'+g.label+'</span>'+inner+'</div>';
+ }).join("");
+ $("#tabs").querySelectorAll(".tab").forEach(b=>b.onclick=()=>setTab(b.dataset.k));
+ ORDER.forEach(k=>{
+  const f=document.createElement("iframe");
+  f.dataset.k=k;f.id="frame-"+k;f.title=TABS[k].label;f.hidden=true;
+  f.setAttribute("allow","autoplay; fullscreen");
+  stage.appendChild(f);
+  TABS[k].frame=f;TABS[k].loaded=false;
+  f.addEventListener("load",()=>{
+   if(!f.src)return;
+   if(f===TABS[cur].frame)showLoading(false);
+   pushAll();
+  });
+ });
+}
+function post(k,msg){
+ const t=TABS[k];
+ if(!t||!t.loaded)return;
+ try{t.frame.contentWindow.postMessage(msg,"*");}catch(e){}
+}
+function pushTheme(){ORDER.forEach(k=>post(k,{type:"ielts-theme",theme:theme}));}
+function pushVoice(){ORDER.forEach(k=>post(k,{type:"ielts-voice",voice:voice}));}
+function pushAll(){pushTheme();pushVoice();}
+function alignNav(k){
+ const nav=$("#tabs");
+ if(!nav||nav.scrollWidth<=nav.clientWidth)return;
+ const btn=nav.querySelector('.tab[data-k="'+k+'"]');
+ if(!btn)return;
+ const nr=nav.getBoundingClientRect(),br=btn.getBoundingClientRect();
+ const target=nav.scrollLeft+(br.left-nr.left)-(nav.clientWidth-br.width)/2;
+ try{nav.scrollLeft=Math.max(0,target);}catch(e){}
+}
+function setTab(k,opt){
+ opt=opt||{};
+ if(!TABS[k])return;
+ cur=k;
+ $("#tabs").querySelectorAll(".tab").forEach(b=>{
+  const on=b.dataset.k===k;
+  b.classList.toggle("on",on);
+  b.setAttribute("aria-selected",on?"true":"false");
+  b.tabIndex=on?0:-1;
+ });
+ const g=TAB_GROUP[k]||GROUPS[0].label;
+ LAST_GROUP[g]=k;
+ $("#groupBtns").querySelectorAll(".gbtn").forEach(b=>{
+  const on=b.dataset.g===g;
+  b.classList.toggle("on",on);
+  b.setAttribute("aria-selected",on?"true":"false");
+ });
+ $("#info").innerHTML=TABS[k].info;
+ $("#crumbGroup").textContent=TAB_GROUP[k]||"面板";
+ $("#crumbCur").textContent=TABS[k].label;
+ alignNav(k);
+ ORDER.forEach(o=>{TABS[o].frame.hidden=(o!==k);});
+ const t=TABS[k];
+ if(!t.loaded||opt.force){
+  t.loaded=true;
+  showLoading(true);
+  t.frame.src=src(t.page)+(opt.force?"&r="+Date.now():"");
+ }else{
+  showLoading(false);
+  post(k,{type:"ielts-theme",theme:theme});
+  post(k,{type:"ielts-voice",voice:voice});
+ }
+ if(!opt.noHistory){
+  const want="#"+k;
+  if(location.hash!==want)history.pushState({tab:k},"",want);
+ }
+ document.title=TABS[k].label+" · 雅思备考工作台";
+}
+function setTheme(v){
+ if(v!=="dark"&&v!=="light")return;
+ theme=v;
+ try{localStorage.setItem("ielts-hub-theme",theme);}catch(e){}
+ applyTheme();pushTheme();
+}
+function setVoice(v){
+ if(!["en-GB","en-US","en-AU"].includes(v))return;
+ voice=v;
+ try{localStorage.setItem("ielts-hub-voice",voice);}catch(e){}
+ $("#voiceSel").value=voice;
+ pushVoice();
+ toast("朗读口音已设为 "+({  "en-GB":"英音","en-US":"美音","en-AU":"澳音"}[voice]));
+}
+function applyTheme(){
+ document.documentElement.setAttribute("data-theme",theme);
+ $("#themeBtn").textContent=theme==="dark"?"浅色":"深色";
+}
+function applyCompact(){
+ document.body.classList.toggle("compact",compact);
+ $("#compactBtn").classList.toggle("on",compact);
+ $("#compactBtn").textContent=compact?"显示顶栏":"精简顶栏";
+ try{localStorage.setItem("ielts-hub-compact",compact?"1":"0");}catch(e){}
+}
+function copyText(t){
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(t).then(()=>toast("完整链接已复制（含访问凭证与当前标签）")).catch(()=>fallbackCopy(t));
+ }else fallbackCopy(t);
+}
+function fallbackCopy(t){
+ try{
+  const ta=document.createElement("textarea");
+  ta.value=t;ta.style.position="fixed";ta.style.opacity="0";
+  document.body.appendChild(ta);ta.select();
+  const ok=document.execCommand("copy");
+  document.body.removeChild(ta);
+  if(!ok)throw new Error("execCommand failed");
+  toast("完整链接已复制（含访问凭证与当前标签）");
+ }catch(e){toast("复制失败，请手动复制地址栏链接");}
+}
+buildTopNav();
+buildTabs();
+applyTheme();
+applyCompact();
+$("#voiceSel").value=voice;
+setTab(tabFromHash(),{first:true,noHistory:true});
+if(location.hash!=="#"+cur)history.replaceState({tab:cur},"","#"+cur);
+// 底栏滚入：等布局与字体就绪后再对齐一次，避免首屏当前项停在可视区外
+setTimeout(()=>alignNav(cur),80);
+setTimeout(()=>alignNav(cur),400);
+window.addEventListener("resize",()=>alignNav(cur));
+
+window.addEventListener("popstate",()=>{const k=tabFromHash();if(k!==cur)setTab(k,{noHistory:true});});
+window.addEventListener("hashchange",()=>{const k=tabFromHash();if(k!==cur)setTab(k,{noHistory:true});});
+window.addEventListener("message",e=>{
+ const d=e.data;
+ if(!d||typeof d!=="object")return;
+ if(d.type==="ielts-theme-request")setTheme(d.theme);
+ else if(d.type==="ielts-voice-request")setVoice(d.voice);
+ else if(d.type==="ielts-toast"&&d.text)toast(d.text);
+});
+document.addEventListener("keydown",e=>{
+ const tag=(e.target&&e.target.tagName||"").toLowerCase();
+ if(["input","textarea","select"].includes(tag))return;
+ if(e.metaKey||e.ctrlKey||e.altKey)return;
+ if(/^[1-9]$/.test(e.key)){setTab(ORDER[+e.key-1]);e.preventDefault();return;}
+ if(e.key==="ArrowLeft"||e.key==="ArrowRight"){
+  const i=ORDER.indexOf(cur),d=e.key==="ArrowRight"?1:-1;
+  setTab(ORDER[(i+d+ORDER.length)%ORDER.length]);e.preventDefault();return;
+ }
+ if(e.key==="/"){e.preventDefault();post(cur,{type:"ielts-focus-search"});return;}
+ if(e.key.toLowerCase()==="t"){setTheme(theme==="dark"?"light":"dark");e.preventDefault();}
+});
+$("#themeBtn").onclick=()=>setTheme(theme==="dark"?"light":"dark");
+$("#voiceSel").onchange=e=>setVoice(e.target.value);
+$("#stopBtn").onclick=()=>{ORDER.forEach(k=>post(k,{type:"ielts-stop-speech"}));toast("已停止朗读");};
+$("#reloadBtn").onclick=()=>{setTab(cur,{force:true,noHistory:true});toast("已刷新当前标签");};
+$("#compactBtn").onclick=()=>{compact=!compact;applyCompact();};
+$("#aboutBtn").onclick=()=>{$("#about").classList.toggle("show");$("#aboutBtn").classList.toggle("on");};
+$("#copyBtn").onclick=()=>copyText(location.origin+location.pathname+location.search+"#"+cur);
+$("#newBtn").onclick=()=>{window.open(TABS[cur].page+location.search,"_blank","noopener");};
+document.querySelectorAll(".tabbar .iconbtn,.tabbar select").forEach(el=>{
+ el.addEventListener("change",()=>{try{$("#moreCb").checked=false;}catch(e){}});
+ el.addEventListener("click",()=>{try{$("#moreCb").checked=false;}catch(e){}});
+});
+</script>
+
+<script>
+/* PWA: 离线缓存 + 安装到桌面 */
+if('serviceWorker' in navigator){
+  window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){});});
+}
+(function(){
+  var deferred=null,banner=null;
+  function dismiss(){try{localStorage.setItem('ielts-pwa-dismissed','1');}catch(e){}if(banner)banner.remove();}
+  window.addEventListener('beforeinstallprompt',function(e){
+    e.preventDefault();deferred=e;
+    try{if(localStorage.getItem('ielts-pwa-dismissed')==='1')return;}catch(e){}
+    if(document.getElementById('pwa-install'))return;
+    banner=document.createElement('div');banner.id='pwa-install';
+    banner.innerHTML='<span>安装雅思备考 App</span><button id="pwa-go">安装</button><button id="pwa-no" aria-label="稍后">×</button>';
+    var st=document.createElement('style');
+    st.textContent='#pwa-install{position:fixed;left:12px;right:12px;bottom:calc(58px + env(safe-area-inset-bottom,0px));z-index:120;display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);font-size:13px}#pwa-install span{flex:1;font-weight:600}#pwa-install button{border:0;border-radius:8px;padding:6px 12px;background:var(--accent);color:#fff;font-size:12.5px;cursor:pointer}#pwa-install #pwa-no{background:transparent;color:var(--muted);font-size:18px;padding:2px 8px}@media(min-width:761px){#pwa-install{left:auto;right:18px;bottom:18px;width:320px}}';
+    document.head.appendChild(st);document.body.appendChild(banner);
+    document.getElementById('pwa-go').onclick=function(){
+      if(!deferred)return;deferred.prompt();deferred.userChoice.then(function(){dismiss();deferred=null;});
+    };
+    document.getElementById('pwa-no').onclick=dismiss;
+  });
+  window.addEventListener('appinstalled',function(){dismiss();});
+})();
+</script>
+</body>
+</html>

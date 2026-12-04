@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>雅思语法通关 · IELTS Grammar Lab</title>
+<style>
+:root{
+  --bg:#f5f7fc; --panel:#ffffff; --ink:#18202f; --muted:#6c778d; --line:#e2e7f1;
+  --accent:#2f6feb; --accent-soft:#e9f0ff; --chip:#f0f3f9; --ok:#128a5c; --warn:#b96a06;
+  --bad:#c0392b; --bad-soft:#fdecec; --ok-soft:#e7f6ee;
+  --shadow:0 1px 2px rgba(20,35,70,.05),0 8px 24px rgba(20,35,70,.06);
+}
+html[data-theme="dark"]{
+  --bg:#0f141d; --panel:#171e2a; --ink:#e7edf8; --muted:#98a5bb; --line:#2a3446;
+  --accent:#7aa5ff; --accent-soft:#1e2b45; --chip:#202a3b; --ok:#4ade80; --warn:#fbbf24;
+  --bad:#ff8a80; --bad-soft:#3a2222; --ok-soft:#16352a;
+  --shadow:0 1px 2px rgba(0,0,0,.2),0 8px 24px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+code{background:var(--chip);padding:1px 5px;border-radius:5px;font-size:12px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:14px;padding:12px 0;flex-wrap:wrap}
+.brand{font-weight:700;font-size:17px;white-space:nowrap}
+.brand small{display:block;font-weight:400;font-size:11px;color:var(--muted);letter-spacing:.6px}
+.hd .spacer{flex:1}
+.iconbtn{border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:7px 11px;cursor:pointer;font-size:12.5px;white-space:nowrap}
+.iconbtn:hover{border-color:var(--accent)}
+.iconbtn.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.navlink{border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);border-radius:9px;padding:7px 11px;font-size:12.5px;white-space:nowrap;font-weight:600;text-decoration:none}
+.navlink:hover{background:var(--accent);color:#fff}
+body.embed .navlink{display:none}
+.progline{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--muted);white-space:nowrap}
+.bar{width:110px;height:6px;background:var(--chip);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .25s}
+.toolbar{display:flex;gap:8px;align-items:center;padding:0 0 11px;flex-wrap:wrap}
+.search{flex:1;min-width:200px;border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:8px 12px;outline:none}
+.search:focus{border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:258px 1fr;gap:22px;padding:20px 0 60px}
+aside{position:sticky;top:112px;align-self:start;max-height:calc(100vh - 134px);overflow:auto}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.sidetitle{font-size:11px;color:var(--muted);letter-spacing:1px;padding:14px 14px 6px;text-transform:uppercase}
+.nav{display:flex;width:100%;border:0;background:transparent;text-align:left;padding:8px 12px;cursor:pointer;gap:9px;align-items:center;border-radius:9px;font-size:13px}
+.nav:hover{background:var(--chip)}
+.nav.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.nav .n{width:26px;height:24px;border-radius:7px;display:grid;place-items:center;background:var(--chip);font-size:11px;font-weight:700;flex:none}
+.nav.on .n{background:var(--panel)}
+.nav .tick{margin-left:auto;font-size:11px;color:var(--ok);font-weight:700}
+.group{font-size:11px;color:var(--muted);padding:12px 14px 4px;letter-spacing:.5px}
+.hero{padding:18px 22px;margin-bottom:16px}
+.hero h1{margin:0 0 6px;font-size:22px}
+.hero p{margin:0;font-size:13px;color:var(--muted)}
+.pill{display:inline-block;font-size:11px;padding:2px 9px;border-radius:20px;background:var(--accent-soft);color:var(--accent);margin:0 6px 6px 0}
+.sec{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:18px 20px;margin-bottom:16px}
+.sec h2{margin:0 0 4px;font-size:21px}
+.sec .sub{font-size:12.5px;color:var(--muted);margin-bottom:14px}
+.lead{background:var(--accent-soft);border-radius:10px;padding:11px 14px;font-size:13.5px;margin-bottom:8px}
+.lead.w{background:var(--chip)}
+h3.blk{font-size:14px;margin:22px 0 9px;padding-left:9px;border-left:3px solid var(--accent)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--chip);font-weight:600;white-space:nowrap}
+td:first-child{white-space:nowrap;font-weight:500}
+.ex{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;display:flex;gap:10px;align-items:flex-start}
+.ex:hover{background:var(--chip)}
+.ex .l{flex:1;min-width:0}
+.ex .en{font-size:14.5px;line-height:1.6}
+.ex .zh{font-size:12.5px;color:var(--muted);margin-top:3px}
+.mini{border:1px solid var(--line);background:var(--panel);border-radius:7px;width:28px;height:26px;cursor:pointer;font-size:12px;line-height:1;display:grid;place-items:center;flex:none}
+.mini:hover{border-color:var(--accent);color:var(--accent)}
+.pit{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.pit .row{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13.5px}
+.pit .w{color:var(--bad)}
+.pit .r{color:var(--ok)}
+.pit .why{font-size:12.5px;color:var(--muted);margin-top:6px}
+.quiz{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:9px}
+.quiz .qh{font-size:13.5px;font-weight:600;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:7px 11px;margin:5px 0;cursor:pointer;font-size:13px}
+.opt:hover{border-color:var(--accent)}
+.opt.right{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.opt:disabled{cursor:default}
+.fb{font-size:12.5px;margin-top:8px;padding:9px 11px;border-radius:8px;background:var(--chip)}
+.fb b{color:var(--ok)}
+.fb.no b{color:var(--bad)}
+.blankrow{display:flex;gap:8px}
+.blankrow input{flex:1;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:7px 11px;outline:none;font-size:13px}
+.blankrow input:focus{border-color:var(--accent)}
+.masterbar{display:flex;gap:10px;align-items:center;margin-top:22px;padding-top:16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.bigbtn{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:9px;padding:9px 16px;cursor:pointer;font-size:13px;font-weight:600}
+.bigbtn.ghost{background:transparent;color:var(--accent)}
+.mstat{font-size:12.5px;color:var(--muted)}
+.hit{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:13px;cursor:pointer}
+.hit:hover{border-color:var(--accent)}
+.hit span{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.empty{padding:40px;text-align:center;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:14px}
+footer{border-top:1px solid var(--line);background:var(--panel);padding:26px 0 46px;font-size:13px;color:var(--muted)}
+footer h4{color:var(--ink);font-size:14px;margin:0 0 8px}
+footer ul{margin:0 0 16px;padding-left:20px}
+footer li{margin-bottom:5px}
+.note{background:var(--accent-soft);border-radius:10px;padding:11px 14px;color:var(--ink);margin-bottom:14px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--panel);padding:9px 16px;border-radius:9px;font-size:13px;z-index:99;opacity:0;pointer-events:none;transition:opacity .25s}
+.toast.show{opacity:1}
+body.no-zh .zh{display:none}
+body.only-pit .blk-rules,body.only-pit .blk-ex,body.only-pit table,body.only-pit .lead,body.only-pit .ex{display:none}
+@media(max-width:860px){
+  .grid{grid-template-columns:1fr;gap:14px}
+  aside{position:static;max-height:none;display:flex;gap:10px;overflow:auto}
+  aside .panel{flex:none;width:240px}
+  .hd{gap:8px}.progline{order:5;width:100%}.toolbar{padding-top:8px}
+  .pit .row{grid-template-columns:1fr}
+  .sec{padding:14px}
+}
+
+/* === 手机端布局优化（移动端优先补丁，置于所有规则之后） === */
+@media(max-width:760px){
+  html,body{overflow-x:hidden}
+  header{position:sticky;top:0}
+  .hd{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:6px;padding:7px 0}
+  .hd::-webkit-scrollbar{display:none}
+  .brand{flex:none;font-size:14px;max-width:42vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .brand small{display:none}
+  .hd .progline,.progline{display:none}
+  .iconbtn,.navlink,.sectab,.mini{flex:none;padding:6px 8px;font-size:11.5px}
+  .navlink{font-size:11.5px}
+  .spacer{display:none}
+  .toolbar{flex-wrap:wrap;gap:6px;padding-top:8px}
+  .search{flex:1 1 100%;min-width:0;width:100%;order:-1}
+  .timer{flex:1 1 100%;order:0;justify-content:flex-start;gap:7px;padding:7px 10px}
+  .timer .clock{font-size:18px}
+  select.sel,.tabbar select{flex:none;max-width:46vw}
+  .grid{grid-template-columns:1fr!important;gap:12px;padding:12px 0 48px}
+  aside{position:static!important;max-height:96px!important;overflow-x:auto!important;overflow-y:hidden!important;display:flex!important;gap:7px!important;align-items:flex-start;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  aside::-webkit-scrollbar{display:none}
+  aside .panel{flex:none!important;width:auto!important;min-width:132px;max-width:70vw;padding:6px 8px}
+  aside .sidetitle{padding:3px 6px 5px}
+  aside .nav{padding:5px 7px;font-size:11.5px;white-space:nowrap}
+  aside .nav .n{width:20px;height:19px;font-size:10px}
+  .card,.hero,.sec{padding:13px 15px!important;border-radius:11px}
+  .card h2{font-size:15.5px}
+  .card h3{font-size:13.5px}
+  .passage,.script,.model{font-size:13.5px;line-height:1.78;overflow-wrap:anywhere;word-break:break-word;white-space:pre-wrap}
+  .stem,.q .stem{font-size:13.2px;overflow-wrap:anywhere}
+  .opts{font-size:12.5px}
+  .ans{font-size:12.8px;padding:9px 11px}
+  .acts{gap:5px}
+  .chart,table{border-collapse:collapse;width:100%;display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .chart th,.chart td,table th,table td{white-space:nowrap;padding:6px 8px;font-size:12px}
+  .wordgrid,.pairgrid,.bankgrid,.chiprow{grid-template-columns:1fr!important}
+  .sectabs{gap:5px}
+  .sub{gap:6px;padding:9px 0}
+  .sub .pill{font-size:11px}
+  .toast{bottom:14px;font-size:12px}
+  /* 防止表格/长内容撑开网格，避免手机端显示不全 */
+  .grid>*,main,aside,.panel,.card,.sec,.hero{min-width:0!important;max-width:100%!important}
+  table,.chart{max-width:100%!important}
+  .passage,.script,.model,.stem,.q .stem{overflow-wrap:anywhere!important;word-break:break-word!important}
+}
+
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="hd">
+   <div class="brand">雅思语法通关<small>IELTS GRAMMAR LAB · 15 讲 + 4 附录</small></div>
+   <div class="spacer"></div>
+   <a class="navlink" target="_top" href="index.html#grammar">返回总览 ↑</a>
+   <button class="iconbtn" id="zhBtn">隐藏中文</button>
+   <button class="iconbtn" id="pitBtn">只看易错</button>
+   <button class="iconbtn" id="themeBtn">深色</button>
+   <div class="progline"><span id="prog">0 / 19 已掌握</span><span class="bar"><i id="progbar"></i></span><span id="qstat"></span></div>
+  </div>
+  <div class="toolbar">
+   <input class="search" id="q" placeholder="搜索语法点 / 例句 / 错句，例如 虚拟语气、despite、the number of">
+   <button class="iconbtn" id="randBtn">随机抽测</button>
+   <button class="iconbtn" id="resetBtn">重置进度</button>
+  </div>
+ </div>
+</header>
+
+<div class="wrap grid">
+ <aside><div class="panel"><div class="sidetitle">课程目录</div><div id="nav"></div></div></aside>
+ <main>
+  <div id="hero"></div>
+  <div id="content"></div>
+ </main>
+</div>
+
+<footer>
+ <div class="wrap">
+  <div class="note"><strong>三 Tab 站点：</strong>本页是「语法通关」标签页；总览页 <code>index.html</code> 另有「发音教程」与「对话背诵」两个标签，点顶部标签切换；三页进度各自独立存于浏览器本地，但同域同源，之前在同一链接下产生的勾选记录仍会保留。<br><strong>原创声明：</strong>本资料由本学习工作区原创编写，<strong>不是官方真题、不是官方评分细则，也不代表考试会考到相同内容</strong>。材料登记为 <code>S10</code>。官方文档只登记了四项评分标准的名称；<strong>官方 band descriptors 的具体等级描述尚未登记</strong>，故本页不作任何「band 6 / 7 语法要求」的断言。所有训练建议、例句、错句与判定标准均属「通识/推断」。</div>
+  <h4>范围依据（官方来源，均已登记于 sources/SOURCES.md）</h4>
+  <ul>
+   <li>写作四项评分标准含 <em>Grammatical range and accuracy</em> 与 <em>Coherence and cohesion</em>；Task 1 至少 150 词、建议不超过 20 分钟，Task 2 至少 250 词、建议不超过 40 分钟，且 Task 2 对分数贡献是 Task 1 的两倍 <code>[S4 §Marking]</code> <code>[S4 §Summary]</code>。</li>
+   <li>口语四项评分标准含 <em>Grammatical range and accuracy</em> 与 <em>Fluency and coherence</em>；Part 1 为熟悉话题，Part 2 给 1 分钟准备并需连续说 2 分钟，Part 3 为更抽象深入的讨论 <code>[S5 §Marking]</code> <code>[S5 §Parts 1–3]</code>。</li>
+   <li>阅读 3 个 section / 40 题 / 60 分钟，文本面向非专业读者且至少一篇含详细逻辑论证；True/False/Not Given 明确要求只能依据原文、不要用已有话题知识判断 <code>[S3 §Summary]</code> <code>[S3 §Question type 2]</code>。</li>
+   <li>听力共 4 部分 40 题，录音只播一次，题目顺序与录音信息顺序一致；填空题常有字数限制 <code>[S2 §Summary]</code> <code>[S2 §Question type 4]</code>。</li>
+   <li>总分取四科平均并按尾数进位；本计划采用配额 B（听 6.5 / 读 7.0 / 写 5.5 / 说 6.0，四科和 ≥ 25.0） <code>[S6 §Overall band score]</code> <code>[S8 用户陈述]</code>。</li>
+   <li>2026 年中起全面机考，考查构念与成绩解释不变 <code>[S7 §Updates to IELTS test delivery]</code>；语法练习全部按屏幕读题 + 键盘作答设计。</li>
+  </ul>
+  <h4>怎么用（对应 12 知识点中的「核心语法与句法」）</h4>
+  <ul>
+   <li>顺序：规则表 → 例句朗读并复述 → 易错对照自纠 → 即练判分 → 勾选「已掌握」。每讲 3–5 题，全部答对再升级。</li>
+   <li>随机抽测做跨讲召回；答错的题回原讲重看规则，隔天再测。掌握度升级以题库 <code>due</code> 队列的两次 ≥ 4 分为准，本页勾选仅是自查标记。</li>
+   <li>「已掌握」与答题正确率存在浏览器 localStorage，换设备或清缓存不跟随；与题库复习队列是两套独立机制。</li>
+   <li>W1 起每天 1 讲或半讲；写作精批时用附录 D 的自检清单逐句过一遍。</li>
+  </ul>
+  <h4>来源清单</h4>
+  <ul>
+   <li><code>S2</code> <a href="https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-listening" target="_blank" rel="noopener">IELTS Academic: Listening test format</a></li>
+   <li><code>S3</code> <a href="https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-reading" target="_blank" rel="noopener">IELTS Academic: Reading test format</a></li>
+   <li><code>S4</code> <a href="https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-writing" target="_blank" rel="noopener">IELTS Academic: Writing test format</a></li>
+   <li><code>S5</code> <a href="https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-speaking" target="_blank" rel="noopener">IELTS Academic: Speaking test format</a></li>
+   <li><code>S6</code> <a href="https://ielts.org/scores" target="_blank" rel="noopener">IELTS scoring in detail</a> · <code>S7</code> <a href="https://ielts.org/news-and-insights/updates-to-ielts-test-delivery" target="_blank" rel="noopener">Updates to IELTS test delivery</a></li>
+   <li><code>S9</code> 原创对话背诵网页（旅游 / 生活 / 交通等 66 场景） · <code>S10</code> 本页语法资料（原创）</li>
+  </ul>
+ </div>
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const DATA = [
+{
+ id:"g01", n:"01", tag:"基础", title:"句子骨架：五大基本句型",
+ goal:"写出主干零错误的句子；任何长句先找主句谓语。",
+ why:"写作与口语四项标准都含 Grammatical range and accuracy [S4 §Marking][S5 §Marking]；阅读至少一篇含详细逻辑论证，拆长句靠找主干 [S3 §Summary]。",
+ rules:[
+  ["S + V","不及物动词，不接宾语，常带状语","The figure rose sharply."],
+  ["S + V + O","及物动词 + 宾语","Many students choose online courses."],
+  ["S + V + C","系动词 + 表语：be / seem / become / remain","The policy remains controversial."],
+  ["S + V + IO + DO","双宾语；可改写为 to / for 结构","The council offered residents a subsidy."],
+  ["S + V + O + OC","宾语 + 宾补（形容词 / 名词 / 不定式）","Experts consider the measure effective."],
+  ["并列 vs 从属","and / but / or 连并列；because / although / which 引从属","..., but ... / ... because ..."]
+ ],
+ ex:[
+  ["The proportion of households owning a car rose steadily between 1990 and 2010.","拥有汽车的家庭比例在 1990 至 2010 年间稳步上升。｜主干：The proportion rose；owning a car 是分词后置定语。"],
+  ["Governments should invest in public transport rather than build more roads.","政府应投资公共交通，而不是修更多路。｜主干：Governments should invest；rather than 连接并列不定式。"],
+  ["The report, which was published last year, remains widely cited.","那份去年发布的报告仍被广泛引用。｜主干：The report remains widely cited；逗号间为非限定定语从句。"],
+  ["Although the scheme was expensive, it reduced congestion significantly.","尽管该方案花费高昂，它仍显著缓解了拥堵。｜主句是后半句，前半句为让步从句。"]
+ ],
+ pit:[
+  ["Many people they think that online learning is effective.","Many people think that online learning is effective.","一个句子只有一个主语；中文「很多人他们都认为」的代词不能照搬，think 前的 they 要删。"],
+  ["The number of students are increasing.","The number of students is increasing.","the number of + 复数名词作主语，谓语用单数；a number of（许多）才接复数谓语。"],
+  ["There have many problems in rural areas.","There are many problems in rural areas.","there be 表存在；若强调持续到现在用 there have been，不能写 there have + 名词。"]
+ ],
+ quiz:[
+  {t:"c",q:"The number of private cars ___ sharply since 2010.",o:["have risen","has risen","are rising"],a:1,e:"the number of 作主语视为单数；since 对应现在完成时，故 has risen。"},
+  {t:"b",q:"用 rise 的正确形式填空：The figure ___ from 20% to 35% last year.",a:["rose"],e:"last year 是明确过去时间，用一般过去时 rose；rise 为不及物动词，不能用被动。"},
+  {t:"c",q:"The survey, which covered 2,000 households, suggests that commuting time has fallen. 的主干是？",o:["The survey covered 2,000 households","The survey suggests that ...","Commuting time has fallen"],a:1,e:"which 引导的是插入的非限定从句，删除后剩 The survey suggests that ...；that 从句是宾语，不是主句。"}
+ ]
+},
+{
+ id:"g02", n:"02", tag:"基础", title:"时态体系：现在 / 过去 / 完成 / 将来",
+ goal:"按时间与语篇功能选时态；图表题不混用过去与完成。",
+ why:"Task 1 描述历史数据、Task 2 论述普遍事实，时态选择不同 [S4 §Academic Writing – Task 1/2]；口语 Part 2 叙事靠时态推进 [S5 §Parts 1–3]。",
+ rules:[
+  ["一般现在","事实、常态、观点；Task 2 主时态","generally / often / today"],
+  ["一般过去","已结束的时间点；Task 1 历史数据、Part 2 经历","in 1990 / last year / ago"],
+  ["现在完成","过去发生且影响现在；不与明确过去时间连用","since / for / so far / over the past decade"],
+  ["过去完成","过去的过去；常与一般过去对照","by the time / before / already"],
+  ["将来表达","will / be going to / be expected to / is projected to","by 2030 / is forecast to"],
+  ["完成进行","从过去持续到现在并可能继续","have been doing / has been rising"]
+ ],
+ ex:[
+  ["Between 1990 and 2000, car ownership doubled, whereas bus use declined slightly.","1990 至 2000 年间汽车拥有量翻倍，而公交使用量略降。｜明确过去区间 → 一般过去。"],
+  ["Since 2010, the proportion of remote workers has risen steadily.","自 2010 年以来远程办公者比例持续上升。｜since + 现在完成。"],
+  ["By the time the policy was introduced, congestion had already reached record levels.","政策出台时拥堵已达历史高位。｜「过去的过去」→ 过去完成。"],
+  ["The figure is projected to reach 45% by 2030.","该数字预计到 2030 年达到 45%。｜图表预测用 is projected / expected to。"]
+ ],
+ pit:[
+  ["In 2005 the figure has risen to 30%.","In 2005 the figure rose to 30%.","现在完成不能与明确的过去时间点连用；有 in 2005 就用一般过去。"],
+  ["Since 2010, the number increased every year.","Since 2010, the number has increased every year.","since 引导的时间状语要求主句用现在完成（或现在完成进行）。"],
+  ["I am studying English since 2020.","I have been studying English since 2020.","从过去持续到现在的动作用完成进行时；一般现在/进行不接 since。"]
+ ],
+ quiz:[
+  {t:"c",q:"Over the past two decades, the share of renewable energy ___.",o:["doubled","has doubled","is doubling"],a:1,e:"over the past + 时间段延续到现在 → 现在完成；若换成 between 1990 and 2010 才用一般过去。"},
+  {t:"c",q:"哪句正确？",o:["In 2015 the figure has fallen.","In 2015 the figure fell.","Since 2015 the figure fell."],a:1,e:"A 混用明确过去时间与现在完成；C 的 since 要求 has fallen；B 正确。"},
+  {t:"b",q:"填空（一个词）：By the time the survey ended, most respondents ___ already moved to online banking.",a:["had"],e:"by the time + 过去时，主句用过去完成 had done。"}
+ ]
+},
+{
+ id:"g03", n:"03", tag:"写作", title:"被动语态：客观性与流程图",
+ goal:"用被动把焦点放到受事；掌握各时态被动形式与不及物动词限制。",
+ why:"Task 1 流程图 / 地图题描述工序时主语是物 [S4 §Academic Writing – Task 1]；学术语体倾向客观表达（通识/推断）。",
+ rules:[
+  ["be + 过去分词","各时态只变 be：is / was / has been / will be","The data is collected weekly."],
+  ["省略 by","执行者不明或不重要时省略","The form was submitted online."],
+  ["情态被动","modal + be + done","The deadline can be extended."],
+  ["完成被动","have / has / had been done","The road had been closed before the survey."],
+  ["不及物无被动","happen / rise / occur / arrive 无被动","The price rose，不能写 was risen"],
+  ["get + done","偏口语，正式写作少用","The bag got lost at the airport."]
+ ],
+ ex:[
+  ["First, the raw materials are sorted and then sent to the processing plant.","首先原料被分拣，随后送往加工厂。｜流程图用一般现在被动按工序推进。"],
+  ["The survey was conducted among 800 university students in 2024.","该调查于 2024 年在 800 名大学生中开展。｜明确过去时间 → 一般过去被动。"],
+  ["Two new stations have been built since the scheme began.","自该计划启动以来已建成两座新车站。｜since → 现在完成被动。"],
+  ["Applicants are required to submit two references before the deadline.","申请者须在截止日前提交两封推荐信。｜正式通知常用 be required to do。"]
+ ],
+ pit:[
+  ["The price was risen by 10% last year.","The price rose by 10% last year.","rise 是不及物动词，没有被动；若要用及物表达可写 was increased 或 was raised。"],
+  ["It is happened every summer.","It happens every summer.","happen 不及物，不能被动；常态用一般现在。"],
+  ["The report was wrote by the committee.","The report was written by the committee.","被动必须用过去分词；write 的三态是 write / wrote / written。"]
+ ],
+ quiz:[
+  {t:"b",q:"填空（一个词）：The samples ___ collected before the results were published.",a:["were","had been"],e:"一般过去被动 were collected 或强调先后用过去完成被动 had been collected 都可。"},
+  {t:"c",q:"哪句正确？",o:["The number was fallen sharply.","A sharp fall was occurred.","The number fell sharply."],a:2,e:"fall 与 occur 都不及物，不能被动；只有 C 正确。"},
+  {t:"c",q:"流程图描述最合适的开头是？",o:["Workers sort the bottles and they wash them.","The bottles are sorted and then washed.","I will describe how they sorted bottles."],a:1,e:"流程图聚焦物料与工序，一般现在被动最客观；A 主语是人且口语化，C 时态与语体都不当。"}
+ ]
+},
+{
+ id:"g04", n:"04", tag:"写作", title:"情态动词与 hedging：避免绝对化",
+ goal:"用情态与缓和表达写出可辩护的论证，而非绝对断言。",
+ why:"Task 2 论证需可辩护（通识/推断）；口语 Part 3 讨论抽象议题时也需留余地 [S5 §Part 3 – Discussion]。",
+ rules:[
+  ["must / have to","强义务或高确定性；学术写作少用绝对 must","Governments must act."],
+  ["should / ought to","建议，Task 2 推荐措施常用","Governments should subsidise rail."],
+  ["may / might / could","可能性，降低断言强度","This may reduce congestion."],
+  ["tend to / be likely to","倾向与概率，替代 always","Commuters tend to avoid peak hours."],
+  ["appear / seem to","基于证据的谨慎判断","The policy appears to have worked."],
+  ["限定词","relatively / arguably / in many cases / to some extent","a relatively small proportion"]
+ ],
+ ex:[
+  ["Stricter regulations are likely to reduce emissions, though the effect may vary by region.","更严格的法规可能减少排放，不过效果或因地区而异。｜两处 hedging 使论断可辩护。"],
+  ["Commuters tend to choose speed over cost when journeys exceed one hour.","当通勤超过一小时，出行者往往更看重速度而非成本。｜tend to 描述倾向而非绝对规律。"],
+  ["This approach could be particularly effective in densely populated cities.","这一做法在人口密集城市可能尤其有效。｜could + particularly 收窄适用范围。"],
+  ["It is arguable that the benefits outweigh the costs in the long run.","长远看收益大于成本这一点尚可商榷。｜It is arguable that 明确标注判断属性。"]
+ ],
+ pit:[
+  ["This policy will definitely solve all traffic problems.","This policy is likely to ease congestion in the short term.","definitely / all / solve 属不可证的全称断言；改为概率 + 具体范围 + 有限效果。"],
+  ["We must to reduce waste.","We must reduce waste. / We have to reduce waste.","情态动词后接动词原形，不加 to（ought to / have to 是例外）。"],
+  ["People can able to work from home.","People can work from home. / People are able to work from home.","can 与 be able to 不能叠加使用。"]
+ ],
+ quiz:[
+  {t:"c",q:"选出最可辩护的 Task 2 论断。",o:["Online learning always improves grades.","Online learning may improve access for rural students.","Online learning will definitely replace classrooms."],a:1,e:"may + 限定人群与维度，既明确立场又不作全称断言。"},
+  {t:"c",q:"哪句正确？",o:["Students must to submit the form.","Students must submit the form.","Students must submitting the form."],a:1,e:"must 后接动词原形。"},
+  {t:"b",q:"填空（一个词，替换 always）：Urban residents ___ to rely more on public transport.",a:["tend"],e:"tend to do 表示倾向，是学术写作常用的 hedging。"}
+ ]
+},
+{
+ id:"g05", n:"05", tag:"进阶", title:"名词性从句与形式主语 it",
+ goal:"用 that / whether / wh- 从句表达观点，并用 it 结构平衡句子。",
+ why:"Task 2 立场句与口语 Part 3 观点句大量依赖宾语从句和形式主语 [S4 §Marking][S5 §Marking]（训练推断）。",
+ rules:[
+  ["that 宾从","动词 / 形容词后接完整陈述句；that 常可省","Research suggests (that) costs have fallen."],
+  ["whether / if","是否；介词后与 or not 前只能用 whether","It depends on whether funding continues."],
+  ["wh- 从句","必须用陈述语序，不倒装","I do not know where he lives."],
+  ["it 形式主语","It is + adj / n + that / to do","It is clear that demand will grow."],
+  ["主语从句","What / Whether / That 引导，谓语用单数","What matters most is affordability."],
+  ["同位语从句","the fact / belief / view + that + 完整句","the fact that prices have doubled"]
+ ],
+ ex:[
+  ["It is widely accepted that early investment in education yields long-term returns.","人们普遍认为早期教育投入会带来长期回报。｜形式主语避免头重脚轻。"],
+  ["Whether the scheme succeeds depends largely on local enforcement.","该计划能否成功很大程度取决于地方执行力度。｜whether 引导主语从句，谓语用单数 depends。"],
+  ["The data show that the gap between urban and rural areas has narrowed.","数据显示城乡差距已缩小。｜that 从句作 show 的宾语。"],
+  ["What concerns residents most is the reliability of the service.","居民最关心的是服务的可靠性。｜What 引导主语从句 + 单数谓语。"]
+ ],
+ pit:[
+  ["I don't know where does he live.","I don't know where he lives.","名词性从句一律陈述语序，不加助动词倒装。"],
+  ["That he said is true.","What he said is true.","that 引导主语从句时后面必须已是完整句；缺宾语用 what（= the thing which）。"],
+  ["It is important that we must protect wetlands.","It is important that we protect wetlands. / It is important to protect wetlands.","important 类形容词后 that 从句用动词原形（虚拟式），不再加 must。"]
+ ],
+ quiz:[
+  {t:"c",q:"选出正确句子。",o:["Can you explain why did the figure fall?","Can you explain why the figure fell?","Can you explain why the figure fall?"],a:1,e:"宾语从句用陈述语序，且描述过去用过去时。"},
+  {t:"b",q:"填空（一个词）：It is ___ that the policy will be revised next year.",a:["likely","clear","possible","arguable"],e:"It is + 形容词 + that 是典型形式主语结构；以上形容词均可成立。"},
+  {t:"c",q:"___ concerns most parents is the cost of childcare. 空处应填？",o:["That","What","Whether"],a:1,e:"从句缺主语且指事物，用 What；That 后须接完整句。"}
+ ]
+},
+{
+ id:"g06", n:"06", tag:"进阶", title:"定语从句：限定 / 非限定 / 介词 + which",
+ goal:"用关系从句压缩信息，写出层次清楚的复杂句。",
+ why:"Grammatical range 要求句式多样 [S4 §Marking][S5 §Marking]；阅读长句常靠关系词切分 [S3 §Summary]。",
+ rules:[
+  ["限定性","无逗号，限定范围；that / which / who","Students who live on campus spend less."],
+  ["非限定性","有逗号，补充说明；不能用 that","The survey, which took two years, ..."],
+  ["whose","所属关系，可指人或物","a city whose population is ageing"],
+  ["where / when / why","关系副词 = 介词 + which","the year when / in which it peaked"],
+  ["介词 + which","正式语体；介词不后置","the extent to which costs vary"],
+  ["省略","关系代词作宾语时可省","The data (that) we collected ..."]
+ ],
+ ex:[
+  ["The report, which was published in 2023, challenges the earlier findings.","这份 2023 年发布的报告质疑了早前结论。｜非限定从句只补充，不改变主句信息。"],
+  ["Residents who live near the station are more likely to use the service.","住在车站附近的居民更可能使用该服务。｜限定性从句界定人群。"],
+  ["This is the extent to which the two groups differ.","这就是两组之间的差异程度。｜to which 是正式固定搭配，不能写 to that。"],
+  ["The period when car sales peaked coincided with falling fuel prices.","汽车销量见顶的时期恰逢油价下跌。｜when = in which。"]
+ ],
+ pit:[
+  ["The book which I bought it was expensive.","The book which I bought was expensive.","which 已作 bought 的宾语，不能再加 it。"],
+  ["This is the house where I lived in.","This is the house where I lived. / ... which I lived in.","where = in which，介词已包含在关系副词里；或保留介词改用 which。"],
+  ["The policy, that was introduced in 2018, failed.","The policy, which was introduced in 2018, failed.","有逗号的非限定从句不能用 that 引导。"]
+ ],
+ quiz:[
+  {t:"c",q:"The committee, ___ report was leaked, has resigned.",o:["which","whose","that"],a:1,e:"表示「委员会的报告」用 whose；非限定从句也不能用 that。"},
+  {t:"c",q:"哪句正确？",o:["The data that we collected it was incomplete.","The data which we collected was incomplete.","The data what we collected was incomplete."],a:1,e:"关系代词作宾语时不能再加 it；what 不能引导定语从句。"},
+  {t:"b",q:"填空（一个词）：This is the degree ___ which the two figures differ.",a:["to"],e:"to the degree / to the extent to which 为固定搭配。"}
+ ]
+},
+{
+ id:"g07", n:"07", tag:"进阶", title:"状语从句：因果 / 让步 / 条件 / 对比",
+ goal:"用准确的逻辑连接词搭建论证，不出现连词叠加。",
+ why:"Coherence and cohesion 是写作四项标准之一 [S4 §Marking]；逻辑连接错误会直接损伤连贯性（通识/推断）。",
+ rules:[
+  ["因果","because / since / as + 从句；therefore / thus / hence 是副词","..., so ... 不接在 because 后"],
+  ["让步","although / even though / while / despite + 名词","Despite the cost, ..."],
+  ["条件","if / unless / provided that / as long as","Unless funding rises, ..."],
+  ["目的","so that / in order that + 从句；in order to + 动词原形","so that residents can travel"],
+  ["对比","whereas / while / by contrast","A rose, whereas B fell."],
+  ["时间","when / while / before / after / until / once","Once the data are verified, ..."]
+ ],
+ ex:[
+  ["Although the initial cost is high, the scheme is likely to save money over time.","尽管初期成本高，该计划长期看可能省钱。｜although 与 but 不连用。"],
+  ["Public transport use rose, whereas private car use declined over the same period.","同期公共交通使用上升，而私家车使用下降。｜whereas 直接对比两组数据。"],
+  ["Unless the government subsidises fares, low-income households will be excluded.","除非政府补贴票价，低收入家庭将被排除在外。｜unless = if ... not。"],
+  ["The survey was extended so that rural respondents could be included.","调查被延长，以便纳入农村受访者。｜so that + 目的从句，常配情态。"]
+ ],
+ pit:[
+  ["Although it was expensive, but the project continued.","Although it was expensive, the project continued. / It was expensive, but the project continued.","一个主句只用一个连接手段；although 与 but 不能同时出现。"],
+  ["Because the data was limited, so the conclusion is weak.","Because the data was limited, the conclusion is weak.","because 与 so 不能连用；或改成 The data was limited, so ...。"],
+  ["Despite of the delay, the results were valid.","Despite the delay, / In spite of the delay, the results were valid.","despite 后不加 of；in spite of 才带 of。"]
+ ],
+ quiz:[
+  {t:"c",q:"___ the methodology was criticised, the findings were widely cited.",o:["Although","Despite","However"],a:0,e:"后接完整从句用 Although；Despite 接名词短语，However 是副词不能直连两句。"},
+  {t:"c",q:"哪句正确？",o:["Because it rained, so the event was cancelled.","Because it rained, the event was cancelled.","Despite of the rain, the event was cancelled."],a:1,e:"A 连词叠加，C despite 误加 of；B 正确。"},
+  {t:"b",q:"填空（一个词）：___ fares are reduced, ridership is unlikely to rise.",a:["unless"],e:"unless = if ... not，引导否定条件；也可接受 if ... not 结构，但单空填 unless。"}
+ ]
+},
+{
+ id:"g08", n:"08", tag:"进阶", title:"非谓语动词：不定式 / 动名词 / 分词",
+ goal:"用非谓语压缩从句，避免悬垂分词与 to doing 错误。",
+ why:"复杂句式是 Grammatical range 的直接体现 [S4 §Marking][S5 §Marking]；分词后置定语也是阅读长难句常见结构 [S3 §Summary]。",
+ rules:[
+  ["to do","目的、将来、尚未发生；部分动词固定搭配","aim to / decide to / in order to"],
+  ["doing","作主语或宾语；介词后一律用动名词","before leaving / be worth doing"],
+  ["done","被动或已完成，作后置定语","the data collected last year"],
+  ["分词作状语","逻辑主语必须与主句主语一致","Having analysed the data, we conclude ..."],
+  ["后置定语","现在分词表主动，过去分词表被动","students living on campus / forms submitted online"],
+  ["固定搭配","look forward to / be used to / object to 中的 to 是介词","look forward to hearing from you"]
+ ],
+ ex:[
+  ["Having examined the figures, the authors conclude that the trend is unlikely to reverse.","在检视数据后，作者认为该趋势不太可能逆转。｜完成式分词状语，逻辑主语是 the authors。"],
+  ["The number of students living off campus has doubled since 2015.","住在校外的学生数量自 2015 年翻倍。｜现在分词短语作后置定语，相当于 who live。"],
+  ["Measures introduced in 2018 were later withdrawn.","2018 年推出的措施后来被撤销。｜过去分词表被动，相当于 which were introduced。"],
+  ["Many residents object to paying higher parking charges.","许多居民反对支付更高的停车费。｜object to 中的 to 是介词，后接动名词。"]
+ ],
+ pit:[
+  ["Walking down the street, the tree looked beautiful.","Walking down the street, I noticed a beautiful tree.","分词状语的逻辑主语须与主句主语一致；树不会走路，属悬垂分词。"],
+  ["I look forward to see you at the interview.","I look forward to seeing you at the interview.","look forward to 的 to 是介词，后接动名词。"],
+  ["The man stand at the gate is a researcher.","The man standing at the gate is a researcher.","一个谓语之外的动词要变分词或改成从句 who stands。"]
+ ],
+ quiz:[
+  {t:"c",q:"___ in 2020, the survey covered 12 regions.",o:["Conducting","Conducted","To conduct"],a:1,e:"survey 是被实施，用过去分词 Conducted；等于 which was conducted。"},
+  {t:"c",q:"哪句正确？",o:["We look forward to receive your reply.","We look forward to receiving your reply.","We look forward to received your reply."],a:1,e:"look forward to + doing。"},
+  {t:"b",q:"填空（一个词）：___ analysed the results, the team revised its hypothesis.",a:["having"],e:"Having analysed 是完成式分词状语，逻辑主语与主句一致；若用 After 须改写为 After analysing。"}
+ ]
+},
+{
+ id:"g09", n:"09", tag:"进阶", title:"条件句与虚拟语气",
+ goal:"区分真实条件与假设，写对 if 从句时态与倒装。",
+ why:"口语 Part 3 常问假设性问题 [S5 §Part 3 – Discussion]；Task 2 讨论政策后果也依赖条件表达（训练推断）。",
+ rules:[
+  ["零条件","If + 现在, 现在；普遍规律","If demand rises, prices rise."],
+  ["一条件","If + 现在, will / may + 原形；真实可能","If fares fall, ridership will rise."],
+  ["二条件","If + 过去, would + 原形；与现在事实相反","If I had more time, I would study daily."],
+  ["三条件","If + had done, would have done；与过去相反","If it had rained, we would have cancelled."],
+  ["混合条件","过去条件 + 现在结果","If I had taken that course, I would be better prepared now."],
+  ["省略 if 倒装","Were / Had / Should 提前","Had the data been checked, errors would have been found."]
+ ],
+ ex:[
+  ["If the government invests in rail, congestion is likely to ease.","若政府投资铁路，拥堵可能缓解。｜一条件：从句现在时，主句 will / is likely to。"],
+  ["If public transport were free, fewer people would drive to work.","若公共交通免费，开车上班的人会减少。｜二条件：were + would，与现在事实相反。"],
+  ["Had the survey included rural areas, the results would have been more representative.","倘若调查纳入农村地区，结果会更具代表性。｜三条件 + 倒装，省略 if。"],
+  ["I wish the timetable were more reliable.","我希望时刻表更可靠些。｜wish 后对现在用过去式。"]
+ ],
+ pit:[
+  ["If it will rain tomorrow, the event will be cancelled.","If it rains tomorrow, the event will be cancelled.","if 条件从句用一般现在表将来，不加 will。"],
+  ["If I would have known, I would have applied earlier.","If I had known, I would have applied earlier.","三条件的 if 从句用 had done，不能用 would have。"],
+  ["I wish I know the answer.","I wish I knew the answer.","wish 表与现在事实相反时用过去式。"]
+ ],
+ quiz:[
+  {t:"c",q:"If the council ___ more cycle lanes, fewer commuters would drive.",o:["built","builds","had built"],a:0,e:"与现在事实相反的二条件：If + 过去式，主句 would + 原形。"},
+  {t:"c",q:"___ the deadline been extended, more applicants would have applied.",o:["If","Had","Should"],a:1,e:"三条件省略 if 后把 had 提前：Had the deadline been extended。"},
+  {t:"b",q:"填空（一个词）：If fares ___ next month, ridership will probably rise.",a:["fall","drop","decrease"],e:"一条件从句用一般现在表将来；以上动词均可。"}
+ ]
+},
+{
+ id:"g10", n:"10", tag:"写作", title:"比较结构：Task 1 图表核心",
+ goal:"写准比较对象、倍数与变化幅度，避免比较对象错位。",
+ why:"Task 1 要求描述与比较数据 [S4 §Academic Writing – Task 1]；图表描述句式是训练重点（通识/推断）。",
+ rules:[
+  ["比较级 + than","单音节 -er / more + 形容词","higher than / more significant than"],
+  ["as + adj + as","同级比较；否定 not as ... as","nearly as high as"],
+  ["最高级","the + -est / most + of / in 范围","the highest proportion of the four"],
+  ["倍数","twice / three times as ... as；或 double / triple","twice as many as"],
+  ["幅度修饰","far / considerably / slightly / marginally","slightly higher than"],
+  ["the more ..., the more ...","同步变化；前后都用比较级","The more affordable it is, the more people use it."]
+ ],
+ ex:[
+  ["The figure for Japan stood at 42%, compared with just 18% for Brazil.","日本为 42%，巴西仅 18%。｜compared with 引出对照对象，避免重复谓语。"],
+  ["Car ownership was almost three times as high in 2010 as in 1990.","2010 年汽车拥有量几乎是 1990 年的三倍。｜倍数 + as ... as，比较对象需对等。"],
+  ["The proportion rose slightly, whereas the corresponding figure for rural areas fell sharply.","该比例小幅上升，而农村地区的对应数字大幅下降。｜corresponding figure 避免比较对象错位。"],
+  ["Of the four categories, housing accounted for the largest share of household spending.","四类中住房占家庭支出份额最大。｜accounted for + the largest share。"]
+ ],
+ pit:[
+  ["The price is more higher than before.","The price is much higher than before.","比较级不能叠加 more；加强程度用 much / far / considerably。"],
+  ["The number of A is more than B.","The number of A is higher than that of B.","number 用 high/low 不用 many/much；且比较对象须同为「数量」，用 that of 对齐。"],
+  ["The price is very cheap.","The price is very low. / The product is cheap.","price 只能 high / low；cheap / expensive 修饰物品本身。"]
+ ],
+ quiz:[
+  {t:"c",q:"In 2020, spending on rail was ___ than in 2000.",o:["more higher","far higher","the highest"],a:1,e:"than 前用比较级 + 程度副词 far；more higher 双重比较，the highest 不接 than。"},
+  {t:"c",q:"哪句比较对象对齐？",o:["The number of cars in A is higher than B.","The number of cars in A is higher than that in B.","Cars in A are higher than B."],a:1,e:"用 that 代指 the number，保证「数量比数量」。"},
+  {t:"b",q:"填空（一个词）：Car use was twice ___ high in 2010 as in 1990.",a:["as"],e:"倍数 + as + 形容词 + as 结构。"}
+ ]
+},
+{
+ id:"g11", n:"11", tag:"写作", title:"衔接手段与平行结构",
+ goal:"用指代、替代与平行结构让段落连贯，不堆连接词。",
+ why:"Coherence and cohesion 是写作四项标准之一，Fluency and coherence 是口语四项标准之一 [S4 §Marking][S5 §Marking]。",
+ rules:[
+  ["逻辑连接词","递进 / 转折 / 因果 / 举例 / 总结各有固定位置","Moreover, ... / By contrast, ..."],
+  ["概括性指代","this / these / such + 概括名词，回指上一句","This trend / Such measures"],
+  ["替代","one / ones / do so 避免重复名词","private cars vs public ones"],
+  ["平行结构","and / or / not only ... but also 前后形式一致","to reduce costs and to improve access"],
+  ["分词衔接","主句后接 -ing 表结果或伴随","..., resulting in lower emissions"],
+  ["避免堆砌","每段 2–3 个连接词足够，靠逻辑推进","不写 Moreover, Furthermore, Additionally 连用"]
+ ],
+ ex:[
+  ["The scheme reduced fares and extended operating hours, resulting in a 12% rise in ridership.","该计划降低票价并延长运营时间，带来客流量 12% 的增长。｜平行不定式/宾语 + 分词表结果。"],
+  ["This trend was particularly pronounced among younger residents.","这一趋势在年轻居民中尤为明显。｜This + 概括名词回指上句。"],
+  ["Governments should not only fund infrastructure but also monitor its long-term impact.","政府不仅应资助基建，还应监测其长期影响。｜not only ... but also 后接平行动词短语。"],
+  ["Some cities invested in rail; others expanded bus networks instead.","一些城市投资铁路；另一些则扩展公交网络。｜分号 + others 形成紧凑对比。"]
+ ],
+ pit:[
+  ["He not only improved the data and also revised the conclusion.","He not only improved the data but also revised the conclusion.","not only 必须配 but also；且前后结构要平行。"],
+  ["According to my opinion, the policy is effective.","In my opinion, the policy is effective.","according to 后接外部来源，不能接 my opinion。"],
+  ["Moreover, furthermore, additionally, the cost also rose.","Moreover, the cost rose.","连接词堆砌不增强连贯性，反而显得机械（通识/推断）。"]
+ ],
+ quiz:[
+  {t:"c",q:"The policy was not only expensive ___ ineffective.",o:["and also","but also","but"],a:1,e:"not only ... but also 是固定配对；此处 but also 后接形容词，与 expensive 平行。"},
+  {t:"c",q:"选出衔接最自然的一句。",o:["According to my view, it is good.","In my view, this measure is likely to be effective.","Moreover, furthermore, additionally, it works."],a:1,e:"A 搭配错误，C 连接词堆砌；B 观点 + hedging 且措辞明确。"},
+  {t:"b",q:"填空（一个词）：Fares were cut, ___ in a sharp rise in ridership.",a:["resulting"],e:"现在分词短语表自然结果，resulting in。"}
+ ]
+},
+{
+ id:"g12", n:"12", tag:"阅读", title:"长难句拆解：三步定位法",
+ goal:"30 秒内找出主句谓语，切掉从句与修饰成分。",
+ why:"阅读 60 分钟 40 题、至少一篇含详细逻辑论证 [S3 §Summary]；判断题只能依据原文 [S3 §Question type 2]。",
+ rules:[
+  ["第一步：找谓语","先定位主句的限定动词，确定主干","The study suggests ..."],
+  ["第二步：切从句","划出 that / which / because / although 等边界","..., which ... , ..."],
+  ["第三步：去修饰","删插入语、同位语、分词短语、介词短语","The report, published in 2021, ..."],
+  ["that 三种身份","代词 / 连词（宾从）/ 关系词（定从）","that 后缺成分 = 定从；完整 = 宾从"],
+  ["隐性否定","hardly / scarcely / rarely / few / little","rarely 出现即含否定意味"],
+  ["判断依据","只按原文字面信息，不补常识","False = 矛盾；Not Given = 未提及"]
+ ],
+ ex:[
+  ["The assumption that increased road capacity would automatically ease congestion, which underpinned transport policy for decades, has been widely challenged.","「增加道路容量会自动缓解拥堵」这一支撑交通政策数十年的假设，已受到广泛质疑。｜主干：The assumption has been challenged；that 引导同位语从句，which 为非限定定从。"],
+  ["Although early studies reported a modest benefit, later analyses, using larger samples, found no significant effect.","尽管早期研究报告了一定收益，后来采用更大样本的分析未发现显著效果。｜主干是后半句；using 短语是方式修饰。"],
+  ["Rarely did the researchers observe a reversal of the trend once the subsidy had been withdrawn.","补贴取消后研究者极少观察到趋势逆转。｜Rarely 置首引发倒装，且本身含否定。"],
+  ["What the authors describe as a marginal improvement is, in fact, a statistically robust change.","作者所称的微小改善，其实是统计上稳健的变化。｜What 主语从句 + 插入语 in fact。"]
+ ],
+ pit:[
+  ["凭常识判断：原文未提某原因，就选 False。","原文既不支持也不反驳 → Not Given。","官方明确要求不使用已有话题知识，只依原文 [S3 §Question type 2]。"],
+  ["把 which 从句当主句，导致定位错段。","先删从句，再看主句谓语。","定语从句只补充信息，通常不是题目所问的主张。"],
+  ["忽略 hardly / rarely，误判为肯定陈述。","把隐性否定词圈出来再比对题干。","判断题常在这里设陷阱（通识/推断）。"]
+ ],
+ quiz:[
+  {t:"c",q:"The claim, which few experts now accept, that diet alone explains the trend is misleading. 主干谓语是？",o:["accept","explains","is"],a:2,e:"主干是 The claim is misleading；which 定从与 that 同位语从句都要先切掉。"},
+  {t:"c",q:"原文只说 A 上升，题干说「A 上升是因为政策」。应选？",o:["True","False","Not Given"],a:2,e:"原因未提及，既不支持也不反驳 → Not Given；False 需与原文矛盾 [S3 §Question type 2]。"},
+  {t:"b",q:"填空（一个词）：___ did the authors acknowledge this limitation.",a:["rarely","seldom","never","hardly"],e:"否定/半否定副词置首引起部分倒装：Rarely did ...。"}
+ ]
+},
+{
+ id:"g13", n:"13", tag:"基础", title:"标点与句子边界",
+ goal:"消灭逗号粘连与连写句，标点不制造语法错误。",
+ why:"句子边界错误属于准确性问题，直接影响 Grammatical range and accuracy [S4 §Marking][S5 §Marking]（判定属推断）。",
+ rules:[
+  ["逗号粘连","两个完整句不能只用逗号连接","错：It rose, it then fell."],
+  ["分号","连接两个语义紧密的完整句","It rose; however, it later fell."],
+  ["连接副词","however / therefore / moreover 不是连词","..., ; however, ..."],
+  ["冒号","引出解释、列举或同位内容","Two factors matter: cost and access."],
+  ["逗号","非限定定从、句首状语、列举三项","In 2010, ... / A, B and C"],
+  ["its / it's","its = 所有格；it's = it is 的缩写","The city changed its policy."]
+ ],
+ ex:[
+  ["The figure rose sharply in 2010; however, it fell back to its previous level within two years.","该数字 2010 年急升；不过两年内回落到此前水平。｜分号 + however 是规范写法。"],
+  ["Two factors explain the decline: higher fares and reduced frequency.","两点可以解释下滑：票价上涨与班次减少。｜冒号引出列举。"],
+  ["In 1990, barely 10% of households owned a car.","1990 年仅约 10% 的家庭拥有汽车。｜句首状语后用逗号。"],
+  ["The scheme, which cost £2 million, was abandoned in 2019.","该计划耗资 200 万英镑，于 2019 年被放弃。｜非限定定从前后加逗号。"]
+ ],
+ pit:[
+  ["The figure rose, it then fell.","The figure rose, but it then fell. / The figure rose; it then fell.","两个完整句必须靠并列连词、分号或句号连接。"],
+  ["The policy failed, however the data were limited.","The policy failed; however, the data were limited.","however 是副词，不能用逗号直接连两句。"],
+  ["The city changed it's zoning rules.","The city changed its zoning rules.","所有格 its 不加撇号；it's 只能是 it is / it has。"]
+ ],
+ quiz:[
+  {t:"c",q:"选出正确句子。",o:["Costs rose, therefore demand fell.","Costs rose; therefore, demand fell.","Costs rose, therefore, demand fell."],a:1,e:"therefore 是连接副词，前面用分号（或句号），后面可加逗号。"},
+  {t:"c",q:"哪句标点正确？",o:["The report, that was late, was rejected.","The report which was late was rejected.","The report, which was late was rejected."],a:1,e:"A 非限定从句不能用 that；C 逗号不成对；B 限定从句无需逗号。"},
+  {t:"b",q:"填空（一个词）：The committee revised ___ proposal twice.",a:["its"],e:"所有格 its；it's 是 it is 的缩写，不能修饰名词。"}
+ ]
+},
+{
+ id:"g14", n:"14", tag:"诊断", title:"中式英语高频错误诊断",
+ goal:"识别并自纠冠词、可数性、一致、搭配、词性五类高频错误。",
+ why:"针对准确性短板集中纠错（通识/推断）；配额 B 中写作为 5.5，最经济的提分点是减少系统性语法失误 [S8 用户陈述]。",
+ rules:[
+  ["冠词","单数可数名词不能裸用；泛指用 a / an 或复数","a policy / policies / the policy"],
+  ["可数性","information / advice / research / equipment 不可数","不能写 informations / an advice"],
+  ["主谓一致","the number of 单数；a number of 复数；each / every 单数","Each respondent was interviewed."],
+  ["介词搭配","depend on / contribute to / result in / consist of","不能写 depend of"],
+  ["词性混用","affect(v) / effect(n)；rise(v) / raise(vt)","The policy affected prices."],
+  ["赘余","return back / more better / discuss about 去掉冗余","discuss the issue"],
+  ["代词指代","代词须有明确先行词，避免 it 指代整句","This trend / Such a change"]
+ ],
+ ex:[
+  ["The government should provide more information about the scheme.","政府应提供更多关于该计划的信息。｜information 不可数，不加 s。"],
+  ["A number of respondents reported difficulties, but the number of complaints remained low.","不少受访者反映困难，但投诉数量仍很低。｜a number of 复数，the number of 单数。"],
+  ["Higher fuel prices contributed to a decline in car use.","油价上涨促成了汽车使用量下降。｜contribute to + 名词，to 是介词。"],
+  ["The new regulation affected small businesses most severely.","新规对小企业影响最严重。｜affect 是动词；effect 通常作名词。"]
+ ],
+ pit:[
+  ["The government should give advices to students.","The government should give advice to students.","advice 不可数；要量化用 a piece of advice。"],
+  ["People can discuss about this issue online.","People can discuss this issue online.","discuss 是及物动词，不加 about；名词形式才用 a discussion about。"],
+  ["Each of the respondents have completed the survey.","Each of the respondents has completed the survey.","each / every / each of + 复数名词作主语时，谓语用单数；真正的主语是 each。"],
+  ["This policy will effect the result.","This policy will affect the result.","affect = 动词「影响」；effect 作名词「效果」，作动词意为「实现」。"],
+  ["It is more better than the previous version.","It is better than the previous version.","比较级不叠加 more；加强用 much / far。"]
+ ],
+ quiz:[
+  {t:"c",q:"选出正确句子。",o:["The researchs show a clear pattern.","The research shows a clear pattern.","The researches show a clear pattern."],a:1,e:"research 在英式学术英语中通常不可数，谓语用单数。"},
+  {t:"c",q:"The number of applicants ___ risen, and a number of them ___ from overseas.",o:["has / are","have / is","have / are"],a:0,e:"the number of 单数用 has；a number of 表「许多」接复数 are。"},
+  {t:"c",q:"哪句正确？",o:["We discussed about the findings.","The rise of prices effected demand.","Higher costs contributed to lower demand."],a:2,e:"A 多了 about；B 应为 affected；C 搭配与词性都正确。"},
+  {t:"b",q:"填空（一个词）：The scheme depends ___ continued public funding.",a:["on","upon"],e:"depend on / upon 是固定搭配。"}
+ ]
+},
+{
+ id:"g15", n:"15", tag:"应用", title:"四科应用句式模板",
+ goal:"把前 14 讲的语法直接映射到 Task 1 / Task 2 / 口语 / 阅读。",
+ why:"按官方各部分结构组织输出 [S4 §Summary][S5 §Parts 1–3][S3 §Summary][S2 §Summary]；模板仅为训练脚手架，非官方标准答案。",
+ rules:[
+  ["Task 1 开头","改写题目，不照抄；用一般现在","The chart illustrates how ... changed between ... and ..."],
+  ["Task 1 总趋势","Overall + 最重要 1–2 个特征","Overall, X rose while Y declined."],
+  ["Task 1 细节","比较 + 幅度 + 极值，过去时间用过去时","peaked at / stood at / accounted for"],
+  ["Task 2 立场","主句 + that 宾从 + hedging","I would argue that ... is likely to ..."],
+  ["Task 2 让步反驳","Although 从句 + 主句 + 具体理由","Although ..., this overlooks ..."],
+  ["口语 Part 1","短答 + 扩展一句 + 例子","I'd say ... , mainly because ..."],
+  ["口语 Part 2","叙事以过去时为主，末尾回到现在","I went ... / It taught me ..."],
+  ["口语 Part 3","观点 + 解释 + 例证 + 限定","It tends to ..., since ..., though ..."]
+ ],
+ ex:[
+  ["The bar chart compares the proportion of households with internet access in three countries over a twenty-year period.","该柱状图比较三个国家二十年间家庭互联网接入比例。｜Task 1 改写题目。"],
+  ["Overall, access expanded in all three countries, with the steepest rise occurring in the final decade.","总体看三国接入率均上升，最后十年增幅最大。｜Overall + 最高级 + 分词补充。"],
+  ["I would argue that subsidies are likely to be more effective than restrictions, although the latter are cheaper to introduce.","我认为补贴可能比限制更有效，尽管后者推行成本更低。｜立场 + hedging + 让步 + 比较。"],
+  ["I'd say I'm more of a morning person, mainly because I tend to get my best work done before ten.","我算是偏晨型的人，主要因为十点前效率最高。｜Part 1：短答 + because + tend to。"],
+  ["I visited my grandparents' village last summer, and it was the first time I had seen the new bus route in operation.","去年夏天我去了祖父母的村子，那是我第一次看到新公交线路运行。｜Part 2：过去时 + 过去完成。"],
+  ["It tends to depend on the city, since dense areas can support frequent services, though cost remains a barrier.","这往往取决于城市，因为密集区域能支撑高频班次，不过成本仍是障碍。｜Part 3：限定 + 因果 + 让步。"]
+ ],
+ pit:[
+  ["Task 1 花 35 分钟写，Task 2 只剩 25 分钟。","Task 1 控制在 20 分钟内，Task 2 留 40 分钟。","官方建议 Task 1 不超过 20 分钟、Task 2 不超过 40 分钟，且 Task 2 权重是 Task 1 的两倍 [S4 §Summary]。"],
+  ["整篇背模板句，不回应题目具体问法。","模板只作骨架，内容必须针对本题。","Task achievement / response 是写作四项标准之一 [S4 §Marking]；模板化会损害这一项（推断）。"],
+  ["Part 1 只答一个词 Yes / No。","短答后补一句理由或例子。","Part 1 是熟悉话题的问答，需给出可扩展的应答 [S5 §Part 1]。"]
+ ],
+ quiz:[
+  {t:"c",q:"Task 1 时间分配最合理的是？",o:["20 分钟 Task 1 / 40 分钟 Task 2","30 / 30","40 / 20"],a:0,e:"官方建议不超过 20 / 40 分钟，且 Task 2 权重是 Task 1 两倍 [S4 §Summary]。"},
+  {t:"c",q:"口语 Part 3 最合适的应答是？",o:["Yes, I agree.","It tends to depend on funding, since ... , though ...","I like it very much."],a:1,e:"Part 3 讨论抽象议题，需观点 + 解释 + 限定 [S5 §Part 3]。"},
+  {t:"b",q:"填空（一个词）：___ , car ownership rose while bus use declined.",a:["overall"],e:"Task 1 总趋势段常用 Overall 开头。"}
+ ]
+},
+{
+ id:"a01", n:"A1", tag:"附录", title:"附录 A · 逻辑连接词分级速查",
+ goal:"按功能选连接词，注意词性与标点位置。",
+ why:"直接服务 Coherence and cohesion [S4 §Marking] 与 Fluency and coherence [S5 §Marking]。",
+ rules:[
+  ["递进","Moreover / Furthermore / In addition / Also","句首 + 逗号；Also 常置句中"],
+  ["转折","However / By contrast / Nevertheless / Conversely","副词，前用分号或句号"],
+  ["让步","Although / Even though / While / Despite","前三者接从句，Despite 接名词"],
+  ["因果（因）","because / since / as / given that","接从句"],
+  ["因果（果）","therefore / thus / hence / as a result","副词，不直接连两句"],
+  ["举例","for example / for instance / such as","such as 后接名词，不接句子"],
+  ["总结","Overall / In conclusion / To sum up","Overall 常用于 Task 1 总趋势"],
+  ["对比数据","whereas / while / compared with / by contrast","Task 1 高频"],
+  ["程度限定","to some extent / in many cases / arguably","hedging，避免绝对化"],
+  ["顺序","First / Subsequently / Finally / Meanwhile","流程图与过程描述"]
+ ],
+ ex:[],pit:[],quiz:[]
+},
+{
+ id:"a02", n:"A2", tag:"附录", title:"附录 B · 雅思高频不规则动词",
+ goal:"写作与口语中不写错过去式 / 过去分词。",
+ why:"被动语态、完成时、Part 2 叙事都依赖三态准确 [S4 §Marking][S5 §Marking]。",
+ rules:[
+  ["rise / rose / risen","不及物：上升","The figure rose; has risen"],
+  ["raise / raised / raised","及物：提高","The council raised fares."],
+  ["fall / fell / fallen","不及物：下降","Figures fell sharply."],
+  ["write / wrote / written","写","The report was written."],
+  ["bring / brought / brought","带来","brought about a change"],
+  ["build / built / built","建设","Two stations were built."],
+  ["cost / cost / cost","花费（三态同形）","The scheme cost £2m."],
+  ["cut / cut / cut","削减（三态同形）","Fares were cut last year."],
+  ["deal / dealt / dealt","处理","deal with the issue"],
+  ["draw / drew / drawn","得出；绘制","draw a conclusion"],
+  ["find / found / found","发现","found no evidence"],
+  ["give / gave / given","给出","given the constraints"],
+  ["grow / grew / grown","增长","has grown steadily"],
+  ["hold / held / held","举行；认为","The survey was held."],
+  ["keep / kept / kept","保持","kept costs low"],
+  ["lead / led / led","导致","led to higher demand"],
+  ["lose / lost / lost","失去","lost its advantage"],
+  ["make / made / made","使得；占（比例）","made up 30%"],
+  ["mean / meant / meant","意味着","This means that ..."],
+  ["pay / paid / paid","支付","paid higher fares"],
+  ["put / put / put","放置（三态同形）","put forward a proposal"],
+  ["read / read / read","阅读（拼写同形，读音变）","read the chart"],
+  ["see / saw / seen","看见；见证","The decade saw a surge."],
+  ["set / set / set","设定（三态同形）","set a target"],
+  ["show / showed / shown","显示","The chart shows / has shown"],
+  ["spend / spent / spent","花费","spent on transport"],
+  ["take / took / taken","采取；花费","measures were taken"],
+  ["teach / taught / taught","教","taught me a lesson"],
+  ["think / thought / thought","认为","It is thought that ..."]
+ ],
+ ex:[],pit:[],quiz:[]
+},
+{
+ id:"a03", n:"A3", tag:"附录", title:"附录 C · 搭配与可数性陷阱",
+ goal:"写对高频介词搭配与不可数名词。",
+ why:"搭配错误属于准确性失分（通识/推断），且高频出现在 Task 1/2 数据描述中。",
+ rules:[
+  ["depend on / upon","取决于","不能写 depend of"],
+  ["contribute to","促成（to 是介词）","contribute to + 名词 / doing"],
+  ["result in / result from","导致 / 源于","A results in B；B results from A"],
+  ["consist of","由…组成","不用被动"],
+  ["lead to","导致","lead to + 名词"],
+  ["compared with / to","与…相比","Task 1 常用 compared with"],
+  ["information / advice / research","不可数","不加 s；用 a piece of advice"],
+  ["equipment / furniture / data","equipment、furniture 不可数；data 常按复数","The data show ..."],
+  ["the number of / a number of","…的数量（单数）/ 许多（复数）","is / are 不同"],
+  ["affect / effect","动词影响 / 名词效果","affect prices / have an effect on"],
+  ["spend / cost","人 + spend + 钱/时间；物 + cost","Residents spend ...；The scheme costs ..."],
+  ["proportion / percentage","proportion 配 of；百分比配数字","a large proportion of / 30%"]
+ ],
+ ex:[],pit:[],quiz:[]
+},
+{
+ id:"a04", n:"A4", tag:"附录", title:"附录 D · 写作 60 分钟语法自检清单",
+ goal:"交卷前用 3–5 分钟按清单逐项排查。",
+ why:"官方建议 Task 1 ≤ 20 分钟、Task 2 ≤ 40 分钟 [S4 §Summary]；自检针对准确性与连贯性两项标准 [S4 §Marking]。",
+ rules:[
+  ["1 主谓一致","the number of / each / every 是否用单数谓语","□"],
+  ["2 时态","历史数据用过去时；since / over the past 用完成","□"],
+  ["3 冠词与可数性","单数可数名词是否裸用；information 是否加了 s","□"],
+  ["4 被动","不及物动词（rise / occur / happen）有没有误用被动","□"],
+  ["5 从句语序","wh- / whether 从句是否为陈述语序","□"],
+  ["6 连词叠加","Although...but / Because...so 是否出现","□"],
+  ["7 句子边界","两个完整句是否只用逗号连接；however 位置","□"],
+  ["8 比较对象","是否「数量比数量」；number 是否配 high/low","□"],
+  ["9 绝对化","always / all / definitely 是否已改为 hedging","□"],
+  ["10 字数与时间","Task 1 ≥ 150 词且在 20 分钟内；Task 2 ≥ 250 词","□"],
+  ["11 段落衔接","每段是否有明确主旨 + 概括性指代（This trend / Such measures）","□"],
+  ["12 结尾","Task 1 是否有 Overall 总趋势段","□"]
+ ],
+ ex:[],pit:[],quiz:[]
+}
+];
+
+const KEY="ielts-grammar-lab-v1";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+let st={cur:"g01",mode:"chapter",theme:"light",zh:true,pitOnly:false,done:new Set(),ans:{}};
+try{
+ const raw=JSON.parse(localStorage.getItem(KEY)||"{}");
+ st.done=new Set(Array.isArray(raw.done)?raw.done:[]);
+ st.ans=(raw.ans&&typeof raw.ans==="object")?raw.ans:{};
+ st.theme=raw.theme==="dark"?"dark":"light";
+}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({done:[...st.done],ans:st.ans,theme:st.theme}));}catch(e){}}
+function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("show");clearTimeout(window._tt);window._tt=setTimeout(()=>el.classList.remove("show"),1600);}
+function speak(t){if(!("speechSynthesis" in window)){toast("此浏览器不支持朗读");return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.9;if(window.IELTS_pickVoice)window.IELTS_pickVoice(u);else u.lang="en-GB";speechSynthesis.speak(u);}
+function norm(s){return String(s).trim().toLowerCase().replace(/[.,!?;:'"]/g,"").replace(/\s+/g," ");}
+const RETRY_BTN=' <button class="retry" data-retry style="margin-left:8px;border:1px solid var(--line);background:var(--panel);color:var(--accent);border-radius:6px;padding:2px 8px;font-size:12px;cursor:pointer">↻ 重做本题</button>';
+function allQuiz(){const out=[];DATA.forEach(c=>c.quiz.forEach((q,i)=>out.push({c,q,i,key:c.id+"-"+i})));return out;}
+function prog(){
+ const n=st.done.size,total=DATA.length;
+ $("#prog").textContent=n+" / "+total+" 已掌握";
+ $("#progbar").style.width=(n/total*100)+"%";
+ const aq=allQuiz(),right=Object.values(st.ans).filter(v=>v===true).length;
+ $("#qstat").textContent="答题 "+right+" / "+aq.length+" 正确";
+}
+function nav(){
+ let h="",group="";
+ DATA.forEach(c=>{
+  if(c.tag!==group){group=c.tag;h+='<div class="group">'+esc(group==="附录"?"附录 / 速查":group+" · 讲")+'</div>';}
+  h+='<button class="nav'+(st.cur===c.id&&st.mode==="chapter"?" on":"")+'" data-id="'+c.id+'"><span class="n">'+esc(c.n)+'</span><span>'+esc(c.title)+'</span>'+(st.done.has(c.id)?'<span class="tick">✓</span>':"")+'</button>';
+ });
+ $("#nav").innerHTML=h;
+ $("#nav").querySelectorAll(".nav").forEach(b=>b.onclick=()=>{st.cur=b.dataset.id;st.mode="chapter";$("#q").value="";render();window.scrollTo({top:0,behavior:"smooth"});});
+}
+function hero(){
+ $("#hero").innerHTML='<div class="hero panel"><h1>雅思语法通关 · 15 讲 + 4 附录</h1><p>按官方四科结构与评分标准编排 · 规则表 / 英中例句 / 中式英语易错对照 / 即练判分 · 原创非官方材料 S10</p><div style="margin-top:10px"><span class="pill">目标 总分 6.5</span><span class="pill">配额 B 6.5 / 7.0 / 5.5 / 6.0</span><span class="pill">知识点：核心语法与句法</span><span class="pill">每日 1 讲或半讲</span></div></div>';
+}
+function chapter(c){
+ let h='<div class="sec"><h2>'+esc(c.n)+' · '+esc(c.title)+'</h2><div class="sub">'+esc(c.tag)+' ｜ 规则 '+c.rules.length+' 条 · 例句 '+c.ex.length+' 条 · 易错 '+c.pit.length+' 组 · 练习 '+c.quiz.length+' 题</div>';
+ h+='<div class="lead"><b>本讲目标：</b>'+esc(c.goal)+'</div>';
+ h+='<div class="lead w"><b>为什么考：</b>'+esc(c.why)+'</div>';
+ h+='<h3 class="blk blk-rules">规则表</h3><table><thead><tr><th>结构 / 形式</th><th>用法与信号词</th><th>例</th></tr></thead><tbody>';
+ c.rules.forEach(r=>{h+="<tr><td>"+esc(r[0])+"</td><td>"+esc(r[1])+"</td><td>"+esc(r[2])+"</td></tr>";});
+ h+='</tbody></table>';
+ if(c.ex.length){
+  h+='<h3 class="blk blk-ex">例句 · 点右侧喇叭朗读并复述</h3>';
+  c.ex.forEach((e,i)=>{h+='<div class="ex"><div class="l"><div class="en">'+esc(e[0])+'</div><div class="zh">'+esc(e[1])+'</div></div><button class="mini" data-say="'+esc(e[0])+'" title="朗读">▶</button></div>';});
+ }
+ if(c.pit.length){
+  h+='<h3 class="blk">中式英语易错对照</h3>';
+  c.pit.forEach(p=>{h+='<div class="pit"><div class="row"><div class="w">✕ '+esc(p[0])+'</div><div class="r">✓ '+esc(p[1])+'</div></div><div class="why">'+esc(p[2])+'</div></div>';});
+ }
+ if(c.quiz.length){
+  h+='<h3 class="blk">即练 · 点选或填空后即时判分</h3><div id="quizbox"></div>';
+ }
+ h+='<div class="masterbar"><button class="bigbtn'+(st.done.has(c.id)?" ghost":"")+'" id="masterBtn">'+(st.done.has(c.id)?"✓ 已掌握 · 点击取消":"标记本讲已掌握")+'</button><span class="mstat">判定建议：本讲练习全对 + 能用自己的话复述规则，再勾选。题库 due 队列的两次 ≥ 4 分才是正式升级依据。</span></div></div>';
+ return h;
+}
+function quizHTML(items){
+ let h="";
+ items.forEach(({q,key,prefix})=>{
+  h+='<div class="quiz" data-key="'+esc(key)+'"><div class="qh">'+esc(prefix)+" "+esc(q.q)+'</div>';
+  if(q.t==="c"){
+   q.o.forEach((o,i)=>{h+='<button class="opt" data-i="'+i+'">'+String.fromCharCode(65+i)+". "+esc(o)+'</button>';});
+  }else{
+   h+='<div class="blankrow"><input placeholder="填入答案，回车或点检查" aria-label="答案"><button class="iconbtn" data-check="1">检查</button></div>';
+  }
+  h+='<div class="fb" style="display:none"></div></div>';
+ });
+ return h;
+}
+function bindQuiz(root,items){
+ root.querySelectorAll(".quiz").forEach((box,idx)=>{
+  const item=items[idx],q=item.q,fb=box.querySelector(".fb");
+  function grade(ok,detail){
+   fb.style.display="block";fb.className="fb"+(ok?"":" no");
+   fb.innerHTML="<b>"+(ok?"正确":"不正确")+"</b> · "+esc(q.e)+(detail?" <span style='color:var(--muted)'>参考答案："+esc(detail)+"</span>":"")+RETRY_BTN;
+   st.ans[item.key]=ok;save();prog();
+  }
+  if(q.t==="c"){
+   box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i,ok=i===q.a;
+    box.querySelectorAll(".opt").forEach((x,j)=>{x.disabled=true;if(j===q.a)x.classList.add("right");else if(j===i)x.classList.add("wrong");});
+    grade(ok,"");
+   });
+  }else{
+   const inp=box.querySelector("input");
+   const check=()=>{const v=norm(inp.value);if(!v){toast("先填答案");return;}const ok=q.a.some(a=>norm(a)===v);grade(ok,q.a.join(" / "));inp.disabled=true;};
+   box.querySelector("[data-check]").onclick=check;
+   inp.onkeydown=e=>{if(e.key==="Enter")check();};
+  }
+  if(st.ans[item.key]!==undefined){
+   fb.style.display="block";fb.className="fb"+(st.ans[item.key]?"":" no");
+   fb.innerHTML="<b>已作答 · "+(st.ans[item.key]?"正确":"上次答错")+"</b> · "+esc(q.e)+RETRY_BTN;
+   if(q.t==="c")box.querySelectorAll(".opt").forEach((x,j)=>{x.disabled=true;if(j===q.a)x.classList.add("right");});
+   else{box.querySelector("input").disabled=true;}
+  }
+ });
+}
+function renderChapter(){
+ const c=DATA.find(x=>x.id===st.cur)||DATA[0];
+ $("#content").innerHTML=chapter(c);
+ const items=c.quiz.map((q,i)=>({q,key:c.id+"-"+i,prefix:"Q"+(i+1)+"."}));
+ const box=$("#quizbox");
+ if(box&&items.length){box.innerHTML=quizHTML(items);bindQuiz(box,items);}
+ $("#content").querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>speak(b.dataset.say));
+ const mb=$("#masterBtn");
+ if(mb)mb.onclick=()=>{if(st.done.has(c.id))st.done.delete(c.id);else st.done.add(c.id);save();nav();prog();renderChapter();toast(st.done.has(c.id)?"已标记掌握":"已取消标记");};
+}
+function renderSearch(term){
+ const t=norm(term),hits=[];
+ DATA.forEach(c=>{
+  const pool=[c.title,c.goal,c.why,...c.rules.flat(),...c.ex.flat(),...c.pit.flat(),...c.quiz.map(q=>q.q+" "+q.e)].join(" ");
+  if(norm(pool).includes(t))hits.push(c);
+ });
+ let h='<div class="sec"><h2>搜索：'+esc(term)+'</h2><div class="sub">命中 '+hits.length+' 讲 / 附录 · 点击标题进入</div>';
+ if(!hits.length)h+='<div class="empty">没有命中。试试：虚拟语气、despite、the number of、Task 1</div>';
+ hits.forEach(c=>{h+='<div class="hit" data-go="'+c.id+'"><b>'+esc(c.n)+' · '+esc(c.title)+'</b><span>'+esc(c.goal)+'</span></div>';});
+ h+='</div>';
+ $("#content").innerHTML=h;
+ $("#content").querySelectorAll("[data-go]").forEach(el=>el.onclick=()=>{st.cur=el.dataset.go;st.mode="chapter";$("#q").value="";nav();renderChapter();window.scrollTo({top:0,behavior:"smooth"});});
+}
+function renderRandom(){
+ const pool=allQuiz();
+ for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
+ const pick=pool.slice(0,8);
+ let h='<div class="sec"><h2>随机抽测 · 8 题</h2><div class="sub">跨讲召回，答错回原讲重看规则；本次不写入进度</div><div id="quizbox"></div><div class="masterbar"><button class="bigbtn ghost" id="againBtn">换一组</button><span class="mstat">来源题号已隐去，做完再对照章节。</span></div></div>';
+ $("#content").innerHTML=h;
+ const items=pick.map((p,i)=>({q:p.q,key:"rand-"+i+"-"+p.key,prefix:"R"+(i+1)+"."}));
+ const box=$("#quizbox");box.innerHTML=quizHTML(items);
+ rootRandomBind(box,items);
+ $("#againBtn").onclick=renderRandom;
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function rootRandomBind(root,items){
+ root.querySelectorAll(".quiz").forEach((box,idx)=>{
+  const q=items[idx].q,fb=box.querySelector(".fb");
+  function grade(ok,detail){fb.style.display="block";fb.className="fb"+(ok?"":" no");fb.innerHTML="<b>"+(ok?"正确":"不正确")+"</b> · "+esc(q.e)+(detail?" <span style='color:var(--muted)'>参考答案："+esc(detail)+"</span>":"");}
+  if(q.t==="c"){
+   box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;box.querySelectorAll(".opt").forEach((x,j)=>{x.disabled=true;if(j===q.a)x.classList.add("right");else if(j===i)x.classList.add("wrong");});grade(i===q.a,"");});
+  }else{
+   const inp=box.querySelector("input");
+   const check=()=>{const v=norm(inp.value);if(!v){toast("先填答案");return;}grade(q.a.some(a=>norm(a)===v),q.a.join(" / "));inp.disabled=true;};
+   box.querySelector("[data-check]").onclick=check;inp.onkeydown=e=>{if(e.key==="Enter")check();};
+  }
+ });
+}
+function render(){
+ document.documentElement.setAttribute("data-theme",st.theme);
+ $("#themeBtn").textContent=st.theme==="dark"?"浅色":"深色";
+ document.body.classList.toggle("no-zh",!st.zh);
+ document.body.classList.toggle("only-pit",st.pitOnly);
+ $("#zhBtn").classList.toggle("on",!st.zh);
+ $("#pitBtn").classList.toggle("on",st.pitOnly);
+ nav();hero();prog();
+ if(st.mode==="random")renderRandom();
+ else if(st.mode==="search")renderSearch($("#q").value.trim());
+ else renderChapter();
+}
+$("#themeBtn").onclick=()=>window.IELTS_setTheme(st.theme==="dark"?"light":"dark",false);
+$("#zhBtn").onclick=()=>{st.zh=!st.zh;render();};
+$("#pitBtn").onclick=()=>{st.pitOnly=!st.pitOnly;render();toast(st.pitOnly?"只看易错与练习":"显示全部内容");};
+$("#randBtn").onclick=()=>{st.mode="random";$("#q").value="";render();};
+$("#resetBtn").onclick=()=>{if(!confirm("清空本页已掌握标记与答题记录？不影响题库复习队列。"))return;st.done=new Set();st.ans={};save();render();toast("进度已重置");};
+let _qt=null;
+$("#q").oninput=()=>{clearTimeout(_qt);_qt=setTimeout(()=>{const v=$("#q").value.trim();if(v){st.mode="search";renderSearch(v);nav();}else{st.mode="chapter";render();}},120);};
+render();
+/* ===== 交互协同层：主题 / 朗读口音 / 搜索 / 重做（2026-11-13 优化） ===== */
+(function(){
+ var p=new URLSearchParams(location.search);
+ var sc=p.get("sharecode");
+ var q=sc?"?sharecode="+encodeURIComponent(sc):"";
+ document.querySelectorAll("a.navlink").forEach(function(a){
+  var h=a.getAttribute("href"),i=h.indexOf("#");
+  a.href=i<0?h+q:h.slice(0,i)+q+h.slice(i);
+ });
+ var embed=p.get("embed")==="1";
+ if(embed)document.body.classList.add("embed");
+
+ /* 清理早期版本随机抽测误写入的临时答题记录 */
+ if(st.ans){
+  var dirty=false;
+  Object.keys(st.ans).forEach(function(k){if(k.indexOf("tmp-")===0){delete st.ans[k];dirty=true;}});
+  if(dirty){try{save();}catch(e){}}
+ }
+
+ /* 朗读口音：三个标签统一，由总览页广播 */
+ var V=p.get("voice");
+ if(!V||!/^en-(GB|US|AU)$/.test(V)){try{V=localStorage.getItem("ielts-hub-voice")||"en-GB";}catch(e){V="en-GB";}}
+ if(!/^en-(GB|US|AU)$/.test(V))V="en-GB";
+ window.IELTS_VOICE=V;window.IELTS_VOICES=[];
+ if(st.voice!==undefined)st.voice=V;
+ var vsel0=document.querySelector("#voiceSel");if(vsel0)vsel0.value=V;
+ function loadV(){try{window.IELTS_VOICES=(window.speechSynthesis&&speechSynthesis.getVoices())||[];}catch(e){window.IELTS_VOICES=[];}}
+ loadV();
+ if(window.speechSynthesis&&"addEventListener" in speechSynthesis)speechSynthesis.addEventListener("voiceschanged",loadV);
+ window.IELTS_pickVoice=function(u){
+  var v=window.IELTS_VOICE||"en-GB";u.lang=v;
+  var all=window.IELTS_VOICES||[],low=v.toLowerCase(),hit=null,i;
+  for(i=0;i<all.length;i++){if(all[i].lang&&all[i].lang.replace("_","-").toLowerCase().indexOf(low)===0){hit=all[i];break;}}
+  if(!hit)for(i=0;i<all.length;i++){if(all[i].lang&&all[i].lang.toLowerCase().indexOf("en")===0){hit=all[i];break;}}
+  if(hit)u.voice=hit;
+ };
+ function setVoice(v,silent){
+  if(!/^en-(GB|US|AU)$/.test(v))return;
+  window.IELTS_VOICE=v;
+  try{localStorage.setItem("ielts-hub-voice",v);}catch(e){}
+  if(st.voice!==undefined)st.voice=v;
+  var sel=document.querySelector("#voiceSel");if(sel)sel.value=v;
+  if(!silent){
+   if(embed&&window.parent!==window)try{window.parent.postMessage({type:"ielts-voice-request",voice:v},"*");}catch(e){}
+   try{toast("朗读口音已设为 "+v);}catch(e){}
+  }
+ }
+
+ /* 主题：子页改动同步总览，总览广播同步子页；按钮文案始终一致 */
+ function setTheme(v,fromHub){
+  if(v!=="dark"&&v!=="light")return;
+  st.theme=v;
+  document.documentElement.setAttribute("data-theme",v);
+  var b=document.querySelector("#themeBtn");if(b)b.textContent=v==="dark"?"浅色":"深色";
+  try{save();}catch(e){}
+  if(!fromHub&&embed&&window.parent!==window){
+   try{window.parent.postMessage({type:"ielts-theme-request",theme:v},"*");}catch(e){}
+  }
+ }
+ window.IELTS_setTheme=setTheme;
+
+ window.IELTS_setTheme=setTheme;
+ window.IELTS_setVoice=setVoice;
+ /* 「重做本题」：清除该题记录并重新渲染当前视图 */
+ document.addEventListener("click",function(e){
+  var b=e.target.closest&&e.target.closest("[data-retry]");
+  if(!b)return;
+  e.stopImmediatePropagation();e.preventDefault();
+  var box=b.closest(".quiz"),key=box&&box.dataset.key;
+  if(key&&st.ans){delete st.ans[key];try{save();}catch(err){}}
+  try{render();}catch(err){location.reload();}
+ });
+
+ window.addEventListener("message",function(e){
+  var d=e.data;
+  if(!d||typeof d!=="object")return;
+  if(d.type==="ielts-theme")setTheme(d.theme,true);
+  else if(d.type==="ielts-voice")setVoice(d.voice,true);
+  else if(d.type==="ielts-stop-speech"){try{speechSynthesis.cancel();}catch(err){}}
+  else if(d.type==="ielts-focus-search"){var i=document.querySelector("#q");if(i){i.focus();i.select();}}
+ });
+ document.addEventListener("keydown",function(e){
+  var t=(e.target&&e.target.tagName||"").toLowerCase();
+  if(e.key==="Escape"){
+   if(t==="input"){
+    e.target.value="";
+    if(st.q!==undefined)st.q="";
+    e.target.dispatchEvent(new Event("input",{bubbles:true}));
+    e.target.blur();
+   }else{try{speechSynthesis.cancel();}catch(err){}}
+   return;
+  }
+  if(["input","textarea","select"].indexOf(t)>=0)return;
+  if(e.key==="/"){e.preventDefault();var i=document.querySelector("#q");if(i)i.focus();return;}
+  if(e.key.toLowerCase()==="t"&&embed&&window.parent!==window){
+   try{window.parent.postMessage({type:"ielts-theme-request",theme:st.theme==="dark"?"light":"dark"},"*");}catch(err){}
+  }
+ });
+ setTheme(st.theme||"light",true);
+})();
+</script>
+</body>
+</html>

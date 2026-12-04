@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>口语题型策略 · 雅思备考工作台</title>
+<style>
+:root{
+  --bg:#f5f7fc; --panel:#ffffff; --ink:#18202f; --muted:#6c778d; --line:#e2e7f1;
+  --accent:#2f6feb; --accent-soft:#e9f0ff; --chip:#f0f3f9; --ok:#128a5c; --warn:#b96a06;
+  --bad:#c0392b; --bad-soft:#fdecec; --ok-soft:#e7f6ee;
+  --shadow:0 1px 2px rgba(20,35,70,.05),0 8px 24px rgba(20,35,70,.06);
+}
+html[data-theme="dark"]{
+  --bg:#0f141d; --panel:#171e2a; --ink:#e7edf8; --muted:#98a5bb; --line:#2a3446;
+  --accent:#7aa5ff; --accent-soft:#1e2b45; --chip:#202a3b; --ok:#4ade80; --warn:#fbbf24;
+  --bad:#ff8a80; --bad-soft:#3a2222; --ok-soft:#16352a;
+  --shadow:0 1px 2px rgba(0,0,0,.2),0 8px 24px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+code{background:var(--chip);padding:1px 5px;border-radius:5px;font-size:12px}
+.ipa{font-family:"Charis SIL","Doulos SIL","Lucida Sans Unicode","Segoe UI",serif;font-size:14px;color:var(--accent);font-weight:600}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:14px;padding:12px 0;flex-wrap:wrap}
+.brand{font-weight:700;font-size:17px;white-space:nowrap}
+.brand small{display:block;font-weight:400;font-size:11px;color:var(--muted);letter-spacing:.6px}
+.hd .spacer{flex:1}
+.iconbtn{border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:7px 11px;cursor:pointer;font-size:12.5px;white-space:nowrap}
+.iconbtn:hover{border-color:var(--accent)}
+.iconbtn.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.navlink{border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);border-radius:9px;padding:7px 11px;font-size:12.5px;white-space:nowrap;font-weight:600;text-decoration:none}
+.navlink:hover{background:var(--accent);color:#fff}
+body.embed .navlink{display:none}
+.progline{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--muted);white-space:nowrap}
+.bar{width:110px;height:6px;background:var(--chip);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .25s}
+.toolbar{display:flex;gap:8px;align-items:center;padding:0 0 11px;flex-wrap:wrap}
+.search{flex:1;min-width:200px;border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:8px 12px;outline:none}
+.search:focus{border-color:var(--accent)}
+select.sel{border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:8px 10px;font-size:12.5px;outline:none}
+.timer{display:none;align-items:center;gap:10px;flex-wrap:wrap;background:var(--accent-soft);border-radius:10px;padding:9px 12px;margin:0 0 11px;font-size:13px}
+.timer.show{display:flex}
+.timer .clock{font-size:23px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:1px}
+.timer .lbl{color:var(--muted);font-size:12.5px}
+.grid{display:grid;grid-template-columns:258px 1fr;gap:22px;padding:20px 0 60px}
+aside{position:sticky;top:112px;align-self:start;max-height:calc(100vh - 134px);overflow:auto}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.sidetitle{font-size:11px;color:var(--muted);letter-spacing:1px;padding:14px 14px 6px;text-transform:uppercase}
+.nav{display:flex;width:100%;border:0;background:transparent;text-align:left;padding:8px 12px;cursor:pointer;gap:9px;align-items:center;border-radius:9px;font-size:13px}
+.nav:hover{background:var(--chip)}
+.nav.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.nav .n{width:26px;height:24px;border-radius:7px;display:grid;place-items:center;background:var(--chip);font-size:11px;font-weight:700;flex:none}
+.nav.on .n{background:var(--panel)}
+.nav .tick{margin-left:auto;font-size:11px;color:var(--ok);font-weight:700}
+.group{font-size:11px;color:var(--muted);padding:12px 14px 4px;letter-spacing:.5px}
+.hero{padding:18px 22px;margin-bottom:16px}
+.hero h1{margin:0 0 6px;font-size:22px}
+.hero p{margin:0;font-size:13px;color:var(--muted)}
+.pill{display:inline-block;font-size:11px;padding:2px 9px;border-radius:20px;background:var(--accent-soft);color:var(--accent);margin:0 6px 6px 0}
+.sec{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:18px 20px;margin-bottom:16px}
+.sec h2{margin:0 0 4px;font-size:21px}
+.sec .sub{font-size:12.5px;color:var(--muted);margin-bottom:14px}
+.lead{background:var(--accent-soft);border-radius:10px;padding:11px 14px;font-size:13.5px;margin-bottom:8px}
+.lead.w{background:var(--chip)}
+h3.blk{font-size:14px;margin:22px 0 9px;padding-left:9px;border-left:3px solid var(--accent)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--chip);font-weight:600;white-space:nowrap}
+td:first-child{white-space:nowrap;font-weight:500}
+.ex{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;display:flex;gap:10px;align-items:flex-start}
+.ex:hover{background:var(--chip)}
+.ex .l{flex:1;min-width:0}
+.ex .en{font-size:14.5px;line-height:1.6}
+.ex .zh{font-size:12.5px;color:var(--muted);margin-top:3px}
+.mini{border:1px solid var(--line);background:var(--panel);border-radius:7px;width:28px;height:26px;cursor:pointer;font-size:12px;line-height:1;display:grid;place-items:center;flex:none}
+.mini:hover{border-color:var(--accent);color:var(--accent)}
+.mini.wide{width:auto;padding:0 10px}
+.pit{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.pit .row{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13.5px}
+.pit .w{color:var(--bad)}
+.pit .r{color:var(--ok)}
+.pit .why{font-size:12.5px;color:var(--muted);margin-top:6px}
+.quiz{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:9px}
+.quiz .qh{font-size:13.5px;font-weight:600;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:7px 11px;margin:5px 0;cursor:pointer;font-size:13px}
+.opt:hover{border-color:var(--accent)}
+.opt.right{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.opt:disabled{cursor:default}
+.fb{font-size:12.5px;margin-top:8px;padding:9px 11px;border-radius:8px;background:var(--chip);display:none}
+.fb b{color:var(--ok)}
+.fb.no b{color:var(--bad)}
+.blankrow{display:flex;gap:8px}
+.blankrow input{flex:1;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:7px 11px;outline:none;font-size:13px}
+.blankrow input:focus{border-color:var(--accent)}
+.masterbar{display:flex;gap:10px;align-items:center;margin-top:22px;padding-top:16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.bigbtn{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:9px;padding:9px 16px;cursor:pointer;font-size:13px;font-weight:600}
+.bigbtn.ghost{background:transparent;color:var(--accent)}
+.mstat{font-size:12.5px;color:var(--muted)}
+.hit{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:13px;cursor:pointer}
+.hit:hover{border-color:var(--accent)}
+.hit span{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.pairgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:9px}
+.pair{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;background:var(--panel)}
+.pair .pw{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-bottom:4px}
+.pair .pw b{font-size:14px}
+.pair .pd{font-size:11.5px;color:var(--muted)}
+.empty{padding:40px;text-align:center;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:14px}
+footer{border-top:1px solid var(--line);background:var(--panel);padding:26px 0 46px;font-size:13px;color:var(--muted)}
+footer h4{color:var(--ink);font-size:14px;margin:0 0 8px}
+footer ul{margin:0 0 16px;padding-left:20px}
+footer li{margin-bottom:5px}
+.note{background:var(--accent-soft);border-radius:10px;padding:11px 14px;color:var(--ink);margin-bottom:14px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--panel);padding:9px 16px;border-radius:9px;font-size:13px;z-index:99;opacity:0;pointer-events:none;transition:opacity .25s}
+.toast.show{opacity:1}
+body.no-zh .zh{display:none}
+body.only-pit .blk-rules,body.only-pit .blk-ex,body.only-pit table,body.only-pit .lead,body.only-pit .ex,body.only-pit .pairgrid{display:none}
+@media(max-width:860px){
+  .grid{grid-template-columns:1fr;gap:14px}
+  aside{position:static;max-height:none;display:flex;gap:10px;overflow:auto}
+  aside .panel{flex:none;width:240px}
+  .hd{gap:8px}.progline{order:5;width:100%}.toolbar{padding-top:8px}
+  .pit .row{grid-template-columns:1fr}
+  .sec{padding:14px}
+}
+
+.wordgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:9px}
+.wordcard{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--panel);cursor:pointer}
+.wordcard:hover{border-color:var(--accent)}
+.wordcard.done{border-color:var(--ok);background:var(--ok-soft)}
+.wordcard .w{font-size:15px;font-weight:600}
+.wordcard .p{font-size:11px;color:var(--muted);margin-left:6px}
+.wordcard .z{font-size:12.5px;color:var(--muted);margin-top:4px}
+.wordcard .more{display:none;font-size:12px;margin-top:7px;border-top:1px solid var(--line);padding-top:7px}
+.wordcard.open .more{display:block}
+.wordcard .more b{color:var(--accent)}
+.chiprow{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chipbtn{border:1px solid var(--line);background:var(--panel);border-radius:20px;padding:5px 11px;cursor:pointer;font-size:12px}
+.chipbtn:hover{border-color:var(--accent)}
+.chipbtn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.statrow{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px;font-size:12.5px;color:var(--muted)}
+.statrow b{color:var(--ink);font-size:15px}
+.score{font-size:28px;font-weight:700}
+.score.ok{color:var(--ok)}.score.no{color:var(--bad)}
+.examq{border:1px solid var(--line);border-radius:10px;padding:11px 13px;margin-bottom:9px}
+.examq .t{font-size:13.5px;font-weight:600;margin-bottom:7px}
+.examq .o{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:6px 10px;margin:4px 0;font-size:13px;cursor:pointer}
+.examq .o.sel{background:var(--accent-soft);border-color:var(--accent)}
+.examq .o.right{background:var(--ok-soft);border-color:var(--ok)}
+.examq .o.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.caseline{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:13px}
+.caseline .src{background:var(--chip);border-radius:7px;padding:7px 10px;margin-bottom:6px}
+.caseline .ans{font-size:12px;color:var(--muted);margin-top:6px}
+.clockbox{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--accent-soft);border-radius:12px;padding:14px 18px;margin-bottom:14px}
+.clockbox .clock{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:1px}
+.clockbox .seg{font-size:13px;color:var(--muted)}
+.segbar{display:flex;gap:6px;margin:10px 0}
+.segbar i{flex:1;height:8px;border-radius:6px;background:var(--chip)}
+.segbar i.on{background:var(--accent)}
+.segbar i.past{background:var(--ok)}
+.minirow{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.tagbad{color:var(--bad)}.tagok{color:var(--ok)}
+
+/* === 手机端布局优化（移动端优先补丁，置于所有规则之后） === */
+@media(max-width:760px){
+  html,body{overflow-x:hidden}
+  header{position:sticky;top:0}
+  .hd{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:6px;padding:7px 0}
+  .hd::-webkit-scrollbar{display:none}
+  .brand{flex:none;font-size:14px;max-width:42vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .brand small{display:none}
+  .hd .progline,.progline{display:none}
+  .iconbtn,.navlink,.sectab,.mini{flex:none;padding:6px 8px;font-size:11.5px}
+  .navlink{font-size:11.5px}
+  .spacer{display:none}
+  .toolbar{flex-wrap:wrap;gap:6px;padding-top:8px}
+  .search{flex:1 1 100%;min-width:0;width:100%;order:-1}
+  .timer{flex:1 1 100%;order:0;justify-content:flex-start;gap:7px;padding:7px 10px}
+  .timer .clock{font-size:18px}
+  select.sel,.tabbar select{flex:none;max-width:46vw}
+  .grid{grid-template-columns:1fr!important;gap:12px;padding:12px 0 48px}
+  aside{position:static!important;max-height:96px!important;overflow-x:auto!important;overflow-y:hidden!important;display:flex!important;gap:7px!important;align-items:flex-start;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  aside::-webkit-scrollbar{display:none}
+  aside .panel{flex:none!important;width:auto!important;min-width:132px;max-width:70vw;padding:6px 8px}
+  aside .sidetitle{padding:3px 6px 5px}
+  aside .nav{padding:5px 7px;font-size:11.5px;white-space:nowrap}
+  aside .nav .n{width:20px;height:19px;font-size:10px}
+  .card,.hero,.sec{padding:13px 15px!important;border-radius:11px}
+  .card h2{font-size:15.5px}
+  .card h3{font-size:13.5px}
+  .passage,.script,.model{font-size:13.5px;line-height:1.78;overflow-wrap:anywhere;word-break:break-word;white-space:pre-wrap}
+  .stem,.q .stem{font-size:13.2px;overflow-wrap:anywhere}
+  .opts{font-size:12.5px}
+  .ans{font-size:12.8px;padding:9px 11px}
+  .acts{gap:5px}
+  .chart,table{border-collapse:collapse;width:100%;display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .chart th,.chart td,table th,table td{white-space:nowrap;padding:6px 8px;font-size:12px}
+  .wordgrid,.pairgrid,.bankgrid,.chiprow{grid-template-columns:1fr!important}
+  .sectabs{gap:5px}
+  .sub{gap:6px;padding:9px 0}
+  .sub .pill{font-size:11px}
+  .toast{bottom:14px;font-size:12px}
+  /* 防止表格/长内容撑开网格，避免手机端显示不全 */
+  .grid>*,main,aside,.panel,.card,.sec,.hero{min-width:0!important;max-width:100%!important}
+  table,.chart{max-width:100%!important}
+  .passage,.script,.model,.stem,.q .stem{overflow-wrap:anywhere!important;word-break:break-word!important}
+}
+
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+ <div class="hd">
+  <div class="brand">口语题型策略<small>IELTS SPEAKING STRATEGY · S17 · 12 讲</small></div>
+  <div class="spacer"></div>
+  <div class="progline">已掌握 <span id="progTxt">0 / 16 讲</span><span class="bar"><i id="progBar"></i></span></div>
+  <a class="navlink" target="_top" href="index.html#speaking">返回总览 ↑</a>
+  <button class="iconbtn" id="zhBtn">隐藏中文</button>
+  <button class="iconbtn" id="pitBtn">只看易错</button>
+  <button class="iconbtn" id="randBtn">随机抽测</button>
+  <button class="iconbtn" id="resetBtn">重置</button>
+  <button class="iconbtn" id="themeBtn">深色</button>
+ </div>
+ <div class="toolbar">
+  <input class="search" id="q" placeholder="搜索词、规则、题型、例句…（/ 聚焦，Esc 清空）">
+  <select class="sel" id="voiceSel" aria-label="朗读口音">
+   <option value="en-GB">英音 en-GB</option><option value="en-US">美音 en-US</option><option value="en-AU">澳音 en-AU</option>
+  </select>
+  <div id="extraBar" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+ </div>
+</div></header>
+<div class="wrap"><div class="grid">
+ <aside class="panel"><div class="sidetitle">章节目录</div><div id="nav"></div></aside>
+ <main><div id="hero" class="hero panel"></div><div id="content"></div></main>
+</div></div>
+<div class="toast" id="toast"></div>
+<footer><div class="wrap">
+ 
+<div class="note"><strong>九 Tab 站点：</strong>本页是「口语题型策略」标签页；总览 <code>index.html</code> 另有发音、语法、对话、词汇、阅读、听力、写作、每周试题标签。各页进度独立存于浏览器本地。</div>
+<h4>原创声明与边界</h4>
+<ul>
+ <li>本页全部规则、例句、参考答句与练习题由本学习工作区<strong>原创编写</strong>；<strong>不是官方真题、不是官方参考答案、不是官方评分细则</strong>。所有答句均为自拟，不来自任何真实考题。</li>
+ <li>官方依据：口语 11–14 分钟、三部分、Part 1/2/3 结构与时长 <code>[S5 §Summary / §Part 1 / §Part 2 / §Part 3]</code>；四项评分标准名称 <code>[S5 §Marking]</code>。</li>
+ <li>短答 2–3 句、cue card 展开流程、Part 3 功能分类、周训练安排均为<strong>备考策略推断（通识/推断）</strong>，不是官方建议。<strong>官方 band descriptors 的具体等级描述尚未登记</strong>，本页不作任何 band 级断言。</li>
+ <li><strong>无真题集与官方评分细则 PDF</strong>，本页不能替代 W15–W20 的完整计时模拟。进度存浏览器本地，<strong>与工作区题库 due 队列是两套独立机制</strong>；朗读用浏览器 TTS。</li>
+</ul>
+<h4>官方页面 · 完整来源</h4>
+<ul>
+ <li><a href="https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-speaking" target="_blank" rel="noopener">S5 · Speaking test format</a> · <a href="https://ielts.org/scores" target="_blank" rel="noopener">S6 · IELTS scoring in detail</a></li>
+ <li><a href="https://ielts.org/news-and-insights/updates-to-ielts-test-delivery" target="_blank" rel="noopener">S7 · Updates to test delivery</a></li>
+</ul>
+
+</div></footer>
+
+<script>
+const DATA=[{"id":"S01","n":1,"tag":"判据与结构","title":"考试结构与三 Part 时长","goal":"说出口语三部分的结构、时长与评分四标准名称。","why":"官方：口语 11–14 分钟、三部分；Part 1 熟悉话题短答、Part 2 独白（1 分钟准备 + 1–2 分钟说）、Part 3 抽象讨论；按四项标准评分 `[S5 §Summary / §The speaking test / §Marking]`。具体 band descriptors 等级描述未登记，不作 band 断言。","rules":[["总时长","11–14 分钟，三部分由一名考官面对面试行 `[S5 §Summary]`","Part 1 → 2 → 3 递进"],["Part 1","熟悉话题短答，约 4–5 分钟，问日常话题 `[S5 §Part 1]`","name / hometown / hobbies"],["Part 2","cue card 含 4 个 bullet，1 分钟准备 + 1–2 分钟独白 `[S5 §Part 2]`","You should say … 四点"],["评分四项","Fluency and Coherence、Lexical Resource、Grammatical Range and Accuracy、Pronunciation `[S5 §Marking]`","四标准名称官方公布，等级描述未登记"]],"ex":[["The whole test takes 11 to 14 minutes and has three parts.","整个考试 11–14 分钟、三部分 `[S5 §Summary]`。"],["You will have one minute to prepare for Part 2.","Part 2 有一分钟准备时间 `[S5 §Part 2]`。"]],"pit":[["把 Part 1 答成长篇独白","Part 1 短答 2–3 句 + 一个理由","Part 1 考短答节奏（通识/推断）"],["以为发音标准 = 口音像母语者","Pronunciation 关注可理解度，官方四标准之一 `[S5 §Marking]`","等级描述未登记，不作 band 断言"]],"quiz":[{"t":"c","q":"IELTS Speaking 三部分总时长是？","o":["5–8 分钟","11–14 分钟","20–25 分钟","30 分钟"],"a":1,"e":"官方 11–14 分钟 `[S5 §Summary]`。"},{"t":"c","q":"Part 2 的准备与独白时间是？","o":["无准备，说 1 分钟","1 分钟准备 + 1–2 分钟独白","5 分钟准备 + 5 分钟说","2 分钟准备 + 3 分钟说"],"a":1,"e":"官方 Part 2 为 1 分钟准备 + 1–2 分钟说 `[S5 §Part 2]`。"}],"extra":"bands"},{"id":"S02","n":2,"tag":"评分标准","title":"四项评分标准与自我定位","goal":"理解四标准名称，把练习拆成可改的维度。","why":"官方 Part 1–3 均按同样四项标准评分 `[S5 §Marking]`；本页只用官方名称做自查维度，不外推 band 等级。","rules":[["Fluency & Coherence","流利度与连贯：语流、衔接、展开；卡顿与重复会影响 `[S5 §Marking]`","少自我纠正，用衔接词串接"],["Lexical Resource","词汇资源：词汇广度、准确性、搭配与释义能力 `[S5 §Marking]`","用同义替换避免重复"],["Grammatical Range","语法范围与准确：句式多样与正确率 `[S5 §Marking]`","简单句 + 复合句混用"],["Pronunciation","发音：清晰、重音、语调、可理解 `[S5 §Marking]`","注意词重音与句语调"]],"ex":[["I live in a small coastal city, which is famous for its seafood.","复合句 + 具体信息；兼顾语法与词汇。"],["Well, that's an interesting question. I'd say… ","用自然填充争取组织时间，但不要滥用（通识/推断）。"]],"pit":[["背整段模板机械背诵","准备语块与思路，不背死答案","生硬背诵影响 Fluency（通识/推断）"],["只追求词汇高级导致搭配错","准确搭配优先于难词","Lexical Resource 看准确与搭配 `[S5 §Marking]`（推断）"]],"quiz":[{"t":"c","q":"Part 1 的评分使用哪套标准？","o":["只有发音","与 Part 2/3 相同的四项","只有流利度","按 part 不同"],"a":1,"e":"三部分均按同样四项标准 `[S5 §Marking]`。"},{"t":"c","q":"Pronunciation 标准主要关注？","o":["是否有口音","可理解度、重音语调等 `[S5 §Marking]`","语速越快越好","音量大小"],"a":1,"e":"发音标准关注可理解度等 `[S5 §Marking]`；等级描述未登记。"}],"extra":"bands"},{"id":"S03","n":3,"tag":"Part 1","title":"Part 1 短答：答案 + 理由","goal":"用 2–3 句完成自然短答。","why":"Part 1 问熟悉话题，要求给出直接答案并适当展开 `[S5 §Part 1]`；短答过长或过短都不利。","rules":[["直接回答","先答问题本身，不要绕圈；Yes/No 后给理由","Do you like tea? → Yes, I drink it daily …"],["2–3 句","一两句答案 + 一句理由或例子，约 20–30 秒","答完停住，等下一问"],["展开方式","reason / example / detail 三选一，不要全堆","I like it because it's relaxing"],["常见话题","name / hometown / work or study / hobbies / daily routine `[S5 §Part 1]`","话题熟悉，重点在展开质量"]],"ex":[["Yes, I do. I usually drink it in the morning because it helps me focus.","先答 Yes，再给频率与理由；标准短答。"],["I'm a student, and I'm majoring in environmental science.","身份 + 专业；简洁信息句。"]],"pit":[["每题都背诵 1 分钟长答案","Part 1 短答 2–3 句，留展开给 Part 2/3","长度失配影响节奏（通识/推断）"],["只答一个词不加理由","至少补一句 why 或 example","无展开限制流利度展示（通识/推断）"]],"quiz":[{"t":"c","q":"Part 1 单题最合适的长度约为？","o":["1 个词","2–3 句，约 20–30 秒","5 分钟独白","越短越好"],"a":1,"e":"短答 2–3 句（通识/推断）。"},{"t":"b","q":"Part 1 回答后通常补什么以展开？（填「理由」或「数字」）","a":["理由"],"e":"reason/example 是常见展开（通识/推断）。"}]},{"id":"S04","n":4,"tag":"Part 1","title":"Part 1 高频话题语块","goal":"按话题准备语块，不背整句答案。","why":"Part 1 话题围绕个人信息与日常生活 `[S5 §Part 1]`；准备语块能在考场自然组合。","rules":[["hometown","位置 + 特点 + 感受三件套","It's a coastal city known for …"],["work/study","身份 + 内容 + 原因","I work as a … and I enjoy …"],["hobbies","活动 + 频率 + 好处","I go swimming twice a week because …"],["改变类","现在 vs 过去用 used to / nowadays","I used to walk, but now I cycle"]],"ex":[["I've been living here for about five years.","现在完成时表达居住时长；话题语块。"],["It's known for its old town and lively markets.","be known for 描述家乡特色。"]],"pit":[["每个话题背一整段","准备可复用语块，按问题现场组合","整段背诵易生硬（通识/推断）"],["所有话题都用同一句","按话题动词搭配替换","重复模板伤害 Lexical Resource（通识/推断）"]],"quiz":[{"t":"c","q":"描述家乡“以古城闻名”最自然的表达？","o":["is famous because old city","is known for its old town","has old city famous","old town is fame"],"a":1,"e":"be known for + 名词是自然搭配（通识/推断）。"},{"t":"c","q":"表达“过去常常走路，现在骑车”用？","o":["used to walk, but now cycle","use to walking","am used to walk","used walking"],"a":0,"e":"used to + 动词原形表过去习惯（通识/推断）。"}]},{"id":"S05","n":5,"tag":"Part 2","title":"Part 2 cue card 四 bullet 展开","goal":"把四个提示点变成一条完整故事线。","why":"Part 2 给一张 cue card，含四个 bullet 提示，考生有 1 分钟准备、需说 1–2 分钟 `[S5 §Part 2]`。","rules":[["逐点覆盖","四个 bullet 都要谈到，按顺序展开不遗漏","who / where / when / what happened"],["准备笔记","1 分钟写下关键词而非整句：人物、地点、时间、事件、感受","每点 2–3 个关键词"],["故事线","用背景 → 经过 → 结果 → 感受串成连贯叙述","避免四点割裂成四段独立句"],["说满时长","目标说 1.5–2 分钟；提前说完会浪费展示机会（通识/推断）","用细节扩展而非重复"]],"ex":[["I'd like to talk about a trip I took last summer.","Part 2 开头点题句。"],["What made it memorable was the people I met along the way.","what 从句强调亮点，扩展细节。"]],"pit":[["只答其中两个 bullet","四个提示点都要覆盖","漏点影响任务完成（通识/推断）"],["准备时写逐字稿","只写关键词，现场组织语言","读稿式输出影响 Fluency（通识/推断）"]],"quiz":[{"t":"c","q":"Part 2 准备 1 分钟最合理的是？","o":["写完整逐字稿","记每点 2–3 个关键词","背答案","休息"],"a":1,"e":"记关键词而非逐字稿（通识/推断）。"},{"t":"c","q":"Part 2 四 bullet 应如何处理？","o":["只选一个说","按故事线逐点覆盖","全部跳过","只说感受"],"a":1,"e":"四点都要覆盖并串成线（通识/推断）。"}],"extra":"cue"},{"id":"S06","n":6,"tag":"Part 2","title":"Part 2 时间控制与填充","goal":"说满 1–2 分钟且不断流。","why":"官方 Part 2 要求说 1–2 分钟 `[S5 §Part 2]`；如何自然填充与本页占位均为训练策略（通识/推断）。","rules":[["开场定位","用 I'd like to talk about … 立即点题，避免犹豫","前 5 秒进入内容"],["细节扩展","描述场景、人物动作、感受与原因，用具体细节填满","加入 sensory detail"],["自然衔接","用 Actually / What's more / By the way 顺势延展","少用 but 转折堆砌"],["收尾","最后一句给感受或影响，自然结束，等考官接话","It left a lasting impression on me"]],"ex":[["At first I was nervous, but once we started, it turned out to be great fun.","转折 + 结果，扩展时间线。"],["Looking back, it was one of the most rewarding experiences I've had.","回望式收尾句。"]],"pit":[["卡住就长时间沉默","用自然语块争取组织时间，别停顿过久","长时间停顿影响流利度（通识/推断）"],["说到 30 秒就停","按四 bullet + 细节扩展到 1–2 分钟","时长不足限制展示（通识/推断）"]],"quiz":[{"t":"c","q":"Part 2 开场最合理的是？","o":["长时间沉默思考","I'd like to talk about … 立即点题","背一句无关的话","先报时间"],"a":1,"e":"立即点题进入内容（通识/推断）。"},{"t":"c","q":"自然填充断流应使用？","o":["长时间静默","反复说 um","自然语块 + 细节扩展","突然换话题"],"a":2,"e":"语块与细节扩展更自然（通识/推断）。"}]},{"id":"S07","n":7,"tag":"Part 2","title":"Part 2 三类话题：人物/地点/事件","goal":"按话题类型调用细节库。","why":"Part 2 cue card 常围绕人物、地点、事件、物品等 `[S5 §Part 2]`；按类型准备细节维度能稳定输出。","rules":[["人物","外貌/性格 + 关系 + 一起做的事 + 影响","a patient person who helped me …"],["地点","位置 + 环境 + 常做的事 + 为何特别","a quiet café near my campus"],["事件","背景 + 经过 + 结果 + 感受；重时间线","a surprise trip last winter"],["物品","外观 + 来源 + 用途 + 意义","a gift I received from my grandmother"]],"ex":[["She is the kind of person who always finds time to listen.","人物性格句；who 定语从句。"],["It's a small place, but it has a really relaxed atmosphere.","地点描述；but 转折强调特点。"]],"pit":[["所有话题用同一套细节","按类型切换细节维度","话题差异需要不同素材（通识/推断）"],["描述物品只说外观","补来源、用途与意义才够时长","意义层是重要扩展（通识/推断）"]],"quiz":[{"t":"c","q":"描述“人物”类 Part 2，最应补充的维度是？","o":["身高体重精确值","性格 + 关系 + 影响","天气","价格"],"a":1,"e":"人物题重性格、关系与影响（通识/推断）。"},{"t":"c","q":"事件类话题最核心的叙述线索是？","o":["颜色","时间线（背景→经过→结果）","字体","数字"],"a":1,"e":"事件按时间线展开（通识/推断）。"}]},{"id":"S08","n":8,"tag":"Part 3","title":"Part 3 抽象讨论：答案结构","goal":"从具体例子上升到一般原因与影响。","why":"Part 3 围绕 Part 2 话题进行更抽象的讨论，问原因、影响、比较与未来 `[S5 §Part 3]`；需给出有结构的观点。","rules":[["观点先行","先给直接观点，再解释 why，最后举例或影响","I think … mainly because …"],["一般化","Part 3 要谈群体/社会层面，不停留在个人经历","many people tend to …"],["比较与权衡","被问 compare 时给出两方面并判断","while A …, B …; overall I'd say …"],["未来与解决","被问 future/solution 用预测与可行方案","It's likely that …; one solution is to …"]],"ex":[["On a wider level, this affects how people plan their careers.","上升到社会层面；Part 3 常见句式。"],["In the long run, remote working is likely to become more common.","in the long run + be likely to 表未来预测。"]],"pit":[["Part 3 仍举个人小故事","用社会层面原因与例子回应","抽象讨论需要一般化（通识/推断）"],["观点不给理由","每个观点补 why/how 展开","无理由论证薄（通识/推断）"]],"quiz":[{"t":"c","q":"Part 3 相比 Part 2 更强调？","o":["个人故事细节","抽象原因与影响","逐字背诵","发音音量"],"a":1,"e":"Part 3 讨论抽象层面 `[S5 §Part 3]`（推断）。"},{"t":"c","q":"被问未来趋势，哪个表达最合适？","o":["I think yesterday …","It's likely that …","I ate …","The color is …"],"a":1,"e":"be likely to 表预测（通识/推断）。"}]},{"id":"S09","n":9,"tag":"Part 3","title":"Part 3 常见功能：原因/影响/比较/解决","goal":"按提问功能套用对应答案框架。","why":"Part 3 问题按功能可分为原因、影响、比较、解决方案等；分类回应更稳定（通识/推断），范围依据 `[S5 §Part 3]`。","rules":[["原因类","Why …? → 直接原因 + 展开 + 例证","mainly because …; for instance …"],["影响类","What effects …? → 正面/负面 + 群体 + 例子","This can lead to … among young people"],["比较类","Compare A and B → 差异 + 判断","A tends to …, whereas B …"],["解决类","How to solve …? → 方案 + 可行性 + 结果","A practical step would be to …"]],"ex":[["One major consequence is that people feel more isolated.","影响类：one major consequence 点出后果。"],["A practical solution would be to improve public awareness.","解决类：a practical solution would be to …"]],"pit":[["所有功能都套同一模板","按功能切换答案框架","功能不同结构不同（通识/推断）"],["比较题只说一方","比较需两方面 + 判断","单方不算比较（通识/推断）"]],"quiz":[{"t":"c","q":"Why 类问题最合理的答案框架？","o":["只说例子","原因 + 展开 + 例证","只说感受","报数字"],"a":1,"e":"原因类需原因+展开+例证（通识/推断）。"},{"t":"c","q":"比较类问题应包含？","o":["只说 A","只说 B","A 与 B 差异 + 判断","天气"],"a":2,"e":"比较需两方面并判断（通识/推断）。"}],"extra":"func"},{"id":"S10","n":10,"tag":"Part 3","title":"论证展开与词汇语法","goal":"用连接、同义替换和句式提升答案质量。","why":"Lexical Resource 与 Grammatical Range and Accuracy 是官方四标准中的两项 `[S5 §Marking]`；本页只作策略建议，不作 band 断言。","rules":[["衔接","because / therefore / however / as a result 表逻辑；不过度堆砌","so / hence / consequently"],["同义替换","重复话题词时换说法，避免卡壳","private cars → motor vehicles"],["句式","简单句给观点，复合句给原因与让步","Although …, I believe …"],["准确优先","正确率重于复杂；不会的词换简单说法","别用错搭配的高级词"]],"ex":[["Although the policy is costly, it brings long-term benefits.","让步复合句，表达权衡。"],["Instead of saying 'good', I can say 'beneficial' or 'advantageous'.","同义替换示例；注意搭配自然。"]],"pit":[["为显高级乱用连接词","按真实逻辑选用","堆砌衔接伤害连贯（通识/推断）"],["追求复杂句写错","先保证语法正确","准确优先于复杂（通识/推断）"]],"quiz":[{"t":"c","q":"Although 引导的从句表示？","o":["原因","让步/转折","结果","举例"],"a":1,"e":"although 表让步（通识/推断）。"},{"t":"c","q":"关于词汇，下列最合理的是？","o":["越难越好","准确搭配 + 适度替换","重复同一词","不用连接词"],"a":1,"e":"准确与替换优先（通识/推断）。"}]},{"id":"S11","n":11,"tag":"训练闭环","title":"发音与流利度自查","goal":"把四标准拆成可练的动作。","why":"发音与流利度是官方四标准中的两项 `[S5 §Marking]`；具体等级描述未登记，本页作自查建议（通识/推断）。","rules":[["发音动作","词重音、句重音、语调起伏；清晰 > 口音","record and listen back"],["流利动作","用语块减少停顿；自我纠正不过度","Well, let me think … 短暂缓冲"],["录音复盘","每段答句录音回听，标一处发音、一处衔接","一次只改 1–2 点"],["连贯动作","用逻辑链连接观点：观点→原因→例→结果","避免跳跃"]],"ex":[["I usually go there twice a month, especially on weekends.","重音放在 go / twice / weekends，信息点清晰。"],["Well, it depends — if I had to choose, I'd say the train.","缓冲语块争取思考时间（通识/推断）。"]],"pit":[["只练口音模仿不理解重音","重音与语调影响可理解度 `[S5 §Marking]`","清晰优先（通识/推断）"],["只说不问不录音","录音回听是发现问题的有效方式","无反馈难改进（通识/推断）"]],"quiz":[{"t":"c","q":"Pronunciation 自查最应关注？","o":["口音像不像母语者","词句重音、语调与可理解度 `[S5 §Marking]`","语速越快越好","声音越大越好"],"a":1,"e":"官方发音标准关注可理解等 `[S5 §Marking]`。"},{"t":"c","q":"录音复盘一次最好改几处？","o":["全部","1–2 点","不改","越多越好"],"a":1,"e":"聚焦 1–2 点更有效（通识/推断）。"}]},{"id":"S12","n":12,"tag":"训练闭环","title":"三 Part 联动与周训练安排","goal":"把口语练习纳入周计划。","why":"官方未给训练法；以下为本工作区依据 W2–W8 计划设计的口语训练路径（通识/推断），不构成官方建议。","rules":[["日常","每天 10 分钟：Part 1 短答 3 题 + 录音回听","积累语块与语感"],["Part 2","每周 3 张 cue card，1 分钟准备 + 2 分钟说 + 计时","覆盖人物/地点/事件"],["Part 3","每周 2 组抽象问题，按功能分类练","原因/影响/比较/解决"],["周节奏","W2–W8 打基础与流利度，W15–W20 按 11–14 分钟完整模拟","与学习计划对齐"]],"ex":[["Record a two-minute Part 2 answer and listen for one thing to improve.","录音 + 单点改进；训练闭环（通识/推断）。"],["Practise Part 3 questions by function: cause, effect, comparison, solution.","按功能练 Part 3（通识/推断）。"]],"pit":[["只考前突击","口语靠持续输出，突击难提升流利度","长期积累更有效（通识/推断）"],["从来不计时","Part 2 需按 1+2 分钟计时练","计时避免考场失速（通识/推断）"]],"quiz":[{"t":"c","q":"Part 2 每周训练建议量？","o":["从不做","约 3 张 cue card","每天 20 张","只在考前做"],"a":1,"e":"每周约 3 张（依据计划，通识/推断）。"},{"t":"c","q":"按计划，完整口语模拟安排在？","o":["W1","W2–W8","W15–W20","不需要"],"a":2,"e":"W15–W20 完整模拟（依据计划，通识/推断）。"}],"extra":"func"}];
+
+const BANDS=[["Fluency and Coherence","流利与连贯","语流、衔接、展开","官方标准名称 `[S5 §Marking]`"],["Lexical Resource","词汇资源","广度、准确、搭配","官方标准名称 `[S5 §Marking]`"],["Grammatical Range and Accuracy","语法范围与准确","句式多样与正确率","官方标准名称 `[S5 §Marking]`"],["Pronunciation","发音","清晰、重音、语调、可理解","官方标准名称 `[S5 §Marking]`"]],CUE=[["准备","1 分钟写关键词","每点 2–3 词","不写逐字稿（推断）"],["开头","I'd like to talk about …","立即点题","前 5 秒进入内容"],["展开","背景→经过→结果→感受","四 bullet 串成线","用具体细节"],["填充","Actually / What's more / By the way","自然延展","少用停顿"],["收尾","It left a lasting impression on me","给感受自然结束","等考官接话"]],FUNCS=[["原因","Why …?","原因 + 展开 + 例证","mainly because …"],["影响","What effects …?","正负 + 群体 + 例子","This can lead to …"],["比较","Compare A and B","差异 + 判断","whereas / while …"],["解决","How to solve …?","方案 + 可行性 + 结果","A practical step would be …"],["未来","What will happen …?","预测 + 条件","It's likely that …"]],TIMING=[["总时长","11–14 分钟","三部分 `[S5 §Summary]`"],["Part 1","约 4–5 分钟","熟悉话题短答 `[S5 §Part 1]`"],["Part 2","1 分钟准备 + 1–2 分钟独白","cue card 四 bullet `[S5 §Part 2]`"],["Part 3","约 4–5 分钟","抽象讨论 `[S5 §Part 3]`"]];
+window.EXTRA_VIEWS={
+ bands:function(){
+  let h='<div class="sec"><h2>官方四项评分标准 · 名称对照</h2><div class="sub">名称引自 `[S5 §Marking]`；<strong>具体等级描述未登记</strong>，本页不作 band 级断言。</div>'+
+   '<table><thead><tr><th>标准名称</th><th>中文</th><th>关注点（推断）</th><th>依据</th></tr></thead><tbody>';
+  BANDS.forEach(r=>{h+='<tr>'+r.map(x=>'<td>'+esc(x)+'</td>').join("")+'</tr>';});
+  h+='</tbody></table></div>';$("#content").innerHTML=h;
+ },
+ cue:function(){
+  let h='<div class="sec"><h2>Part 2 cue card 展开流程</h2><div class="sub">1 分钟准备 + 1–2 分钟独白 `[S5 §Part 2]`；流程为原创训练法（通识/推断）。</div>'+
+   '<table><thead><tr><th>环节</th><th>动作</th><th>要点</th><th>提示</th></tr></thead><tbody>';
+  CUE.forEach(r=>{h+='<tr>'+r.map(x=>'<td>'+esc(x)+'</td>').join("")+'</tr>';});
+  h+='</tbody></table></div>';$("#content").innerHTML=h;
+ },
+ func:function(){
+  let h='<div class="sec"><h2>Part 3 功能分类 · 5 类</h2><div class="sub">功能分类为原创归纳（通识/推断）；Part 3 范围依据 `[S5 §Part 3]`。</div>'+
+   '<table><thead><tr><th>功能</th><th>典型问法</th><th>答案框架</th><th>常用表达</th></tr></thead><tbody>';
+  FUNCS.forEach(r=>{h+='<tr>'+r.map(x=>'<td>'+esc(x)+'</td>').join("")+'</tr>';});
+  h+='</tbody></table></div>';$("#content").innerHTML=h;
+ },
+ timing:function(){
+  let h='<div class="sec"><h2>三 Part 时长结构</h2><div class="sub">官方时长依据 `[S5 §Summary / §Part 1 / §Part 2 / §Part 3]`。</div>'+
+   '<table><thead><tr><th>部分</th><th>时长</th><th>依据</th></tr></thead><tbody>';
+  TIMING.forEach(r=>{h+='<tr>'+r.map(x=>'<td>'+esc(x)+'</td>').join("")+'</tr>';});
+  h+='</tbody></table></div>';$("#content").innerHTML=h;
+ }
+};
+window.EXTRA_RENDER=function(type){
+ const T={bands:["官方四项评分标准",BANDS,["标准名称","中文","关注点","依据"]],
+          timings:["三 Part 时长结构",TIMING,["部分","时长","依据"]],
+          funcs:["Part 3 功能分类",FUNCS,["功能","典型问法","答案框架","常用表达"]]};
+ const x=T[type];if(!x)return "";
+ let h='<h3 class="blk">'+x[0]+' · '+x[1].length+' 条</h3><table><thead><tr>'+x[2].map(t=>'<th>'+t+'</th>').join("")+'</tr></thead><tbody>';
+ x[1].forEach(r=>{h+='<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join("")+'</tr>';});
+ return h+'</tbody></table>';
+};
+window.EXTRA_SEARCH=function(q){
+ const out=[];
+ BANDS.forEach(r=>{if(r.join(" ").toLowerCase().indexOf(q)>=0)out.push({label:r[0]+" · "+r[1],sub:"评分标准",mode:"bands"});});
+ FUNCS.forEach(r=>{if(r.join(" ").toLowerCase().indexOf(q)>=0)out.push({label:r[0]+" · "+r[1],sub:"Part3 功能 · "+r[2],mode:"func"});});
+ TIMING.forEach(r=>{if(r.join(" ").toLowerCase().indexOf(q)>=0)out.push({label:r[0]+" · "+r[1],sub:"时长结构",mode:"timing"});});
+ return out;
+};
+window.afterRender=function(){
+ const bar=document.querySelector("#extraBar");
+ if(bar&&window.EXTRA_BUTTONS)bar.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.mode===st.mode));
+};
+
+window.HERO_TEXT={"chapter":"按 Part 1/2/3 逐讲拆解，先立结构与时长，再练展开与论证，最后落到录音复盘。","bands":"官方四项评分标准名称对照；具体等级描述未登记，不作 band 断言。","cue":"Part 2 cue card 展开流程：准备→开头→四 bullet 一线→收尾。","func":"Part 3 五类功能：原因/影响/比较/解决/未来的答案框架。","timing":"三部分官方时长结构一览。"};
+window.HERO_DEFAULT="配额 B 口语 6.0；本页练 Part 1–3 结构与展开，四标准只引官方名称，不作 band 级断言。";
+window.HERO_PILLS=["12 讲 + 4 附录","Part 1–3 全覆盖","四项标准名称","cue card 流程","Part3 功能分类","原创非真题"];
+window.EXTRA_BUTTONS=[{"mode":"timing","label":"时长结构","title":"三部分官方时长"},{"mode":"cue","label":"cue card 流程","title":"Part 2 展开流程"},{"mode":"func","label":"Part3 功能","title":"五类问题答案框架"},{"mode":"bands","label":"四项标准","title":"官方评分标准名称"},{"mode":"chapter","label":"返回章节","title":"回到逐讲内容"}];
+const KEY="ielts-speaking-v1";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+let st={cur:DATA[0].id,mode:"chapter",q:"",theme:"light",zh:true,pitOnly:false,
+        done:new Set(),ans:{},extra:{}};
+try{
+ const o=JSON.parse(localStorage.getItem(KEY)||"{}");
+ if(o.cur)st.cur=o.cur; if(o.mode)st.mode=o.mode; if(o.theme)st.theme=o.theme;
+ st.q=o.q||""; st.zh=o.zh!==false; st.pitOnly=!!o.pitOnly;
+ st.done=new Set(o.done||[]); st.ans=o.ans||{}; st.extra=o.extra||{};
+}catch(e){}
+function save(){
+ try{localStorage.setItem(KEY,JSON.stringify({cur:st.cur,mode:st.mode,q:st.q,theme:st.theme,zh:st.zh,
+   pitOnly:st.pitOnly,done:[...st.done],ans:st.ans,extra:st.extra}));}catch(e){}
+}
+function toast(m){const t=$("#toast");if(!t)return;t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),1900);}
+function say(t){
+ if(!("speechSynthesis" in window))return;
+ try{const u=new SpeechSynthesisUtterance(t);if(window.IELTS_pickVoice)window.IELTS_pickVoice(u);
+ u.rate=.92;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}
+}
+let tmpAns={},tmpList=[];
+function prog(){
+ const n=st.done.size,t=DATA.length;
+ const x=$("#progTxt");if(x)x.textContent=n+" / "+t+" 讲";
+ const b=$("#progBar");if(b)b.style.width=(t?n/t*100:0)+"%";
+}
+function nav(){
+ let h="",last="";
+ DATA.forEach((c,i)=>{
+  if(c.tag!==last){h+='<div class="group">'+esc(c.tag)+'</div>';last=c.tag;}
+  h+='<button class="nav'+(st.mode==="chapter"&&st.cur===c.id?" on":"")+'" data-goto="'+c.id+'"><span class="n">'+(i+1)+'</span><span>'+esc(c.title)+'</span>'+(st.done.has(c.id)?'<span class="tick">✓</span>':'')+'</button>';
+ });
+ const n=$("#nav");if(n)n.innerHTML=h;
+}
+function hero(){
+ const e=$("#hero");if(!e)return;
+ const m=st.mode,v=window.HERO_TEXT&&window.HERO_TEXT[m];
+ e.innerHTML='<h1>'+esc("口语题型策略")+'</h1><p>'+(v||window.HERO_DEFAULT||"")+'</p>'+
+  '<div style="margin-top:9px">'+(window.HERO_PILLS||[]).map(p=>'<span class="pill">'+esc(p)+'</span>').join("")+'</div>';
+}
+function quizHTML(list,prefix,ephemeral){
+ return list.map((q,i)=>{
+  const key=prefix+"-"+i;
+  const rec=ephemeral?tmpAns[key]:st.ans[key];
+  let h='<div class="quiz" data-key="'+key+'"><div class="qh">'+esc(q.q)+'</div>';
+  if(q.t==="c"){
+   h+=(q.o||[]).map((o,j)=>{
+    let cls="opt";
+    if(rec){if(j===q.a)cls+=" right";else if(j===rec.i)cls+=" wrong";}
+    return '<button class="'+cls+'" data-opt="'+j+'" data-key="'+key+'" data-correct="'+q.a+'"'+
+      (ephemeral?' data-ephemeral="1"':'')+(rec?' disabled':'')+'>'+esc(o)+'</button>';
+   }).join("");
+  }else{
+   h+='<div class="blankrow"><input data-blank="'+key+'" placeholder="填写答案，多空用 / 分隔" value="'+esc(rec?rec.v:"")+'"'+(rec?' disabled':'')+'>'+
+     (rec?'':'<button class="mini wide" data-submit="'+key+'"'+(ephemeral?' data-ephemeral="1"':'')+'>提交</button>')+'</div>';
+  }
+  if(rec){
+   h+='<div class="fb'+(rec.ok?'':' no')+'" style="display:block"><b>'+(rec.ok?"正确":"再看解析")+'</b> · '+esc(q.e)+'</div>';
+  }
+  h+='<div class="minirow"><button class="mini wide" data-retry="'+key+'">↻ 重做本题</button></div></div>';
+  return h;
+ }).join("");
+}
+function renderChapter(){
+ const c=DATA.find(x=>x.id===st.cur)||DATA[0];
+ let h='<div class="sec"><h2>'+c.n+'. '+esc(c.title)+'</h2><div class="sub">'+esc(c.goal)+'</div>';
+ h+='<div class="lead"><strong>为什么考：</strong>'+esc(c.why)+'</div>';
+ if(!st.pitOnly){
+  h+='<h3 class="blk">规则与用法</h3><table><thead><tr><th>要点</th><th>说明</th><th>例证</th></tr></thead><tbody>';
+  c.rules.forEach(r=>{h+='<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td></tr>';});
+  h+='</tbody></table><h3 class="blk">例句（点 ▶ 朗读）</h3>';
+  c.ex.forEach(e=>{h+='<div class="ex"><div class="l"><div class="en">'+esc(e[0])+'</div>'+(st.zh?'<div class="zh">'+esc(e[1])+'</div>':'')+
+    '</div><button class="mini" data-say="'+esc(e[0])+'">▶</button></div>';});
+ }
+ h+='<h3 class="blk">易错对照</h3>';
+ c.pit.forEach(p=>{h+='<div class="pit"><div class="row"><div class="w">✗ '+esc(p[0])+'</div><div class="r">✓ '+esc(p[1])+'</div></div><div class="why">'+esc(p[2])+'</div></div>';});
+ h+='<h3 class="blk">即练</h3>'+quizHTML(c.quiz,c.id,false);
+ if(c.extra&&window.EXTRA_RENDER)h+=window.EXTRA_RENDER(c.extra);
+ const done=st.done.has(c.id);
+ h+='<div class="masterbar"><button class="bigbtn'+(done?' ghost':'')+'" data-master="'+c.id+'">'+(done?"✓ 已掌握（点击取消）":"标记本讲已掌握")+'</button>'+
+   '<span class="mstat">网页勾选仅作自查，不等于工作区题库的掌握度升级</span></div></div>';
+ $("#content").innerHTML=h;
+}
+function renderRandom(){
+ const pool=[];
+ DATA.forEach(c=>c.quiz.forEach((q,i)=>{if(q.t==="c")pool.push({q:q,key:c.id+"-"+i});}));
+ tmpList=[];tmpAns={};
+ const copy=pool.slice();
+ for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]];}
+ tmpList=copy.slice(0,8);
+ let h='<div class="sec"><h2>随机抽测 · 8 题</h2><div class="sub">临时抽测，<strong>不写入</strong>本页进度，也不影响工作区题库的 due 队列。</div>';
+ h+=quizHTML(tmpList.map(x=>x.q),"tmp",true);
+ h+='<div class="masterbar"><button class="bigbtn ghost" id="againBtn">再抽一组</button><span class="mstat">答完即显解析，可点「↻ 重做本题」</span></div></div>';
+ $("#content").innerHTML=h;
+}
+function renderSearch(term){
+ const q=term.toLowerCase();let hits=[];
+ DATA.forEach(c=>{
+  const hay=[c.title,c.goal,c.why].concat(c.rules.flat(),c.ex.flat(),c.pit.flat(),c.quiz.map(x=>x.q)).join(" ").toLowerCase();
+  if(hay.indexOf(q)>=0)hits.push({label:c.n+". "+c.title,sub:"章节 · "+c.tag,goto:c.id});
+ });
+ if(window.EXTRA_SEARCH)hits=hits.concat(window.EXTRA_SEARCH(q));
+ let h='<div class="sec"><h2>搜索「'+esc(term)+'」</h2><div class="sub">命中 '+hits.length+' 条 · 点结果跳转</div>';
+ h+=hits.length?hits.slice(0,120).map(x=>'<div class="hit" '+(x.goto?'data-goto="'+x.goto+'"':'data-mode="'+x.mode+'"')+'>'+esc(x.label)+'<span>'+esc(x.sub)+'</span></div>').join(""):'<div class="empty">没有命中，换个关键词试试</div>';
+ h+='</div>';
+ $("#content").innerHTML=h;
+}
+function render(){
+ document.documentElement.setAttribute("data-theme",st.theme||"light");
+ const tb=$("#themeBtn");if(tb)tb.textContent=st.theme==="dark"?"浅色":"深色";
+ nav();hero();prog();
+ $("#zhBtn")&&($("#zhBtn").textContent=st.zh?"隐藏中文":"显示中文");
+ $("#pitBtn")&&$("#pitBtn").classList.toggle("on",st.pitOnly);
+ const m=st.mode||"chapter";
+ if(window.EXTRA_VIEWS&&window.EXTRA_VIEWS[m])window.EXTRA_VIEWS[m]();
+ else if(m==="random")renderRandom();
+ else if(m==="search")renderSearch($("#q").value.trim());
+ else renderChapter();
+ if(window.afterRender)window.afterRender();
+}
+function setMode(m){st.mode=m;save();render();}
+document.addEventListener("click",function(e){
+ const t=e.target;
+ const g=t.closest("[data-goto]");if(g){st.cur=g.dataset.goto;st.mode="chapter";save();render();return;}
+ const md=t.closest("[data-mode]");if(md){setMode(md.dataset.mode);return;}
+ const s=t.closest("[data-say]");if(s){say(s.dataset.say);return;}
+ const o=t.closest("[data-opt]");
+ if(o){
+  const key=o.dataset.key,i=+o.dataset.opt,ok=i===+o.dataset.correct;
+  if(o.dataset.ephemeral==="1")tmpAns[key]={i:i,ok:ok};else{st.ans[key]={i:i,ok:ok};save();}
+  render();return;
+ }
+ const sb=t.closest("[data-submit]");
+ if(sb){
+  const key=sb.dataset.key,inp=document.querySelector('[data-blank="'+key+'"]');
+  const v=inp?inp.value.trim():"";
+  const src=(key.indexOf("tmp-")===0?tmpList:DATA.find(c=>key.indexOf(c.id+"-")===0).quiz);
+  const idx=key.indexOf("tmp-")===0?+key.split("-")[1]:+key.split("-").slice(1).join("-");
+  const item=key.indexOf("tmp-")===0?tmpList[idx].q:src[+key.split("-").pop()];
+  const want=(item.a||[]).map(x=>String(x).toLowerCase().replace(/[.\s]/g,""));
+  const got=v.toLowerCase().replace(/[.\s]/g,"").split("/").map(x=>x.trim());
+  /* 每个数组元素对应一个空；元素内部用 | 分隔可接受的等价写法 */
+  const ok=got.length===want.length&&want.every((w,j)=>w.split("|").indexOf(got[j])>=0);
+  if(sb.dataset.ephemeral==="1")tmpAns[key]={v:v,ok:ok};else{st.ans[key]={v:v,ok:ok};save();}
+  render();return;
+ }
+ const ms=t.closest("[data-master]");
+ if(ms){const id=ms.dataset.master;if(st.done.has(id))st.done.delete(id);else st.done.add(id);save();render();return;}
+ if(t.closest("#againBtn")){renderRandom();return;}
+});
+const eb=$("#extraBar");
+if(eb&&window.EXTRA_BUTTONS){
+ eb.innerHTML=window.EXTRA_BUTTONS.map(b=>'<button class="iconbtn" data-mode="'+b.mode+'" id="btn-'+b.mode+'" title="'+esc(b.title||"")+'">'+esc(b.label)+'</button>').join("");
+}
+$("#themeBtn")&&($("#themeBtn").onclick=()=>window.IELTS_setTheme(st.theme==="dark"?"light":"dark",false));
+$("#zhBtn")&&($("#zhBtn").onclick=()=>{st.zh=!st.zh;save();render();});
+$("#pitBtn")&&($("#pitBtn").onclick=()=>{st.pitOnly=!st.pitOnly;save();render();toast(st.pitOnly?"只看易错与练习":"显示全部内容");});
+$("#randBtn")&&($("#randBtn").onclick=()=>{const q=$("#q");if(q)q.value="";setMode("random");});
+$("#resetBtn")&&($("#resetBtn").onclick=()=>{if(!confirm("清空本页已掌握标记与答题记录？不影响工作区题库复习队列。"))return;st.done=new Set();st.ans={};st.extra={};save();render();toast("进度已重置");});
+$("#voiceSel")&&($("#voiceSel").onchange=e=>window.IELTS_setVoice(e.target.value));
+let _qt=null;
+$("#q")&&($("#q").oninput=()=>{clearTimeout(_qt);_qt=setTimeout(()=>{const v=$("#q").value.trim();st.q=v;if(v){st.mode="search";save();render();}else{st.mode="chapter";save();render();}},140);});
+if(window.EXTRA_INIT)window.EXTRA_INIT();
+render();
+
+/* ===== 交互协同层：主题 / 朗读口音 / 搜索 / 重做（2026-11-13 优化） ===== */
+(function(){
+ var p=new URLSearchParams(location.search);
+ var sc=p.get("sharecode");
+ var q=sc?"?sharecode="+encodeURIComponent(sc):"";
+ document.querySelectorAll("a.navlink").forEach(function(a){
+  var h=a.getAttribute("href"),i=h.indexOf("#");
+  a.href=i<0?h+q:h.slice(0,i)+q+h.slice(i);
+ });
+ var embed=p.get("embed")==="1";
+ if(embed)document.body.classList.add("embed");
+
+ /* 清理早期版本随机抽测误写入的临时答题记录 */
+ if(st.ans){
+  var dirty=false;
+  Object.keys(st.ans).forEach(function(k){if(k.indexOf("tmp-")===0){delete st.ans[k];dirty=true;}});
+  if(dirty){try{save();}catch(e){}}
+ }
+
+ /* 朗读口音：三个标签统一，由总览页广播 */
+ var V=p.get("voice");
+ if(!V||!/^en-(GB|US|AU)$/.test(V)){try{V=localStorage.getItem("ielts-hub-voice")||"en-GB";}catch(e){V="en-GB";}}
+ if(!/^en-(GB|US|AU)$/.test(V))V="en-GB";
+ window.IELTS_VOICE=V;window.IELTS_VOICES=[];
+ if(st.voice!==undefined)st.voice=V;
+ var vsel0=document.querySelector("#voiceSel");if(vsel0)vsel0.value=V;
+ function loadV(){try{window.IELTS_VOICES=(window.speechSynthesis&&speechSynthesis.getVoices())||[];}catch(e){window.IELTS_VOICES=[];}}
+ loadV();
+ if(window.speechSynthesis&&"addEventListener" in speechSynthesis)speechSynthesis.addEventListener("voiceschanged",loadV);
+ window.IELTS_pickVoice=function(u){
+  var v=window.IELTS_VOICE||"en-GB";u.lang=v;
+  var all=window.IELTS_VOICES||[],low=v.toLowerCase(),hit=null,i;
+  for(i=0;i<all.length;i++){if(all[i].lang&&all[i].lang.replace("_","-").toLowerCase().indexOf(low)===0){hit=all[i];break;}}
+  if(!hit)for(i=0;i<all.length;i++){if(all[i].lang&&all[i].lang.toLowerCase().indexOf("en")===0){hit=all[i];break;}}
+  if(hit)u.voice=hit;
+ };
+ function setVoice(v,silent){
+  if(!/^en-(GB|US|AU)$/.test(v))return;
+  window.IELTS_VOICE=v;
+  try{localStorage.setItem("ielts-hub-voice",v);}catch(e){}
+  if(st.voice!==undefined)st.voice=v;
+  var sel=document.querySelector("#voiceSel");if(sel)sel.value=v;
+  if(!silent){
+   if(embed&&window.parent!==window)try{window.parent.postMessage({type:"ielts-voice-request",voice:v},"*");}catch(e){}
+   try{toast("朗读口音已设为 "+v);}catch(e){}
+  }
+ }
+
+ /* 主题：子页改动同步总览，总览广播同步子页；按钮文案始终一致 */
+ function setTheme(v,fromHub){
+  if(v!=="dark"&&v!=="light")return;
+  st.theme=v;
+  document.documentElement.setAttribute("data-theme",v);
+  var b=document.querySelector("#themeBtn");if(b)b.textContent=v==="dark"?"浅色":"深色";
+  try{save();}catch(e){}
+  if(!fromHub&&embed&&window.parent!==window){
+   try{window.parent.postMessage({type:"ielts-theme-request",theme:v},"*");}catch(e){}
+  }
+ }
+ window.IELTS_setTheme=setTheme;
+
+ window.IELTS_setTheme=setTheme;
+ window.IELTS_setVoice=setVoice;
+ /* 「重做本题」：清除该题记录并重新渲染当前视图 */
+ document.addEventListener("click",function(e){
+  var b=e.target.closest&&e.target.closest("[data-retry]");
+  if(!b)return;
+  e.stopImmediatePropagation();e.preventDefault();
+  var box=b.closest(".quiz"),key=box&&box.dataset.key;
+  if(key&&st.ans){delete st.ans[key];try{save();}catch(err){}}
+  try{render();}catch(err){location.reload();}
+ });
+
+ window.addEventListener("message",function(e){
+  var d=e.data;
+  if(!d||typeof d!=="object")return;
+  if(d.type==="ielts-theme")setTheme(d.theme,true);
+  else if(d.type==="ielts-voice")setVoice(d.voice,true);
+  else if(d.type==="ielts-stop-speech"){try{speechSynthesis.cancel();}catch(err){}}
+  else if(d.type==="ielts-focus-search"){var i=document.querySelector("#q");if(i){i.focus();i.select();}}
+ });
+ document.addEventListener("keydown",function(e){
+  var t=(e.target&&e.target.tagName||"").toLowerCase();
+  if(e.key==="Escape"){
+   if(t==="input"){
+    e.target.value="";
+    if(st.q!==undefined)st.q="";
+    e.target.dispatchEvent(new Event("input",{bubbles:true}));
+    e.target.blur();
+   }else{try{speechSynthesis.cancel();}catch(err){}}
+   return;
+  }
+  if(["input","textarea","select"].indexOf(t)>=0)return;
+  if(e.key==="/"){e.preventDefault();var i=document.querySelector("#q");if(i)i.focus();return;}
+  if(e.key.toLowerCase()==="t"&&embed&&window.parent!==window){
+   try{window.parent.postMessage({type:"ielts-theme-request",theme:st.theme==="dark"?"light":"dark"},"*");}catch(err){}
+  }
+ });
+ setTheme(st.theme||"light",true);
+})();
+</script>
+</body>
+</html>
